@@ -24,7 +24,24 @@
       "CVE-2026-132165",
       "CVE-2026-133968",
       "CVE-2026-134624"
-    ]
+    ],
+    "file": "kev-recovered-report.json.gz",
+    "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a",
+    "previous_file": "data/2026-11-26-1235/kev-recovered-previous.json.gz",
+    "recovered_sources": {
+      "previous": {
+        "url": "https://raw.githubusercontent.com/cisagov/kev-data/9c564f4dfa6dab393748a3b37038cde6a11b3585/known_exploited_vulnerabilities.json",
+        "status": 200,
+        "sha256": "12c9ca4c5350ecacdf22bdce91b4ffcf06b8c8dc9c69b8bfb4c1a21be7a5fe50",
+        "fetched_at": "2026-11-28T21:26:14.742832+00:00"
+      },
+      "report": {
+        "url": "https://raw.githubusercontent.com/cisagov/kev-data/51e0a777743fa06957afbaeb280f8735d292c1be/known_exploited_vulnerabilities.json",
+        "status": 200,
+        "sha256": "a76360009e4a65794a2b8073df5475f7a787a3bb83c3bfad2b0c3434a067631a",
+        "fetched_at": "2026-11-28T21:26:15.242262+00:00"
+      }
+    }
   },
   "files": [
     "kev-catalog.json",
