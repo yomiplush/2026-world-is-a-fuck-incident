@@ -9136,16 +9136,258 @@ for (const lang of ['ja', 'en']) {
   content.ui[lang].coverSub = en ? '182 scenes. Six new scenes cover the 15 CISA KEV additions (Drupal, Mitel, HPE Juniper, Danfoss). Browse by Year > Month > Day.' : '全182画面。追加6画面はCISA KEV新規15件（Drupal・Mitel・HPE Juniper・Danfoss等）を図解。年＞月＞日の階層ナビで迷わず移動できます。';
 }
 
+
+window.CONTENT.scenes.push(...[
+  {
+    "id": "motion-kev-1129-overview",
+    "stamp": "11.29 · 06:25 JST",
+    "visual": {
+      "type": "reviewScope",
+      "labels": [
+        "CISA KEV",
+        "VERIFY",
+        "UPDATE"
+      ],
+      "heading": "CISA KEV +3"
+    },
+    "cue": "blip",
+    "metric": null,
+    "reviewCutoff": "2026-11-28T21:25:00Z",
+    "ja": {
+      "kicker": "CISA KEV · 2026.11.27",
+      "title": "CISA KEVに3件追加",
+      "lede": "1,805件から1,808件へ。",
+      "points": [
+        "修正の提供と適用済みを分けて確認。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV · 2026.11.27",
+      "title": "Three entries added to CISA KEV",
+      "lede": "The catalog increased from 1,805 to 1,808 entries.",
+      "points": [
+        "Distinguish fix availability from deployment."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary advisory",
+        "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      }
+    ],
+    "chapterBreak": true
+  },
+  {
+    "id": "motion-kev-1129-geoserver",
+    "stamp": "11.29 · 06:25 JST",
+    "visual": {
+      "type": "reviewScope",
+      "labels": [
+        "CISA KEV",
+        "VERIFY",
+        "UPDATE"
+      ],
+      "heading": "GEOSERVER"
+    },
+    "cue": "blip",
+    "metric": null,
+    "reviewCutoff": "2026-11-28T21:25:00Z",
+    "ja": {
+      "kicker": "CISA KEV · 2026.11.27",
+      "title": "GeoServer：稼働版を照合",
+      "lede": "3.0.2、2.28.6、2.27.7を公式勧告で確認。",
+      "points": [
+        "修正の提供と適用済みを分けて確認。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV · 2026.11.27",
+      "title": "GeoServer: verify release lines",
+      "lede": "Check 3.0.2, 2.28.6, and 2.27.7 against the official advisory.",
+      "points": [
+        "Distinguish fix availability from deployment."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary advisory",
+        "url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1129-drupal",
+    "stamp": "11.29 · 06:25 JST",
+    "visual": {
+      "type": "reviewScope",
+      "labels": [
+        "CISA KEV",
+        "VERIFY",
+        "UPDATE"
+      ],
+      "heading": "DRUPAL CORE"
+    },
+    "cue": "blip",
+    "metric": null,
+    "reviewCutoff": "2026-11-28T21:25:00Z",
+    "ja": {
+      "kicker": "CISA KEV · 2026.11.27",
+      "title": "Drupal：更新と公開範囲を確認",
+      "lede": "修正版へ更新し、インストーラーへのアクセス制限とログを点検。",
+      "points": [
+        "修正の提供と適用済みを分けて確認。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV · 2026.11.27",
+      "title": "Drupal: update and review exposure",
+      "lede": "Apply the update, restrict installer access, and review logs.",
+      "points": [
+        "Distinguish fix availability from deployment."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary advisory",
+        "url": "https://www.drupal.org/sa-core-2026-019"
+      }
+    ]
+  }
+]);
+window.CONTENT.review = {"cutoff": "2026-11-28T21:25:00Z", "label": "2026-11-29 06:25 JST", "report": "/update-20261129-0625"};
+for (const lang of ['ja', 'en']) {
+  const c = window.CONTENT, en = lang === 'en';
+  c.scenes.find(s => s.id === 'intro')[lang].points[1] = '<a href="' + c.review.report + (en ? '.en' : '') + '">11/29 ' + (en ? 'latest report' : '最新記事') + ' →</a> · <a href="/?lang=' + lang + '#183">' + (en ? '6 new motion scenes' : '追加6画面') + ' →</a>';
+  c.ui[lang].coverSub = en ? '188 scenes. Six new scenes cover the CISA KEV additions for GeoServer and Drupal.' : '全188画面。追加6画面でGeoServerとDrupalのCISA KEV追加を図解。';
+}
+
+window.CONTENT.scenes.push(...[
+  {
+    "id": "motion-kev-1129-deadline",
+    "stamp": "11.29 · 06:25 JST",
+    "reviewCutoff": "2026-11-28T21:25:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "NOVEMBER 30",
+      "labels": [
+        "CHECK",
+        "VERIFY",
+        "RECORD"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "3件とも期限は11月30日",
+      "lede": "CISA指令の適用範囲を確認。",
+      "points": [
+        "CISA指令の適用範囲を確認。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "November 30 deadline for all three",
+      "lede": "Check whether CISA directive requirements apply.",
+      "points": [
+        "Check whether CISA directive requirements apply."
+      ]
+    },
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1129-triage",
+    "stamp": "11.29 · 06:25 JST",
+    "reviewCutoff": "2026-11-28T21:25:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "EXPOSURE CHECK",
+      "labels": [
+        "CHECK",
+        "VERIFY",
+        "RECORD"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "公開資産を優先",
+      "lede": "稼働版を照合し、適用とログの確認を別に行う。",
+      "points": [
+        "稼働版を照合し、適用とログの確認を別に行う。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "Prioritize exposed assets",
+      "lede": "Verify deployed releases and document both patching and log review.",
+      "points": [
+        "Verify deployed releases and document both patching and log review."
+      ]
+    },
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1129-scope",
+    "stamp": "11.29 · 06:25 JST",
+    "reviewCutoff": "2026-11-28T21:25:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "EVIDENCE SCOPE",
+      "labels": [
+        "CHECK",
+        "VERIFY",
+        "RECORD"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "登録日と被害発生日は別",
+      "lede": "本版はKEVの追加分のみ。",
+      "points": [
+        "本版はKEVの追加分のみ。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "Listing date is not incident date",
+      "lede": "This edition covers KEV additions only.",
+      "points": [
+        "This edition covers KEV additions only."
+      ]
+    },
+    "sources": [
+      {
+        "name": "CISA KEV",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  }
+]);
+
 /* Motion translation availability (generated by tools/check-motion-locales.cjs). */
 window.MOTION_LOCALE_STATUS = {
   "en": {
     "ready": true,
-    "translated": 182,
-    "total": 182
+    "translated": 188,
+    "total": 188
   },
   "ja": {
     "ready": true,
-    "translated": 182,
-    "total": 182
+    "translated": 188,
+    "total": 188
   }
 };

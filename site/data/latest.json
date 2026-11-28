@@ -1,53 +1,108 @@
 {
-  "cutoff": "2026-11-26T03:35:00Z",
-  "cutoff_jst": "2026-11-26T12:35:00+09:00",
+  "cutoff": "2026-11-28T21:25:00Z",
+  "cutoff_jst": "2026-11-29T06:25:00+09:00",
   "counts": {
-    "record_topic_groups": 391,
-    "delta_topic_groups": 15,
-    "scope_complement_topic_groups": 376,
+    "record_topic_groups": 394,
+    "delta_topic_groups": 3,
+    "scope_complement_topic_groups": 391,
     "reference_only_topic_groups": 0,
     "verified_response_records": 4,
     "deduplicated_previous_references": 0
   },
   "collection_scope": "kev-only",
   "kev": {
-    "catalog_version": "2026.11.25",
-    "count": 1805,
+    "catalog_version": "2026.11.27",
+    "count": 1808,
     "same_bytes": false,
     "added_ids": [
-      "CVE-2026-103406",
-      "CVE-2026-133469",
-      "CVE-2025-41450",
-      "CVE-2023-25914",
-      "CVE-2023-25915",
-      "CVE-2026-133324",
-      "CVE-2026-133275",
-      "CVE-2026-133311",
-      "CVE-2026-133303",
-      "CVE-2026-133323",
-      "CVE-2026-132224",
-      "CVE-2026-131914",
-      "CVE-2026-132165",
-      "CVE-2026-133968",
-      "CVE-2026-134624"
+      "CVE-2026-120705",
+      "CVE-2026-129243",
+      "CVE-2026-136716"
     ]
   },
   "caveats": [
-    "今回はCISA KEV（2026.11.25版・1,805件）の差分調査です。前回保存版（2026.11.20版・1,790件）から15件追加されました。",
-    "登録日から悪用開始日や被害件数は分かりません。CISAが示す対応期限は対象となる米国連邦機関向けです。",
-    "Mitel MiCollab（5件）とDanfoss AK-SM 800A Series（3件）は複数CVEが同日に追加されました。資産単位でまとめて確認してください。",
-    "前回の376論点と実影響事例は当時の文脈で保持しました。今回は個別組織の被害や復旧状況を再確認していません。"
+    "本版はCISA KEVの追加分のみ。NVD・GHSAの全件比較ではありません。",
+    "登録は悪用開始時刻や新規被害件数を示しません。"
   ],
   "records": [
+    {
+      "id": "kev-cve-2026-120705",
+      "kind": "delta",
+      "certainty": "confirmed-publication",
+      "title": "GeoServer — CVE-2026-120705",
+      "body": "CISA KEVに登録。登録日と個々の環境での被害発生時刻は別です。",
+      "action": "該当系列の 3.0.2、2.28.6、2.27.7 または以降のサポート対象修正版へ更新し、公開範囲を確認する。",
+      "time": "2026-11-27 · CISA KEV",
+      "date": "2026-11-27",
+      "kev_due_date": "2026-11-30",
+      "last_editorial_review": "2026-11-29 06:25 JST",
+      "monitoring_status": "newly-covered",
+      "cve_ids": [
+        "CVE-2026-120705"
+      ],
+      "sources": [
+        {
+          "name": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "vendor_guidance_url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html"
+    },
+    {
+      "id": "kev-cve-2026-129243",
+      "kind": "delta",
+      "certainty": "confirmed-publication",
+      "title": "GeoServer — CVE-2026-129243",
+      "body": "CISA KEVに登録。登録日と個々の環境での被害発生時刻は別です。",
+      "action": "該当系列の 3.0.2、2.28.6、2.27.7 または以降のサポート対象修正版へ更新し、公開範囲を確認する。",
+      "time": "2026-11-27 · CISA KEV",
+      "date": "2026-11-27",
+      "kev_due_date": "2026-11-30",
+      "last_editorial_review": "2026-11-29 06:25 JST",
+      "monitoring_status": "newly-covered",
+      "cve_ids": [
+        "CVE-2026-129243"
+      ],
+      "sources": [
+        {
+          "name": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "vendor_guidance_url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html"
+    },
+    {
+      "id": "kev-cve-2026-136716",
+      "kind": "delta",
+      "certainty": "confirmed-publication",
+      "title": "Drupal Core — CVE-2026-136716",
+      "body": "CISA KEVに登録。登録日と個々の環境での被害発生時刻は別です。",
+      "action": "該当系列の 11.4.14、11.3.23、10.6.23 または以降のサポート対象修正版へ更新し、公式手順に従って update.php を実行する。インストーラーへの外部アクセスと管理者アカウントの変更履歴を確認する。",
+      "time": "2026-11-27 · CISA KEV",
+      "date": "2026-11-27",
+      "kev_due_date": "2026-11-30",
+      "last_editorial_review": "2026-11-29 06:25 JST",
+      "monitoring_status": "newly-covered",
+      "cve_ids": [
+        "CVE-2026-136716"
+      ],
+      "sources": [
+        {
+          "name": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        }
+      ],
+      "vendor_guidance_url": "https://www.drupal.org/sa-core-2026-019"
+    },
     {
       "id": "kev-cve-2026-103406",
       "cve_ids": [
         "CVE-2026-103406"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -67,10 +122,10 @@
       "cve_ids": [
         "CVE-2026-133469"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -90,10 +145,10 @@
       "cve_ids": [
         "CVE-2025-41450"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -113,10 +168,10 @@
       "cve_ids": [
         "CVE-2023-25914"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -136,10 +191,10 @@
       "cve_ids": [
         "CVE-2023-25915"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -159,10 +214,10 @@
       "cve_ids": [
         "CVE-2026-133324"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -182,10 +237,10 @@
       "cve_ids": [
         "CVE-2026-133275"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -205,10 +260,10 @@
       "cve_ids": [
         "CVE-2026-133311"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -228,10 +283,10 @@
       "cve_ids": [
         "CVE-2026-133303"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -251,10 +306,10 @@
       "cve_ids": [
         "CVE-2026-133323"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-25",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -274,10 +329,10 @@
       "cve_ids": [
         "CVE-2026-132224"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-24",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -297,10 +352,10 @@
       "cve_ids": [
         "CVE-2026-131914"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-24",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -320,10 +375,10 @@
       "cve_ids": [
         "CVE-2026-132165"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-24",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -343,10 +398,10 @@
       "cve_ids": [
         "CVE-2026-133968"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-23",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -366,10 +421,10 @@
       "cve_ids": [
         "CVE-2026-134624"
       ],
-      "kind": "delta",
+      "kind": "scope-complement",
       "date": "2026-11-23",
-      "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "certainty": "prior-scope",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-26T03:35:00Z",
       "sources": [
         {
@@ -390,7 +445,7 @@
       "kind": "scope-complement",
       "date": "2026-11-18",
       "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-21T22:50:00Z",
       "sources": [
         {
@@ -438,7 +493,7 @@
       "kind": "scope-complement",
       "date": "2026-11-18",
       "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-21T22:50:00Z",
       "sources": [
         {
@@ -550,7 +605,7 @@
       "kind": "scope-complement",
       "date": "2026-11-19",
       "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-21T22:50:00Z",
       "sources": [
         {
@@ -612,7 +667,7 @@
       "kind": "scope-complement",
       "date": "2026-11-20",
       "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-21T22:50:00Z",
       "sources": [
         {
@@ -674,7 +729,7 @@
       "kind": "scope-complement",
       "date": "2026-11-18",
       "certainty": "confirmed-publication",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "retained-prior",
       "last_editorial_review": "2026-11-21T22:50:00Z",
       "sources": [
         {
@@ -85101,8 +85156,38 @@
       "sources": [
         "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       ]
+    },
+    "kev-cve-2026-120705": {
+      "scope": "unresolved",
+      "reason": {
+        "ja": "CISAの掲載から実被害の地理的範囲は判断できません。",
+        "en": "The KEV listing does not establish the geographic scope of confirmed incidents."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      ]
+    },
+    "kev-cve-2026-129243": {
+      "scope": "unresolved",
+      "reason": {
+        "ja": "CISAの掲載から実被害の地理的範囲は判断できません。",
+        "en": "The KEV listing does not establish the geographic scope of confirmed incidents."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      ]
+    },
+    "kev-cve-2026-136716": {
+      "scope": "unresolved",
+      "reason": {
+        "ja": "CISAの掲載から実被害の地理的範囲は判断できません。",
+        "en": "The KEV listing does not establish the geographic scope of confirmed incidents."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      ]
     }
   },
-  "source_register": "https://github.com/yomiplush/2026-world-is-a-fuck-incident/blob/main/data/2026-11-26-1235/incident-register.json",
+  "source_register": "https://github.com/yomiplush/2026-world-is-a-fuck-incident/blob/main/data/2026-11-29-0625/incident-register.json",
   "note": "Curated topic groups; not a worldwide incident count. See original evidence and caveats."
 }

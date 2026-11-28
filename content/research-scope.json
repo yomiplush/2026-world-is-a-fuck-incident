@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "snapshot": "2026-11-26-1235",
-  "register_sha256": "c53f680becb9bf2f434a91e02a6479a5a26c3ef4695e012adb8da2fb123713fe",
-  "reviewed_at": "2026-11-26T03:35:00Z",
+  "snapshot": "2026-11-29-0625",
+  "register_sha256": "b040c1bbc38c95c58b58055543494bf3b97d225697d0b455a8ab8e4379a418d8",
+  "reviewed_at": "2026-11-28T21:25:00Z",
   "records": {
     "gmo-domain-stop": {
       "scope": "japan",
@@ -4595,6 +4595,36 @@
       "reason": {
         "ja": "CISA KEVに追加された製品脆弱性の勧告で、対象製品・版・構成の条件が対処の適用範囲を決める。情報源の国や言語を地域限定の根拠にせず、世界各地の実被害も意味しない。",
         "en": "Product vulnerability advisory added to CISA KEV; affected product, version and configuration determine remediation applicability. Source country or language does not establish a regional restriction."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      ]
+    },
+    "kev-cve-2026-120705": {
+      "scope": "unresolved",
+      "reason": {
+        "ja": "CISAの掲載から実被害の地理的範囲は判断できません。",
+        "en": "The KEV listing does not establish the geographic scope of confirmed incidents."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      ]
+    },
+    "kev-cve-2026-129243": {
+      "scope": "unresolved",
+      "reason": {
+        "ja": "CISAの掲載から実被害の地理的範囲は判断できません。",
+        "en": "The KEV listing does not establish the geographic scope of confirmed incidents."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      ]
+    },
+    "kev-cve-2026-136716": {
+      "scope": "unresolved",
+      "reason": {
+        "ja": "CISAの掲載から実被害の地理的範囲は判断できません。",
+        "en": "The KEV listing does not establish the geographic scope of confirmed incidents."
       },
       "sources": [
         "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"

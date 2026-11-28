@@ -1,0 +1,32 @@
+{
+  "snapshot": "2026-11-29-0625",
+  "source_hash": "9c6cb1141ad9d5a001e327b3fa9c9338774d9ec532c2979b65f4c311405ee69e",
+  "register_hash": "b040c1bbc38c95c58b58055543494bf3b97d225697d0b455a8ab8e4379a418d8",
+  "target_count": 2,
+  "ready_count": 2,
+  "note": "Only complete source-matched Codex translations are published. Pending/unsupported languages are never filled with another language.",
+  "languages": [
+    {
+      "code": "en",
+      "native": "English",
+      "html": "en",
+      "dir": "ltr",
+      "en": "English",
+      "ja": "英語",
+      "status": "translated",
+      "url": "/database.en",
+      "archive": null
+    },
+    {
+      "code": "ja",
+      "native": "日本語",
+      "html": "ja",
+      "dir": "ltr",
+      "en": "Japanese",
+      "ja": "日本語",
+      "status": "source",
+      "url": "/database",
+      "archive": null
+    }
+  ]
+}
