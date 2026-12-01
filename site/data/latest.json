@@ -1,33 +1,90 @@
 {
-  "cutoff": "2026-11-28T21:25:00Z",
-  "cutoff_jst": "2026-11-29T06:25:00+09:00",
+  "cutoff": "2026-12-01T13:03:00Z",
+  "cutoff_jst": "2026-12-01T22:03:00+09:00",
   "counts": {
-    "record_topic_groups": 394,
-    "delta_topic_groups": 3,
-    "scope_complement_topic_groups": 391,
+    "record_topic_groups": 396,
+    "delta_topic_groups": 2,
+    "scope_complement_topic_groups": 394,
     "reference_only_topic_groups": 0,
     "verified_response_records": 4,
     "deduplicated_previous_references": 0
   },
   "collection_scope": "kev-only",
   "kev": {
-    "catalog_version": "2026.11.27",
-    "count": 1808,
+    "catalog_version": "2026.11.30",
+    "count": 1810,
     "same_bytes": false,
     "added_ids": [
-      "CVE-2026-120705",
-      "CVE-2026-129243",
-      "CVE-2026-136716"
+      "CVE-2026-61500",
+      "CVE-2026-125160"
     ]
   },
   "caveats": [
     "本版はCISA KEVの追加分のみ。NVD・GHSAの全件比較ではありません。",
-    "登録は悪用開始時刻や新規被害件数を示しません。"
+    "登録日は悪用の開始日や個々の被害発生日を示しません。",
+    "KEVの対処期限は米国連邦文民行政機関向けです。他の組織も自組織の公開状況とリスクに応じて速やかに対応してください。",
+    "過去の論点と現実への影響は前回の記録を引き継いでおり、今回再調査したものではありません。"
   ],
   "records": [
     {
-      "id": "kev-cve-2026-120705",
+      "id": "kev-cve-2026-61500",
       "kind": "delta",
+      "certainty": "confirmed-publication",
+      "title": "Rejetto HFS — CVE-2026-61500",
+      "body": "CISA KEVに追加。Rejetto HFS 3.0.0から3.2.1未満が対象で、管理者権限を奪われるおそれがあります。 KEV対処期限：2026-12-03。",
+      "action": "3.2.1以降のサポート対象版へ更新し、公開範囲と管理ログを確認する。すぐに更新できない場合は外部公開を停止する。",
+      "time": "2026-11-30 · CISA KEV",
+      "date": "2026-11-30",
+      "kev_due_date": "2026-12-03",
+      "last_editorial_review": "2026-12-01 22:03 JST",
+      "monitoring_status": "newly-covered",
+      "cve_ids": [
+        "CVE-2026-61500"
+      ],
+      "sources": [
+        {
+          "name": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        },
+        {
+          "name": "CVE Program / CNA record",
+          "url": "https://cveawg.mitre.org/api/cve/CVE-2026-61500"
+        },
+        {
+          "name": "HFS official release",
+          "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+        }
+      ]
+    },
+    {
+      "id": "kev-cve-2026-125160",
+      "kind": "delta",
+      "certainty": "confirmed-publication",
+      "title": "TYPO3 CMS — CVE-2026-125160",
+      "body": "CISA KEVに追加。TYPO3の公式勧告も、Form Frameworkの情報漏えいが実際に悪用されていると報告しています。 KEV対処期限：2026-12-14。",
+      "action": "該当系列の修正版（10.4.63、11.5.57、12.4.52 ELTS、13.4.40、14.3.12 LTS）以降へ更新し、アップロード保存先に制限の強いCSPが適用されているか確認する。",
+      "time": "2026-11-30 · CISA KEV",
+      "date": "2026-11-30",
+      "kev_due_date": "2026-12-14",
+      "last_editorial_review": "2026-12-01 22:03 JST",
+      "monitoring_status": "newly-covered",
+      "cve_ids": [
+        "CVE-2026-125160"
+      ],
+      "sources": [
+        {
+          "name": "CISA KEV Catalog",
+          "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        },
+        {
+          "name": "TYPO3-CORE-SA-2026-029",
+          "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+        }
+      ]
+    },
+    {
+      "id": "kev-cve-2026-120705",
+      "kind": "scope-complement",
       "certainty": "confirmed-publication",
       "title": "GeoServer — CVE-2026-120705",
       "body": "CISA KEVに登録。登録日と個々の環境での被害発生時刻は別です。",
@@ -36,7 +93,7 @@
       "date": "2026-11-27",
       "kev_due_date": "2026-11-30",
       "last_editorial_review": "2026-11-29 06:25 JST",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "carried-forward",
       "cve_ids": [
         "CVE-2026-120705"
       ],
@@ -50,7 +107,7 @@
     },
     {
       "id": "kev-cve-2026-129243",
-      "kind": "delta",
+      "kind": "scope-complement",
       "certainty": "confirmed-publication",
       "title": "GeoServer — CVE-2026-129243",
       "body": "CISA KEVに登録。登録日と個々の環境での被害発生時刻は別です。",
@@ -59,7 +116,7 @@
       "date": "2026-11-27",
       "kev_due_date": "2026-11-30",
       "last_editorial_review": "2026-11-29 06:25 JST",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "carried-forward",
       "cve_ids": [
         "CVE-2026-129243"
       ],
@@ -73,7 +130,7 @@
     },
     {
       "id": "kev-cve-2026-136716",
-      "kind": "delta",
+      "kind": "scope-complement",
       "certainty": "confirmed-publication",
       "title": "Drupal Core — CVE-2026-136716",
       "body": "CISA KEVに登録。登録日と個々の環境での被害発生時刻は別です。",
@@ -82,7 +139,7 @@
       "date": "2026-11-27",
       "kev_due_date": "2026-11-30",
       "last_editorial_review": "2026-11-29 06:25 JST",
-      "monitoring_status": "newly-covered",
+      "monitoring_status": "carried-forward",
       "cve_ids": [
         "CVE-2026-136716"
       ],
@@ -85186,8 +85243,31 @@
       "sources": [
         "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
       ]
+    },
+    "kev-cve-2026-61500": {
+      "scope": "global",
+      "reason": {
+        "ja": "対象製品・版で対処の適用範囲が決まります。世界各地で被害が確認されたという意味ではありません。",
+        "en": "Remediation applies according to product and version. This does not establish observed impact worldwide."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "https://cveawg.mitre.org/api/cve/CVE-2026-61500",
+        "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+      ]
+    },
+    "kev-cve-2026-125160": {
+      "scope": "global",
+      "reason": {
+        "ja": "対象製品・版で対処の適用範囲が決まります。世界各地で被害が確認されたという意味ではありません。",
+        "en": "Remediation applies according to product and version. This does not establish observed impact worldwide."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+      ]
     }
   },
-  "source_register": "https://github.com/yomiplush/2026-world-is-a-fuck-incident/blob/main/data/2026-11-29-0625/incident-register.json",
+  "source_register": "https://github.com/yomiplush/2026-world-is-a-fuck-incident/blob/main/data/2026-12-01-2203/incident-register.json",
   "note": "Curated topic groups; not a worldwide incident count. See original evidence and caveats."
 }

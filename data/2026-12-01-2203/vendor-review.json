@@ -1,0 +1,29 @@
+{
+  "verified": 2,
+  "sources": [
+    {
+      "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1",
+      "path": "data/2026-12-01-2203/hfs-release.html.gz",
+      "sha256": "bbbe5b92d7ec00f84ac470d34b351934b609f04e745a2b2729a21b31a682f680",
+      "fetched_at": "2026-12-01T13:08:10+00:00",
+      "status": 200,
+      "bytes": 150366
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-61500",
+      "path": "data/2026-12-01-2203/hfs-cve.json.gz",
+      "sha256": "2f4fb7b2dc7fd47d78d78228efbf02f0bb45b3fcf7751f4de38b5f6c4b081393",
+      "fetched_at": "2026-12-01T13:08:11+00:00",
+      "status": 200,
+      "bytes": 4399
+    },
+    {
+      "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029",
+      "path": "data/2026-12-01-2203/typo3-advisory.html.gz",
+      "sha256": "2df4d7532b4043481e4ae208d9404e341fd4c85f17fb2ac94d6d617c12cfc174",
+      "fetched_at": "2026-12-01T13:08:12+00:00",
+      "status": 200,
+      "bytes": 106438
+    }
+  ]
+}

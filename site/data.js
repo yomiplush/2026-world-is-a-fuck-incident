@@ -9254,13 +9254,6 @@ window.CONTENT.scenes.push(...[
     ]
   }
 ]);
-window.CONTENT.review = {"cutoff": "2026-11-28T21:25:00Z", "label": "2026-11-29 06:25 JST", "report": "/update-20261129-0625"};
-for (const lang of ['ja', 'en']) {
-  const c = window.CONTENT, en = lang === 'en';
-  c.scenes.find(s => s.id === 'intro')[lang].points[1] = '<a href="' + c.review.report + (en ? '.en' : '') + '">11/29 ' + (en ? 'latest report' : '最新記事') + ' →</a> · <a href="/?lang=' + lang + '#183">' + (en ? '6 new motion scenes' : '追加6画面') + ' →</a>';
-  c.ui[lang].coverSub = en ? '188 scenes. Six new scenes cover the CISA KEV additions for GeoServer and Drupal.' : '全188画面。追加6画面でGeoServerとDrupalのCISA KEV追加を図解。';
-}
-
 window.CONTENT.scenes.push(...[
   {
     "id": "motion-kev-1129-deadline",
@@ -9378,16 +9371,254 @@ window.CONTENT.scenes.push(...[
   }
 ]);
 
+window.CONTENT.scenes.push(...[
+  {
+    "id": "motion-kev-1201-overview",
+    "chapterBreak": true,
+    "stamp": "12.01 · 22:03 JST",
+    "reviewCutoff": "2026-12-01T13:03:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "KEV UPDATE",
+      "labels": [
+        "1,808",
+        "+2",
+        "1,810"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "KEVに2件追加",
+      "lede": "前回保存版の1,808件から1,810件へ。追加対象はRejetto HFSとTYPO3 CMS。",
+      "points": [
+        "前回保存版の1,808件から1,810件へ。追加対象はRejetto HFSとTYPO3 CMS。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "2 additions to KEV",
+      "lede": "The saved catalog grew from 1,808 to 1,810 entries. The additions cover Rejetto HFS and TYPO3 CMS.",
+      "points": [
+        "The saved catalog grew from 1,808 to 1,810 entries. The additions cover Rejetto HFS and TYPO3 CMS."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary source",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1201-hfs",
+    "stamp": "12.01 · 22:03 JST",
+    "reviewCutoff": "2026-12-01T13:03:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "REJETTO HFS",
+      "labels": [
+        "INVENTORY",
+        "UPDATE",
+        "REVIEW"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "Rejetto HFS — CVE-2026-61500",
+      "lede": "3.2.1以降のサポート対象版へ更新し、公開範囲と管理ログを確認する。すぐに更新できない場合は外部公開を停止する。",
+      "points": [
+        "3.2.1以降のサポート対象版へ更新し、公開範囲と管理ログを確認する。すぐに更新できない場合は外部公開を停止する。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "Rejetto HFS — CVE-2026-61500",
+      "lede": "Update to a supported version at or above 3.2.1 and review exposure and administrative logs. Remove external access if you cannot update promptly.",
+      "points": [
+        "Update to a supported version at or above 3.2.1 and review exposure and administrative logs. Remove external access if you cannot update promptly."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary source",
+        "url": "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1201-typo3",
+    "stamp": "12.01 · 22:03 JST",
+    "reviewCutoff": "2026-12-01T13:03:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "TYPO3 CMS",
+      "labels": [
+        "FORM",
+        "UPDATE",
+        "CSP"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "TYPO3 CMS — CVE-2026-125160",
+      "lede": "該当系列の修正版（10.4.63、11.5.57、12.4.52 ELTS、13.4.40、14.3.12 LTS）以降へ更新し、アップロード保存先に制限の強いCSPが適用されているか確認する。",
+      "points": [
+        "該当系列の修正版（10.4.63、11.5.57、12.4.52 ELTS、13.4.40、14.3.12 LTS）以降へ更新し、アップロード保存先に制限の強いCSPが適用されているか確認する。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "TYPO3 CMS — CVE-2026-125160",
+      "lede": "Update to the applicable fixed version (10.4.63, 11.5.57 or 12.4.52 ELTS; 13.4.40 or 14.3.12 LTS) or later, and verify that a restrictive CSP is applied to the upload storage location.",
+      "points": [
+        "Update to the applicable fixed version (10.4.63, 11.5.57 or 12.4.52 ELTS; 13.4.40 or 14.3.12 LTS) or later, and verify that a restrictive CSP is applied to the upload storage location."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary source",
+        "url": "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1201-deadlines",
+    "stamp": "12.01 · 22:03 JST",
+    "reviewCutoff": "2026-12-01T13:03:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "CISA DUE DATES",
+      "labels": [
+        "DEC 03",
+        "DEC 14",
+        "FCEB"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "KEVの対処期限",
+      "lede": "HFSは12月3日、TYPO3は12月14日。期限は米国連邦文民行政機関向け。",
+      "points": [
+        "HFSは12月3日、TYPO3は12月14日。期限は米国連邦文民行政機関向け。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "KEV remediation dates",
+      "lede": "December 3 for HFS and December 14 for TYPO3. These deadlines apply to U.S. federal civilian executive branch agencies.",
+      "points": [
+        "December 3 for HFS and December 14 for TYPO3. These deadlines apply to U.S. federal civilian executive branch agencies."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary source",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1201-triage",
+    "stamp": "12.01 · 22:03 JST",
+    "reviewCutoff": "2026-12-01T13:03:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "RESPONSE",
+      "labels": [
+        "EXPOSURE",
+        "PATCH",
+        "LOGS"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "更新と調査は別",
+      "lede": "更新の適用と侵害の有無の確認は別です。公開していた対象資産は、更新後も管理操作や構成変更の履歴を確認してください。",
+      "points": [
+        "更新の適用と侵害の有無の確認は別です。公開していた対象資産は、更新後も管理操作や構成変更の履歴を確認してください。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "Patch and investigate separately",
+      "lede": "Applying an update does not establish whether compromise occurred. For affected assets that were exposed, check administrative activity and configuration history even after patching.",
+      "points": [
+        "Applying an update does not establish whether compromise occurred. For affected assets that were exposed, check administrative activity and configuration history even after patching."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary source",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  },
+  {
+    "id": "motion-kev-1201-scope",
+    "stamp": "12.01 · 22:03 JST",
+    "reviewCutoff": "2026-12-01T13:03:00Z",
+    "visual": {
+      "type": "reviewScope",
+      "heading": "EVIDENCE",
+      "labels": [
+        "CATALOG",
+        "COMPARE",
+        "VERIFY"
+      ]
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "CISA KEV",
+      "title": "登録日＝被害発生日ではない",
+      "lede": "本版はCISA KEVの追加分のみ。NVD・GHSAの全件比較ではありません。",
+      "points": [
+        "本版はCISA KEVの追加分のみ。NVD・GHSAの全件比較ではありません。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV",
+      "title": "Listing date is not an incident date",
+      "lede": "This edition covers CISA KEV additions only. It is not a comprehensive comparison of NVD or GHSA.",
+      "points": [
+        "This edition covers CISA KEV additions only. It is not a comprehensive comparison of NVD or GHSA."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Primary source",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      }
+    ]
+  }
+]);
+window.CONTENT.review = {"cutoff": "2026-12-01T13:03:00Z", "label": "2026-12-01 22:03 JST", "report": "/update-20261201-2203"};
+for (const lang of ['ja', 'en']) {
+  const c = window.CONTENT, en = lang === 'en';
+  c.scenes.find(s => s.id === 'intro')[lang].points[1] = '<a href="' + c.review.report + (en ? '.en' : '') + '">12/1 ' + (en ? 'latest report' : '最新記事') + ' →</a> · <a href="/?lang=' + lang + '#189">' + (en ? '6 new motion scenes' : '追加6画面') + ' →</a>';
+  c.ui[lang].coverSub = en ? '194 scenes. Six new scenes cover the CISA KEV additions for Rejetto HFS and TYPO3.' : '全194画面。追加6画面でRejetto HFSとTYPO3のCISA KEV追加を図解。';
+}
+
 /* Motion translation availability (generated by tools/check-motion-locales.cjs). */
 window.MOTION_LOCALE_STATUS = {
   "en": {
     "ready": true,
-    "translated": 188,
-    "total": 188
+    "translated": 194,
+    "total": 194
   },
   "ja": {
     "ready": true,
-    "translated": 188,
-    "total": 188
+    "translated": 194,
+    "total": 194
   }
 };

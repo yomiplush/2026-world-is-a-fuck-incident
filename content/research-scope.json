@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "snapshot": "2026-11-29-0625",
-  "register_sha256": "b040c1bbc38c95c58b58055543494bf3b97d225697d0b455a8ab8e4379a418d8",
-  "reviewed_at": "2026-11-28T21:25:00Z",
+  "snapshot": "2026-12-01-2203",
+  "register_sha256": "32ef9087d97051bab7a8c48495df5b1105c1c9d51ccdb8bb7432205e5035c804",
+  "reviewed_at": "2026-12-01T13:03:00Z",
   "records": {
     "gmo-domain-stop": {
       "scope": "japan",
@@ -4628,6 +4628,29 @@
       },
       "sources": [
         "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+      ]
+    },
+    "kev-cve-2026-61500": {
+      "scope": "global",
+      "reason": {
+        "ja": "対象製品・版で対処の適用範囲が決まります。世界各地で被害が確認されたという意味ではありません。",
+        "en": "Remediation applies according to product and version. This does not establish observed impact worldwide."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "https://cveawg.mitre.org/api/cve/CVE-2026-61500",
+        "https://github.com/rejetto/hfs/releases/tag/v3.2.1"
+      ]
+    },
+    "kev-cve-2026-125160": {
+      "scope": "global",
+      "reason": {
+        "ja": "対象製品・版で対処の適用範囲が決まります。世界各地で被害が確認されたという意味ではありません。",
+        "en": "Remediation applies according to product and version. This does not establish observed impact worldwide."
+      },
+      "sources": [
+        "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+        "https://news.typo3.com/security/advisory/typo3-core-sa-2026-029"
       ]
     }
   }
