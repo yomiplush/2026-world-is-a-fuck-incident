@@ -16,27 +16,27 @@ PAGE_SIZE = 20
 
 ULTRA_CSS = (
     ":root{color-scheme:dark light}"
-    "body{font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"
-    "max-width:74ch;margin:0 auto;padding:12px 14px;background:#090d12;color:#e6edf3}"
-    "a{color:#79c0ff}a:visited{color:#b392f0}a:focus-visible{outline:2px solid #ffb545;outline-offset:2px}"
+    "body{font:15px/1.58 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;"
+    "max-width:74ch;margin:0 auto;padding:12px 14px;background:#060d1a;color:#edf4fc}"
+    "a{color:#5aa2ff}a:visited{color:#9ab8ff}a:focus-visible{outline:2px solid #85bcff;outline-offset:2px}"
     "header,footer,nav,section,article{margin:0 0 14px}"
     "nav a{margin-right:10px;display:inline-block}"
-    "h1{font-size:1.25rem;margin:.3em 0}h2{font-size:1.05rem;border-bottom:1px solid #30363d;padding-bottom:3px}"
+    "h1{font-size:1.2rem;margin:.3em 0}h2{font-size:1.02rem;border-bottom:1px solid #1e3558;padding-bottom:3px}"
     "h3{font-size:.98rem;margin:.6em 0 .25em}"
-    "article{border-left:2px solid #30363d;padding-left:10px}"
-    ".meta{color:#9fb0c0;font-size:.88rem}.tag{border:1px solid #58a6ff;padding:0 4px;font-size:.82rem}"
-    ".skip{position:absolute;left:-9999px}.skip:focus{position:static;display:inline-block;padding:4px 8px;background:#ffb545;color:#05080d}"
-    "@media(prefers-color-scheme:light){body{background:#fff;color:#111}a{color:#0550ae}a:visited{color:#5a32a3}.meta{color:#444}article{border-color:#bbb}}"
+    "article{border-left:2px solid #264573;padding-left:10px}"
+    ".meta{color:#8da8cb;font-size:.86rem}.tag{border:1px solid #5aa2ff;padding:0 4px;font-size:.8rem}"
+    ".skip{position:absolute;left:-9999px}.skip:focus{position:static;display:inline-block;padding:4px 8px;background:#5aa2ff;color:#060d1a}"
+    "@media(prefers-color-scheme:light){body{background:#f7faff;color:#0b1629}a{color:#1b5bb5}a:visited{color:#4b3f99}.meta{color:#3c5473}article{border-color:#9db7db}}"
 )
 
 LITE_CSS = (
     ULTRA_CSS
     + "body{font-family:system-ui,-apple-system,sans-serif;max-width:86ch}"
-    + "header{border-bottom:1px solid #30363d;padding-bottom:10px}"
+    + "header{border-bottom:1px solid #1e3558;padding-bottom:10px}"
     + ".grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}"
-    + ".card{border:1px solid #30363d;padding:10px 12px;border-radius:4px;background:#0f1620}"
-    + ".badge{display:inline-block;border:1px solid #ffb545;padding:1px 6px;font-size:.8rem;margin-right:6px}"
-    + "@media(prefers-color-scheme:light){.card{background:#f6f8fa;border-color:#d0d7de}}"
+    + ".card{border:1px solid #1e3558;padding:10px 12px;border-radius:3px;background:#0b1629}"
+    + ".badge{display:inline-block;border:1px solid #5aa2ff;padding:1px 6px;font-size:.78rem;margin-right:6px}"
+    + "@media(prefers-color-scheme:light){.card{background:#eef4fc;border-color:#c2d4ec}}"
 )
 
 

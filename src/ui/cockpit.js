@@ -25,9 +25,27 @@
   const packetMeterEl = document.getElementById('ib-packet-meter');
   const loadAllBtn = document.getElementById('ib-load-all');
   const cmdTriggerBtn = document.getElementById('ib-cmd-open');
-  const heroBgEl = document.getElementById('ib-hero-bg');
+  const filterToggleBtn = document.getElementById('ib-filter-toggle');
+  const filterPanelEl = document.getElementById('ib-filter-panel');
+  const andeToggleBtn = document.getElementById('ib-ande-toggle');
+  const andePopoverEl = document.getElementById('ib-ande-popover');
 
   if (!resultsEl || !window.IB_SECTOR_LOADER) return;
+
+  if (filterToggleBtn && filterPanelEl) {
+    filterToggleBtn.addEventListener('click', function () {
+      const next = filterPanelEl.hidden;
+      filterPanelEl.hidden = !next;
+      filterToggleBtn.setAttribute('aria-expanded', String(next));
+    });
+  }
+  if (andeToggleBtn && andePopoverEl) {
+    andeToggleBtn.addEventListener('click', function () {
+      const next = andePopoverEl.hidden;
+      andePopoverEl.hidden = !next;
+      andeToggleBtn.setAttribute('aria-expanded', String(next));
+    });
+  }
 
   const copy = isEn ? {
     loadingSector: 'Loading sector {label} (~{kb} KB)…',
@@ -95,18 +113,6 @@
     return '#';
   }
 
-  // Reuse existing entry-map webp subtly in STANDARD+ only (never in ULTRA_LITE/LITE)
-  function syncHeroBackdrop() {
-    if (!heroBgEl) return;
-    const allowed = !window.ANDE || window.ANDE.canLoad('image', { encodedBytes: 60000 }).allowed;
-    if (allowed) {
-      const img = window.innerWidth <= 640 ? '/images/entry-map-768.webp' : '/images/entry-map-1440.webp';
-      heroBgEl.style.backgroundImage = 'url("' + img + '")';
-    } else {
-      heroBgEl.style.backgroundImage = '';
-    }
-  }
-
   const loader = window.IB_SECTOR_LOADER.createSectorLoader({
     lang,
     onStateChange: function (ev) {
@@ -140,15 +146,23 @@
     });
   }
 
+  function humanSectorLabel(s, idx) {
+    if (s.granularity === 'week') {
+      const range = s.from && s.to ? (s.from.slice(5).replace('-', '/') + '–' + s.to.slice(5).replace('-', '/')) : s.id;
+      if (idx === 0) return (isEn ? 'This week ' : '今週 ') + range;
+      if (idx === 1) return (isEn ? 'Last week ' : '先週 ') + range;
+      return range;
+    }
+    return isEn ? ('Archive ' + s.id) : (s.id + ' 月次');
+  }
+
   function updatePacketMeter() {
     const m = loader.getManifest();
     if (!m) return;
     const loadedCount = m.sectors.filter(function (s) { return loader.isLoaded(s.id); }).length;
+    const profile = window.ANDE ? window.ANDE.getProfile() : 'STANDARD';
     if (packetMeterEl) {
-      packetMeterEl.textContent = copy.loadedMeter
-        .replace('{loaded}', String(loadedCount))
-        .replace('{total}', String(m.sectors.length))
-        .replace('{kb}', fmtKb(loader.getSessionBytes()));
+      packetMeterEl.textContent = (isEn ? 'Net: ' : '通信: ') + fmtKb(loader.getSessionBytes()) + ' KB · ' + profile + ' ▾';
     }
     if (loadAllBtn) {
       const rem = loader.getRemainingStats();
@@ -157,9 +171,7 @@
         loadAllBtn.disabled = true;
       } else {
         loadAllBtn.disabled = false;
-        loadAllBtn.textContent = copy.loadAll
-          .replace('{n}', String(rem.count))
-          .replace('{kb}', fmtKb(rem.gzipBytes));
+        loadAllBtn.textContent = (isEn ? 'Load all (+' : '全件 (+') + fmtKb(rem.gzipBytes) + ' KB)';
       }
     }
   }
@@ -201,12 +213,12 @@
       } else {
         const dot = document.createElement('span');
         dot.setAttribute('aria-hidden', 'true');
-        dot.textContent = loaded ? '●' : (s.granularity === 'month' ? '📦' : '○');
+        dot.textContent = loaded ? '●' : '○';
         btn.appendChild(dot);
       }
 
       const lbl = document.createElement('span');
-      lbl.textContent = s.label + ' (' + s.count + ')';
+      lbl.textContent = humanSectorLabel(s, i) + ' (' + s.count + ')';
       const sz = document.createElement('span');
       sz.className = 'ib-sector-size';
       sz.textContent = loaded ? copy.loadedTag : ('+' + fmtKb(s.gzipBytes) + ' KB');
@@ -475,8 +487,7 @@
     if (el) el.addEventListener('change', function () { applyFiltersWithFade(true); });
   });
 
-  // Boot: load tiny manifest (~850 B), then load ONLY latest week sector (~2 KB) unless ULTRA_LITE/Save-Data
-  syncHeroBackdrop();
+  // Boot: load tiny manifest (~800 B), then load ONLY latest week sector (~2.2 KB) unless ULTRA_LITE/Save-Data
   loader.loadManifest().then(function (m) {
     renderSectorStrip();
     updatePacketMeter();

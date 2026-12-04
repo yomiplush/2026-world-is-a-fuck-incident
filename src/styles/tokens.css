@@ -1,48 +1,49 @@
 /**
- * Infosec Briefing 2.0 — 3-Layer Design Tokens
- * Tactical Obsidian x Signal Precision (WCAG 2.2 AA contrast)
+ * Infosec Briefing 2.0 — 「蒼（Ao）」Editorial Design System Tokens
+ * Deep Indigo / Prussian Blue / Ice White — zero neon AI slop, WCAG 2.2 AA/AAA.
  */
 :root {
-  /* Layer 1: Primitives */
-  --p-obsidian-950: #05080d;
-  --p-obsidian-900: #0a1018;
-  --p-obsidian-800: #0f1722;
-  --p-obsidian-700: #162232;
-  --p-slate-600: #243447;
-  --p-slate-500: #354b63;
-  --p-slate-300: #9cb3c9;
-  --p-slate-100: #edf3f9;
-  --p-cyan-400: #58e0ff;
-  --p-cyan-300: #8aeaff;
-  --p-amber-400: #ffb545;
-  --p-crimson-400: #ff6b6b;
-  --p-emerald-400: #4ee08a;
+  /* Layer 1: Traditional Deep Ao Primitives */
+  --ao-950: #060d1a;   /* 蒼墨 Ao-zumi (Canvas) */
+  --ao-900: #0b1629;   /* 深藍 Shin-ai (Primary Surface) */
+  --ao-800: #10203a;   /* 紺碧 Konpeki (Elevated Surface) */
+  --ao-700: #162b4d;   /* 群青暗 Gunjo-dark (Hover / Selected) */
+  --ao-400: #5aa2ff;   /* 蒼 Cobalt Azure (Primary Accent) */
+  --ao-300: #85bcff;   /* 浅葱明 Light Azure */
+  --ink-100: #edf4fc;  /* 氷白 Hyohaku (Primary Ink, >15:1) */
+  --ink-300: #8da8cb;  /* 青鈍 Aonibi (Secondary Ink, >6.5:1) */
+  --ink-500: #5c789c;  /* 鉄紺 Muted Meta */
+
+  /* Semantic Editorial Inks (muted, authoritative) */
+  --sig-kev: #e5534b;      /* 朱 Vermilion */
+  --sig-patch: #3fb994;    /* 青磁 Seiji */
+  --sig-warn: #d89b3c;     /* 黄土 Ochre */
 
   /* Layer 2: Semantic */
-  --bg-canvas: var(--p-obsidian-950);
-  --bg-surface: var(--p-obsidian-900);
-  --bg-elevated: var(--p-obsidian-800);
-  --bg-hover: var(--p-obsidian-700);
-  --border-subtle: rgba(88, 224, 255, 0.14);
-  --border-strong: rgba(88, 224, 255, 0.34);
-  --text-primary: var(--p-slate-100);
-  --text-muted: var(--p-slate-300);
-  --signal-accent: var(--p-cyan-400);
-  --signal-kev: var(--p-crimson-400);
-  --signal-warn: var(--p-amber-400);
-  --signal-ok: var(--p-emerald-400);
-  --focus-ring: var(--p-amber-400);
+  --bg-canvas: var(--ao-950);
+  --bg-surface: var(--ao-900);
+  --bg-elevated: var(--ao-800);
+  --bg-hover: var(--ao-700);
+  --border-subtle: rgba(138, 180, 240, 0.16);
+  --border-strong: rgba(138, 180, 240, 0.36);
+  --text-primary: var(--ink-100);
+  --text-muted: var(--ink-300);
+  --signal-accent: var(--ao-400);
+  --signal-kev: var(--sig-kev);
+  --signal-warn: var(--sig-warn);
+  --signal-ok: var(--sig-patch);
+  --focus-ring: var(--ao-300);
 
-  /* Layer 3: Component & Motion */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-pill: 999px;
+  /* Layer 3: Architectural Geometry & Restrained Motion */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-pill: 3px;
   --font-sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --motion-fast: 150ms;
-  --motion-base: 240ms;
-  --motion-slow: 360ms;
+  --motion-fast: 140ms;
+  --motion-base: 200ms;
+  --motion-slow: 280ms;
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-elevated: 0 12px 32px rgba(2, 6, 16, 0.55);
 }

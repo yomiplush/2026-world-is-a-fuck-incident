@@ -38,6 +38,7 @@ const andeFiles=[
 const ande=javascript('ande',andeFiles,{},'es2015');
 outputs['ande.js']=outputs[ande];
 const cockpitJs=javascript('cockpit',[
+ '../src/ui/xmb-wave.js',
  '../src/ui/sector-loader.js',
  '../src/ui/drawer.js',
  '../src/ui/command-palette.js',
