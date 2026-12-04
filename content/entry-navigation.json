@@ -37,31 +37,31 @@
   "boot": {
     "ja": {
       "heading": "INFOSEC BRIEFING",
-      "sub": "INTELLIGENCE TERMINAL",
+      "sub": "CRT-640x400  //  INTELLIGENCE TERMINAL",
       "skip": "SKIP [ESC]",
       "skip_label": "起動画面をスキップしてホームへ移動",
       "lines": [
-        "[BOOT] インターフェースを初期化しています...",
-        "[ OK ] ナビゲーションモジュール準備完了",
-        "[ OK ] 言語プロファイル適用完了",
-        "[ OK ] ネットワークプロファイル選択完了",
-        "[ OK ] インテリジェンス画面準備完了"
+        "MEMORY CHECK ...... OK  (DOM READY)",
+        "NAV MODULE   ...... OK  (7 NODES)",
+        "LOCALE ROM   ...... OK",
+        "NET PROFILE  ...... OK",
+        "INTERFACE    ...... READY"
       ],
-      "ready": "SYSTEM READY_"
+      "ready": "> SYSTEM READY"
     },
     "en": {
       "heading": "INFOSEC BRIEFING",
-      "sub": "INTELLIGENCE TERMINAL",
+      "sub": "CRT-640x400  //  INTELLIGENCE TERMINAL",
       "skip": "SKIP [ESC]",
       "skip_label": "Skip startup sequence and open navigation hub",
       "lines": [
-        "[BOOT] Initializing interface...",
-        "[ OK ] Navigation modules ready",
-        "[ OK ] Language profile applied",
-        "[ OK ] Network profile selected",
-        "[ OK ] Intelligence interface ready"
+        "MEMORY CHECK ...... OK  (DOM READY)",
+        "NAV MODULE   ...... OK  (7 NODES)",
+        "LOCALE ROM   ...... OK",
+        "NET PROFILE  ...... OK",
+        "INTERFACE    ...... READY"
       ],
-      "ready": "SYSTEM READY_"
+      "ready": "> SYSTEM READY"
     }
   },
   "nodes": [

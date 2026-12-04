@@ -31,12 +31,11 @@ test('site/index.html renders inline SVG sprite, semantic hub nodes, hidden boot
   assert.ok(html.includes(`datetime="${latest.cutoff_jst}"`), 'header must display dynamic latest cutoff timestamp');
 });
 
-test('terminal-boot.js respects bypass, reduced-motion, reduced profile, saveData, and tab session', () => {
+test('terminal-boot.js runs on direct visits/reloads and respects bypass, reduced-motion, reduced profile, saveData, and back_forward', () => {
   function loadBoot(env) {
     const scope = {
       window: {
-        matchMedia: () => ({ matches: Boolean(env.reducedMotion) }),
-        sessionStorage: env.storage || { getItem: () => env.seen ? '1' : null, setItem: () => {} }
+        matchMedia: () => ({ matches: Boolean(env.reducedMotion) })
       },
       document: { documentElement: { dataset: { ibProfile: env.profile || 'full' } } },
       navigator: { connection: env.connection || null },
@@ -47,14 +46,11 @@ test('terminal-boot.js respects bypass, reduced-motion, reduced profile, saveDat
   }
 
   assert.equal(loadBoot({}).shouldRun({ bypass: false, profile: 'full' }), true);
+  assert.equal(loadBoot({ navType: 'reload' }).shouldRun({ bypass: false, profile: 'full' }), true);
   assert.equal(loadBoot({}).shouldRun({ bypass: true, profile: 'full' }), false);
   assert.equal(loadBoot({ reducedMotion: true }).shouldRun({ bypass: false, profile: 'full' }), false);
-  assert.equal(loadBoot({ seen: true }).shouldRun({ bypass: false, profile: 'full' }), false);
   assert.equal(loadBoot({ navType: 'back_forward' }).shouldRun({ bypass: false, profile: 'full' }), false);
   assert.equal(loadBoot({ profile: 'reduced' }).shouldRun({ bypass: false, profile: 'reduced' }), false);
   assert.equal(loadBoot({ connection: { saveData: true } }).shouldRun({ bypass: false, profile: 'full' }), false);
   assert.equal(loadBoot({ connection: { effectiveType: '2g' } }).shouldRun({ bypass: false, profile: 'full' }), false);
-  // Storage throwing SecurityError must not throw
-  const throwingStorage = { getItem() { throw new Error('SecurityError'); }, setItem() { throw new Error('SecurityError'); } };
-  assert.equal(loadBoot({ storage: throwingStorage }).shouldRun({ bypass: false, profile: 'full' }), true);
 });

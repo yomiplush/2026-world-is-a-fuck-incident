@@ -7,7 +7,7 @@
  */
 
 /* =========================================================================
-   1. Monochromatic Phosphor-Green Terminal Boot Splash (transparent fade-out)
+   1. Retro PC-8801mkII / PC-9801mkII Coarse-Dot CRT Boot Splash
    ========================================================================= */
 .ib-boot {
   position: fixed;
@@ -16,10 +16,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px;
+  padding: clamp(14px, 3vw, 32px);
   background: #030906;
   color: #66d98a;
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-smooth: never;
+  -webkit-font-smoothing: none;
   opacity: 0;
   transition: opacity 220ms ease-out;
 }
@@ -30,114 +32,161 @@
   opacity: 0;
   pointer-events: none;
 }
+/* Coarse horizontal CRT scanlines (3px pitch) */
 .ib-boot-scan {
   position: absolute;
   inset: 0;
+  z-index: 3;
   pointer-events: none;
-  opacity: 0.14;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(102, 217, 138, 0.22) 0 1px,
-    transparent 1px 4px
+    rgba(0, 0, 0, 0.42) 0 1px,
+    transparent 1px 3px
+  );
+}
+/* Coarse vertical dot-matrix aperture mask (3px pitch) */
+.ib-boot-dots {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.26) 0 1px,
+    transparent 1px 3px
   );
 }
 .ib-boot-frame {
   position: relative;
-  z-index: 1;
-  width: min(100%, 540px);
-  border: 1px solid #244c35;
-  background: #040d08;
-  padding: 22px 24px 20px;
+  z-index: 2;
+  width: min(100%, 820px);
+  border: 2px solid #66d98a;
+  outline: 2px solid #244c35;
+  outline-offset: 6px;
+  background: #030a06;
+  padding: clamp(20px, 3.6vw, 40px);
 }
 .ib-boot-top {
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #244c35;
+  padding-bottom: 18px;
+  border-bottom: 2px solid #244c35;
+}
+.ib-boot-brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.ib-boot-emblem {
+  width: clamp(40px, 5vw, 56px);
+  height: clamp(40px, 5vw, 56px);
+  flex-shrink: 0;
+  color: #66d98a;
+  image-rendering: pixelated;
+}
+.ib-boot-pixel-pulse {
+  animation: ib-dot-step 360ms steps(2, end) infinite;
+}
+@keyframes ib-dot-step {
+  0% { opacity: 1; }
+  50% { opacity: 0.25; }
 }
 .ib-boot-title {
   margin: 0;
-  font-size: 14px;
+  font-size: clamp(22px, 3.2vw, 34px);
   font-weight: 700;
+  line-height: 1.1;
   letter-spacing: 0.14em;
   color: #a5f5bd;
+  text-shadow: 2px 2px 0 #153622;
 }
 .ib-boot-sub {
-  margin: 4px 0 0;
-  font-size: 11px;
+  margin: 6px 0 0;
+  font-size: clamp(12px, 1.3vw, 15px);
   letter-spacing: 0.12em;
   color: #427956;
 }
 .ib-boot-skip {
   min-height: 44px;
   min-width: 44px;
-  padding: 0 12px;
-  border: 1px solid #244c35;
+  padding: 0 16px;
+  border: 2px solid #66d98a;
   background: #030906;
   color: #a5f5bd;
-  font: 600 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  letter-spacing: 0.08em;
+  font: 700 13px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.1em;
   cursor: pointer;
   white-space: nowrap;
 }
 .ib-boot-skip:hover,
 .ib-boot-skip:focus-visible {
-  border-color: #66d98a;
-  background: #0a2014;
+  background: #66d98a;
+  color: #030906;
   outline: 2px solid #a5f5bd;
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 .ib-boot-log {
   list-style: none;
-  margin: 16px 0;
+  margin: clamp(18px, 3vh, 28px) 0;
   padding: 0;
   display: grid;
-  gap: 7px;
-  font-size: 12px;
-  line-height: 1.5;
+  gap: 10px;
+  font-size: clamp(14px, 1.8vw, 21px);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.05em;
 }
 .ib-boot-line {
-  color: #427956;
-  opacity: 0.2;
-  transform: translateY(2px);
-  transition: opacity 110ms ease-out, transform 110ms ease-out, color 110ms ease-out;
+  color: #244c35;
+  opacity: 0;
+  white-space: pre-wrap;
 }
 .ib-boot-line.is-visible {
   color: #66d98a;
   opacity: 1;
-  transform: translateY(0);
 }
 .ib-boot-line:first-child.is-visible {
   color: #a5f5bd;
 }
-.ib-boot-progress {
-  height: 3px;
-  width: 100%;
-  background: #0e2418;
-  border: 1px solid #244c35;
-  overflow: hidden;
+.ib-boot-meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 14px;
+  border-top: 2px solid #244c35;
+  font-size: clamp(14px, 1.8vw, 20px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #66d98a;
 }
-.ib-boot-bar {
-  height: 100%;
-  width: 100%;
-  background: #66d98a;
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 140ms ease-out;
+.ib-boot-meter-label {
+  color: #427956;
+}
+.ib-boot-blocks {
+  color: #a5f5bd;
+  letter-spacing: 0.04em;
+}
+.ib-boot-pct {
+  color: #66d98a;
 }
 .ib-boot-ready {
-  margin: 12px 0 0;
-  font-size: 12px;
+  margin: 18px 0 0;
+  font-size: clamp(17px, 2.2vw, 24px);
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #a5f5bd;
   opacity: 0;
-  transition: opacity 120ms ease-out;
 }
 .ib-boot-ready.is-visible {
   opacity: 1;
+}
+.ib-boot-cursor {
+  display: inline-block;
+  animation: ib-dot-step 480ms steps(2, end) infinite;
 }
 
 /* =========================================================================
@@ -750,7 +799,8 @@ html[data-ib-profile="reduced"] .ib-sec-link {
 @media (prefers-reduced-motion: reduce) {
   .ib-boot,
   .ib-boot-line,
-  .ib-boot-bar,
+  .ib-boot-pixel-pulse,
+  .ib-boot-cursor,
   .ib-boot-ready,
   #ib-hub-nav.entry-links a,
   .ib-lang-btn,

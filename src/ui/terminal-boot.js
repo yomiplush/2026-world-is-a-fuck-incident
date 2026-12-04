@@ -1,22 +1,22 @@
 /**
- * Infosec Briefing — Progressive-Enhancement Terminal Boot Controller.
+ * Infosec Briefing — Retro CRT (PC-8801mkII / PC-9801mkII inspired) Boot Controller.
  *
- * Displays a restrained phosphor-green terminal initialization sequence once
- * per browser-tab session on the standard homepage under Full profile and
- * non-reduced-motion conditions.
+ * Displays a coarse dot-matrix phosphor-green terminal initialization sequence
+ * on each direct homepage visit under Full profile and non-reduced-motion conditions.
  *
  * Guarantees:
  * - Static HTML keeps #ib-boot hidden; JS-disabled visitors see the hub directly.
  * - Fails open on any error (overlay hidden immediately).
- * - Never exceeds 1800 ms (target ~950 ms); never replays on back/forward nav.
+ * - Target ~1250 ms, hard cap 1800 ms; skipped on back/forward nav & deep links.
  * - Immediately skippable via Skip button, Enter, or Escape.
+ * - Transparent fade-out directly into the dark hub (zero white flash).
  * - Zero innerHTML, zero eval, zero external requests.
  */
 (function () {
   'use strict';
 
-  var SESSION_KEY = 'ib_boot_seen_v1';
   var HARD_CAP_MS = 1800;
+  var BLOCK_COUNT = 20;
 
   function isBackForwardNavigation() {
     try {
@@ -28,20 +28,6 @@
       }
     } catch (_) { /* ignore */ }
     return false;
-  }
-
-  function hasSeenInTab() {
-    try {
-      return window.sessionStorage && window.sessionStorage.getItem(SESSION_KEY) === '1';
-    } catch (_) {
-      return false;
-    }
-  }
-
-  function markSeenInTab() {
-    try {
-      if (window.sessionStorage) window.sessionStorage.setItem(SESSION_KEY, '1');
-    } catch (_) { /* storage unavailable — fail open without error */ }
   }
 
   function isReducedMotion() {
@@ -56,7 +42,6 @@
     if (!opts || opts.bypass) return false;
     if (isReducedMotion()) return false;
     if (isBackForwardNavigation()) return false;
-    if (hasSeenInTab()) return false;
 
     var profile = opts.profile || (document.documentElement && document.documentElement.dataset.ibProfile) || 'full';
     if (profile !== 'full') return false;
@@ -70,6 +55,20 @@
     } catch (_) { /* ignore */ }
 
     return true;
+  }
+
+  function formatBlocks(pct) {
+    var filled = Math.round((pct / 100) * BLOCK_COUNT);
+    var out = '[';
+    for (var i = 0; i < BLOCK_COUNT; i++) {
+      out += i < filled ? '█' : '·';
+    }
+    return out + ']';
+  }
+
+  function formatPct(pct) {
+    if (pct >= 100) return '100%';
+    return (pct < 10 ? '00' : '0') + pct + '%';
   }
 
   function runTerminalBoot(opts) {
@@ -88,7 +87,6 @@
       if (dismissed) return;
       dismissed = true;
       clearTimers();
-      markSeenInTab();
       window.removeEventListener('keydown', onKeyDown, true);
       window.removeEventListener('error', onFatalError);
       overlay.classList.add('is-exiting');
@@ -100,7 +98,7 @@
           try { prevFocus.focus({ preventScroll: true }); } catch (_) { /* ignore */ }
         }
       };
-      timers.push(setTimeout(finishHide, 160));
+      timers.push(setTimeout(finishHide, 220));
     }
 
     function onKeyDown(ev) {
@@ -111,7 +109,6 @@
     }
 
     function onFatalError() {
-      // Fail open immediately on any uncaught script error.
       clearTimers();
       overlay.hidden = true;
       overlay.setAttribute('aria-hidden', 'true');
@@ -132,7 +129,8 @@
 
       var skipBtn = document.getElementById('ib-boot-skip');
       var progressEl = document.getElementById('ib-boot-progress');
-      var barEl = document.getElementById('ib-boot-bar');
+      var blocksEl = document.getElementById('ib-boot-blocks');
+      var pctEl = document.getElementById('ib-boot-pct');
       var readyEl = document.getElementById('ib-boot-ready');
       var lines = Array.from(overlay.querySelectorAll('.ib-boot-line'));
 
@@ -144,21 +142,21 @@
         skipBtn.addEventListener('click', dismiss, { once: true });
       }
 
-      // Populate honest interface initialization lines with actual detected language & profile
       for (var i = 0; i < lines.length; i++) {
         var baseText = lines[i].getAttribute('data-i18n-' + lang) || lines[i].textContent;
-        if (i === 2) baseText += ' [' + langLabel + ']';
-        if (i === 3) baseText += ' [' + profileLabel + ']';
+        if (i === 2) baseText += '  [' + langLabel + ']';
+        if (i === 3) baseText += '  [' + profileLabel + ']';
         lines[i].textContent = baseText;
         lines[i].classList.remove('is-visible');
       }
+      if (blocksEl) blocksEl.textContent = formatBlocks(0);
+      if (pctEl) pctEl.textContent = formatPct(0);
       if (readyEl) readyEl.classList.remove('is-visible');
 
       prevFocus = document.activeElement;
       overlay.hidden = false;
       overlay.removeAttribute('aria-hidden');
       overlay.classList.add('is-active');
-      markSeenInTab();
 
       window.addEventListener('keydown', onKeyDown, true);
       window.addEventListener('error', onFatalError);
@@ -167,13 +165,13 @@
         try { skipBtn.focus({ preventScroll: true }); } catch (_) { /* ignore */ }
       }
 
-      // Real initialization checks mapped to visual progress (total ~980 ms)
+      // Discrete retro CRT step cadence (~1240 ms total, 1800 ms hard cap)
       var steps = [
-        { delay: 40, pct: 20, check: function () { return Boolean(document.getElementById('ib-hub-nav')); } },
-        { delay: 220, pct: 45, check: function () { return document.querySelectorAll('.ib-node').length > 0; } },
-        { delay: 410, pct: 70, check: function () { return Boolean(document.documentElement.lang); } },
-        { delay: 600, pct: 90, check: function () { return Boolean(document.documentElement.dataset.ibProfile); } },
-        { delay: 780, pct: 100, check: function () { return true; } }
+        { delay: 60,  pct: 20,  check: function () { return Boolean(document.getElementById('ib-hub-nav')); } },
+        { delay: 280, pct: 45,  check: function () { return document.querySelectorAll('#ib-hub-nav a').length > 0; } },
+        { delay: 500, pct: 70,  check: function () { return Boolean(document.documentElement.lang); } },
+        { delay: 720, pct: 90,  check: function () { return Boolean(document.documentElement.dataset.ibProfile); } },
+        { delay: 940, pct: 100, check: function () { return true; } }
       ];
 
       steps.forEach(function (step, idx) {
@@ -183,7 +181,8 @@
             step.check();
             if (lines[idx]) lines[idx].classList.add('is-visible');
             if (progressEl) progressEl.setAttribute('aria-valuenow', String(step.pct));
-            if (barEl) barEl.style.transform = 'scaleX(' + (step.pct / 100) + ')';
+            if (blocksEl) blocksEl.textContent = formatBlocks(step.pct);
+            if (pctEl) pctEl.textContent = formatPct(step.pct);
             if (idx === steps.length - 1 && readyEl) {
               readyEl.classList.add('is-visible');
             }
@@ -193,8 +192,7 @@
         }, step.delay));
       });
 
-      // Dismiss promptly after final step (~1020 ms total), with 1800 ms hard cap
-      timers.push(setTimeout(dismiss, 1020));
+      timers.push(setTimeout(dismiss, 1240));
       timers.push(setTimeout(dismiss, HARD_CAP_MS));
     } catch (_) {
       onFatalError();
