@@ -5,7 +5,10 @@ const root=path.resolve(__dirname,'..'),site=path.join(root,'site'),directory=pa
 const check=process.argv.includes('--check');
 const hash=value=>crypto.createHash('sha256').update(value).digest('hex');
 const sources={};
-function read(file){const value=fs.readFileSync(path.join(site,file),'utf8');sources[file]=hash(value);return value;}
+function read(file){
+ const full=file.startsWith('../')?path.join(root,file.slice(3)):path.join(site,file);
+ const value=fs.readFileSync(full,'utf8');sources[file]=hash(value);return value;
+}
 const outputs={};
 function asset(name,code,extension='js') {
  const file=`assets/${name}-${hash(code).slice(0,12)}.${extension}`;outputs[file]=code;return file;
@@ -22,13 +25,25 @@ for(const file of (fs.existsSync(path.join(site,'i18n'))?fs.readdirSync(path.joi
 const motion=javascript('motion',['data.js','chronology.js','render.js','rig3d.js','visuals.js','app.js'],{
  BRIEFING_LOCALE_FILES:JSON.stringify(locales)
 });
+const andeFiles=[
+ '../packages/ande/src/profiles.js',
+ '../packages/ande/src/detector.js',
+ '../packages/ande/src/probe.js',
+ '../packages/ande/src/state-machine.js',
+ '../packages/ande/src/budget.js',
+ '../packages/ande/src/loader.js',
+ '../packages/ande/src/preferences.js',
+ '../packages/ande/src/index.js'
+];
+const ande=javascript('ande',andeFiles,{},'es2015');
+outputs['ande.js']=outputs[ande];
 const platform=javascript('platform',['platform.js'],{},'es5');
-const boot=javascript('boot',['language-preference.js','browser-ui.js','viewport.js','privacy.js','audio.js','entry.js'],{
+const boot=javascript('boot',[...andeFiles,'language-preference.js','browser-ui.js','viewport.js','privacy.js','audio.js','entry.js'],{
  BRIEFING_MOTION_FILE:JSON.stringify(motion)
 });
 const cssSource=['style.css','privacy.css','mobile.css','brave.css','publishing.css'].map(read).join('\n');
 const css=asset('shell',esbuild.transformSync(cssSource,{loader:'css',minify:true,target:['safari12','chrome64','firefox68','edge79'],legalComments:'none'}).code,'css');
-const current={platform,boot,motion,css,...Object.fromEntries(Object.entries(locales).map(([code,file])=>['locale-'+code,file.slice(2)]))};
+const current={platform,boot,motion,css,ande,...Object.fromEntries(Object.entries(locales).map(([code,file])=>['locale-'+code,file.slice(2)]))};
 const manifestFile=path.join(directory,'manifest.json');
 const previous=fs.existsSync(manifestFile)?JSON.parse(fs.readFileSync(manifestFile,'utf8')):{};
 // Retired locales must not survive through the previous-generation cache.
@@ -56,7 +71,7 @@ if(check) {
  fs.writeFileSync(manifestFile,manifestText);
  // One previous generation remains available for already open documents.
  const retain=new Set([...Object.values(current),...Object.values(manifest.previous)]);
- for(const file of fs.readdirSync(directory))if(/^(?:platform|boot|motion|shell|locale-[a-z-]+)-[a-f0-9]{12}\.(?:js|css)$/.test(file)&&!retain.has('assets/'+file))fs.unlinkSync(path.join(directory,file));
+ for(const file of fs.readdirSync(directory))if(/^(?:platform|boot|motion|shell|ande|locale-[a-z-]+)-[a-f0-9]{12}\.(?:js|css)$/.test(file)&&!retain.has('assets/'+file))fs.unlinkSync(path.join(directory,file));
 }
 console.log(JSON.stringify({check,assets:Object.keys(outputs).length,
  initialRequests:3,initialBytes:[platform,boot,css].reduce((n,file)=>n+Buffer.byteLength(outputs[file]),0),

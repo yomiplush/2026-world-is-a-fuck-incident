@@ -147,8 +147,8 @@ try {
     await key('Enter');
     for(let i=0;i<80;i++){await pause(50);if(await run("window.__booted === true && ENTRY.state === 'ready'"))break;}
     assert.equal(await run("document.getElementById('cover').classList.contains('hidden')"),true);
-    await key('m');assert.equal(await run("document.getElementById('btn-audio').getAttribute('aria-pressed')"),'false');
     await key('m');assert.equal(await run("document.getElementById('btn-audio').getAttribute('aria-pressed')"),'true');
+    await key('m');assert.equal(await run("document.getElementById('btn-audio').getAttribute('aria-pressed')"),'false');
     await key('ArrowRight');
     assert.equal(await run("document.getElementById('title').textContent"),await run('CONTENT.scenes[1].en.title'));
     await key('ArrowLeft');await key('l');await pause(80);

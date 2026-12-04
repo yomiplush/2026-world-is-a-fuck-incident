@@ -21,7 +21,19 @@
   const button = document.getElementById('btn-start');
   const query = new URLSearchParams(location.search);
   const deep = Number((location.hash.match(/(\d+)/) || [])[1] || query.get('scene'));
-  const bypass = query.get('still') === '1' || deep > 0;
+  const skipUnlock = query.get('skip-unlock') === '1' || query.get('unlock') === '0';
+  const bypass = query.get('still') === '1' || deep > 0 || skipUnlock;
+  const requestedMode = window.ANDE ? window.ANDE.getMode() : null;
+  if (requestedMode === 'ULTRA_LITE' && !deep) {
+    const langNow = ((query.get('lang') || navigator.language || '').startsWith('ja') ? 'ja' : 'en');
+    location.replace(langNow === 'ja' ? '/ultra-lite/' : '/ultra-lite/en/');
+    return;
+  }
+  if (requestedMode === 'LITE' && !deep) {
+    const langNow = ((query.get('lang') || navigator.language || '').startsWith('ja') ? 'ja' : 'en');
+    location.replace(langNow === 'ja' ? '/lite/' : '/lite/en/');
+    return;
+  }
   const reduced = window.PLATFORM.media('(prefers-reduced-motion: reduce)');
   const files = typeof BRIEFING_MOTION_FILE !== 'undefined' ? [BRIEFING_MOTION_FILE] :
     ['data.js?v=20261028devices', 'chronology.js?v=20261027seamless', 'render.js?v=20261028devices', 'rig3d.js?v=20261028devices', 'visuals.js?v=202610271847', 'app.js?v=20261028devices'];
@@ -119,9 +131,8 @@
     state = 'unlocking';
     cover.classList.remove('entry-error'); cover.classList.add('unlocking');
     button.disabled = true; button.setAttribute('aria-busy', 'true');
-    // Audio activation stays inside the trusted input event. The recording is
-    // streamed only now; no autoplay attempt occurs on a plain page visit.
-    if (window.AUDIO) { window.AUDIO.setVisible(!document.hidden); window.AUDIO.init(); window.AUDIO.sfx('crack'); }
+    // Audio defaults to OFF for new visitors; only initialize if user explicitly enabled it.
+    if (window.AUDIO && window.AUDIO.on) { window.AUDIO.setVisible(!document.hidden); window.AUDIO.init(); window.AUDIO.sfx('crack'); }
     const duration = reduced.matches ? 0 : 1250;
     const motion = new Promise(resolve => { motionTimer = setTimeout(() => {
       cover.classList.add('entry-waiting'); resolve();

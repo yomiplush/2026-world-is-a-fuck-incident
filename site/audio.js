@@ -2,7 +2,7 @@
 window.AUDIO = (function () {
   const A = {
     ctx: null, master: null, music: null, sfxBus: null, verb: null,
-    on: true, ready: false, track: null, visible: !document.hidden
+    on: false, ready: false, track: null, visible: !document.hidden
   };
 
   const noiseCache = new Map();
@@ -190,8 +190,20 @@ window.AUDIO = (function () {
   };
 
   A.toggle = function () {
-    if (!A.ready) return A.on;
-    A.on = !A.on;
+    if (!A.on) {
+      if (window.ANDE && typeof window.ANDE.canLoad === "function") {
+        const decision = window.ANDE.canLoad("audio", { explicitUserAction: true });
+        if (!decision.allowed) return false;
+      }
+      A.on = true;
+      if (!A.ready) {
+        A.init();
+        return A.on;
+      }
+    } else {
+      A.on = false;
+      if (!A.ready) return false;
+    }
     playback();
     const now = A.ctx.currentTime;
     A.master.gain.cancelScheduledValues(now);
