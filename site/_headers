@@ -1,10 +1,7 @@
-# Cloudflare Pages headers: one block per pattern (a second "/*" would replace
-# the first one's headers entirely). No content hashing here, so everything is
-# revalidated: a new deploy must never pair new HTML with a cached old script
-# (that is what broke the language toggle in a normal Brave session).
-# The site is self-contained: no ads, no analytics and no third-party script, so
-# the CSP below allows first-party resources only. The inline JSON-LD blocks are
-# data, not executable script, and do not need a script hash.
+# Cloudflare Pages headers: one block per pattern.
+# Mutable HTML, manifests, and latest data indexes are always revalidated.
+# Content-hashed /assets/* bundles use long-lived immutable caching.
+# Same-origin ANDE micro-probe (/probe/*) disables caching completely.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
@@ -12,3 +9,17 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=(), payment=()
   Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; media-src 'self'; frame-src 'none'; frame-ancestors 'none'
   Cache-Control: no-cache
+
+/assets/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/manifest.json
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-cache
+
+/probe/*
+  X-Content-Type-Options: nosniff
+  Cache-Control: no-store, max-age=0
