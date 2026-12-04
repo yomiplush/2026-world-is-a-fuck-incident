@@ -251,6 +251,19 @@
           history.replaceState(null, '', dest.pathname + dest.search + dest.hash);
         }
       } catch (_) { /* ignore */ }
+      if (window.AUDIO && !window.AUDIO.on) {
+        try {
+          window.AUDIO.on = true;
+          window.AUDIO.setVisible(!document.hidden);
+          window.AUDIO.init();
+          const audioOn = Boolean(window.AUDIO.on);
+          const btnAudio = document.getElementById('btn-audio');
+          if (btnAudio) {
+            btnAudio.setAttribute('aria-pressed', audioOn ? 'true' : 'false');
+            btnAudio.textContent = audioOn ? 'SOUND ON' : 'SOUND OFF';
+          }
+        } catch (_) { /* audio optional */ }
+      }
       open();
     });
   }

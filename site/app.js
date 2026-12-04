@@ -872,8 +872,12 @@
     started = true;
     el.cover.classList.add("hidden");
     index = deep >= 0 && deep < scenes.length ? deep : 0;
-    el.btnAudio.setAttribute("aria-pressed", "false");
-    A.on = false;
+    if (!A.on) {
+      el.btnAudio.setAttribute("aria-pressed", "false");
+      A.on = false;
+    } else {
+      el.btnAudio.setAttribute("aria-pressed", "true");
+    }
   } else {
     started = false;
   }

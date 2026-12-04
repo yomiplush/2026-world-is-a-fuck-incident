@@ -191,7 +191,7 @@ window.AUDIO = (function () {
 
   A.toggle = function () {
     if (!A.on) {
-      if (window.ANDE && typeof window.ANDE.canLoad === "function") {
+      if (!A.ready && window.ANDE && typeof window.ANDE.canLoad === "function") {
         const decision = window.ANDE.canLoad("audio", { explicitUserAction: true });
         if (!decision.allowed) return false;
       }
