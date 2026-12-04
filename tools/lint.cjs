@@ -51,7 +51,9 @@ const pyFiles = [
   'tools/normalize-data.py',
   'tools/validate-schemas.py',
   'tools/benchmark-site.py',
-  'tools/publish-site.py'
+  'tools/publish-site.py',
+  'tools/entry_icons.py',
+  'tools/entry_hub.py'
 ];
 for (const rel of pyFiles) {
   const full = path.join(root, rel);

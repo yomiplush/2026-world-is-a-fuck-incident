@@ -1,5 +1,5 @@
-/* A language-independent lock, and the only loader for the briefing.
-   Before a gesture: no scene data, renderer, Canvas allocation or music fetch.
+/* Intelligence hub entry controller & lazy loader for the 3D briefing.
+   Before entering 3D mode: no scene data, renderer, Canvas allocation or music fetch.
    Deep links/static exports go straight to the requested briefing. */
 (function initEntry() {
   'use strict';
@@ -18,6 +18,7 @@
   }
   if (!window.PLATFORM.essential()) return;
   const cover = document.getElementById('cover');
+  const app = document.getElementById('app');
   const button = document.getElementById('btn-start');
   const query = new URLSearchParams(location.search);
   const deep = Number((location.hash.match(/(\d+)/) || [])[1] || query.get('scene'));
@@ -28,6 +29,7 @@
   const stayHere = query.get('stay') === '1';
   const shouldRouteUltraLite = !deep && !bypass && !stayHere && (
     requestedMode === 'ULTRA_LITE' ||
+    query.get('profile') === 'ultralight' ||
     (requestedMode === 'AUTO' && effectiveProfile === 'ULTRA_LITE')
   );
   const shouldRouteLite = !deep && !bypass && !stayHere && requestedMode === 'LITE';
@@ -41,6 +43,7 @@
     location.replace(langNow === 'ja' ? '/lite/' : '/lite/en/');
     return;
   }
+
   const reduced = window.PLATFORM.media('(prefers-reduced-motion: reduce)');
   const files = typeof BRIEFING_MOTION_FILE !== 'undefined' ? [BRIEFING_MOTION_FILE] :
     ['data.js?v=20261028devices', 'chronology.js?v=20261027seamless', 'render.js?v=20261028devices', 'rig3d.js?v=20261028devices', 'visuals.js?v=202610271847', 'app.js?v=20261028devices'];
@@ -50,25 +53,86 @@
   let state = bypass ? 'loading' : 'locked', start = null, pending = null;
   let resolveReady;
   const connected = new Promise(resolve => { resolveReady = resolve; });
-  const language = window.BRIEFING_LANGUAGE ? window.BRIEFING_LANGUAGE.resolve() :
+
+  let language = window.BRIEFING_LANGUAGE ? window.BRIEFING_LANGUAGE.resolve() :
     ((query.get('lang') || navigator.language || '').startsWith('ja') ? 'ja' : 'en');
-  const japanese = language === 'ja';
-  document.documentElement.lang = language;
-  for (const link of document.querySelectorAll('[data-entry-ja]')) {
-    link.textContent = link.getAttribute('data-entry-' + language);
-    const label = link.getAttribute('data-entry-' + language + '-label');
-    if (label) link.setAttribute('aria-label', label);
-    const href = link.getAttribute('data-entry-' + language + '-href');
-    if (href) link.href = href;
+
+  function applyLanguage(lang) {
+    language = lang === 'en' ? 'en' : 'ja';
+    document.documentElement.lang = language;
+    for (const link of document.querySelectorAll('[data-entry-ja]')) {
+      const titleEl = link.querySelector('.ib-node-title');
+      const nextText = link.getAttribute('data-entry-' + language);
+      if (nextText) {
+        if (titleEl) titleEl.textContent = nextText;
+        else link.textContent = nextText;
+      }
+      const metaEl = link.querySelector('.ib-node-meta');
+      const nextMeta = link.getAttribute('data-meta-' + language);
+      if (metaEl && nextMeta) metaEl.textContent = nextMeta;
+      const label = link.getAttribute('data-entry-' + language + '-label');
+      if (label) link.setAttribute('aria-label', label);
+      const href = link.getAttribute('data-entry-' + language + '-href');
+      if (href) link.href = href;
+    }
+    for (const el of document.querySelectorAll('[data-i18n-ja]')) {
+      const val = el.getAttribute('data-i18n-' + language);
+      if (val) el.textContent = val;
+    }
+    for (const btn of document.querySelectorAll('.ib-lang-btn[data-lang-choice]')) {
+      const active = btn.getAttribute('data-lang-choice') === language;
+      btn.setAttribute('aria-current', active ? 'true' : 'false');
+      btn.classList.toggle('is-active', active);
+    }
+    if (button) {
+      button.setAttribute('aria-label', language === 'ja' ? '解錠してブリーフィングを開く' : 'Unlock the briefing');
+      button.disabled = false;
+    }
   }
-  const library = document.querySelector('.entry-library');
-  if (library) library.href = language === 'ja' ? '/database?lang=ja' : '/database.en?lang=en';
-  button.setAttribute('aria-label', japanese ? '解錠してブリーフィングを開く' : 'Unlock the briefing');
-  button.disabled = false;
+
+  applyLanguage(language);
+
+  // Live language switching on hub without full reload (links still work with JS off)
+  for (const btn of document.querySelectorAll('.ib-lang-btn[data-lang-choice]')) {
+    btn.addEventListener('click', ev => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      const nextLang = btn.getAttribute('data-lang-choice');
+      if (!nextLang || nextLang === language) return;
+      applyLanguage(nextLang);
+      try {
+        if (window.PRIVACY && typeof window.PRIVACY.setLanguage === 'function') {
+          window.PRIVACY.setLanguage(nextLang);
+        }
+      } catch (_) { /* optional */ }
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set('lang', nextLang);
+        history.replaceState(null, '', u.pathname + u.search + u.hash);
+      } catch (_) { /* optional */ }
+    });
+  }
+
+  // Initialize adaptive presentation profile (Auto / Full / Reduced / Ultralight)
+  const profileApi = typeof window.IB_PROFILE_INIT === 'function' ? window.IB_PROFILE_INIT() : null;
+  const activeProfile = profileApi ? profileApi.getProfile() : 'full';
+
+  // Isolate hidden 3D stage from assistive tech while hub cover is active
+  if (!bypass && app) {
+    app.setAttribute('aria-hidden', 'true');
+    app.inert = true;
+  }
+
+  // Launch progressive-enhancement terminal boot splash on standard homepage
+  if (!bypass && window.IB_TERMINAL_BOOT && typeof window.IB_TERMINAL_BOOT.run === 'function') {
+    window.IB_TERMINAL_BOOT.run({
+      bypass,
+      language,
+      profile: activeProfile
+    });
+  }
 
   function scriptURL(file) {
-    // A rejected script can remain in the document's preload cache. An
-    // initialization retry must request fresh bytes instead of replaying it.
     return './' + file + (failedInitializations
       ? (file.includes('?') ? '&' : '?') + 'entry-retry=' + failedInitializations : '');
   }
@@ -92,8 +156,6 @@
       location.replace(window.PLATFORM.readingURL());
       return new Promise(() => {});
     }
-    // Fetch in parallel, execute in dependency order. This also makes retries
-    // stop at the failed dependency instead of running a half-loaded app.
     for (const file of files) {
       const link = document.createElement('link');
       link.rel = 'preload'; link.as = 'script'; link.href = scriptURL(file);
@@ -102,71 +164,96 @@
     const cleanup = () => { preloads.splice(0).forEach(link => link.remove()); };
     pending = files.reduce((chain, file) => chain.then(() => script(file)), Promise.resolve())
       .then(() => {
-        // A downloaded script may still fail parsing or initialization. Do not
-        // wait forever for an application that never registered its callback.
         if (!start) { loaded.clear(); failedInitializations++; throw new Error('Briefing initialization failed'); }
         return connected;
       }).then(value => { cleanup(); return value; }, error => { cleanup(); throw error; });
     return pending;
   }
   function visibility() {
-    cover.classList.toggle('entry-asleep', document.hidden);
+    if (cover) cover.classList.toggle('entry-asleep', document.hidden);
     if (window.AUDIO) window.AUDIO.setVisible(!document.hidden);
   }
   function finish() {
     state = 'ready';
     clearTimeout(motionTimer); motionTimer = 0;
-    window.removeEventListener('keydown', keydown);
     document.removeEventListener('visibilitychange', visibility);
     document.body.classList.remove('entry-locked');
-    cover.classList.add('hidden'); cover.setAttribute('aria-hidden', 'true');
-    button.disabled = true;
+    if (app) {
+      app.removeAttribute('aria-hidden');
+      app.inert = false;
+    }
+    if (cover) {
+      cover.classList.add('hidden');
+      cover.setAttribute('aria-hidden', 'true');
+      cover.classList.remove('unlocking', 'entry-waiting');
+    }
+    if (button) button.disabled = true;
     if (!bypass && start) start();
-    // The hidden overlay owns no persistent animations or compositing layer.
-    cover.classList.remove('unlocking', 'entry-waiting');
   }
   function fail() {
     state = 'failed'; pending = null;
     clearTimeout(motionTimer); motionTimer = 0;
-    cover.classList.remove('unlocking', 'entry-waiting'); cover.classList.add('entry-error');
-    button.disabled = false; button.removeAttribute('aria-busy');
-    button.setAttribute('aria-label', japanese ? '再試行' : 'Retry');
+    if (cover) {
+      cover.classList.remove('unlocking', 'entry-waiting');
+      cover.classList.add('entry-error');
+    }
+    if (button) {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      button.setAttribute('aria-label', language === 'ja' ? '再試行' : 'Retry');
+    }
     if (window.AUDIO) window.AUDIO.setVisible(false);
   }
   function open() {
     if (state === 'unlocking' || state === 'ready') return;
     state = 'unlocking';
-    cover.classList.remove('entry-error'); cover.classList.add('unlocking');
-    button.disabled = true; button.setAttribute('aria-busy', 'true');
-    // Audio defaults to OFF for new visitors; only initialize if user explicitly enabled it.
-    if (window.AUDIO && window.AUDIO.on) { window.AUDIO.setVisible(!document.hidden); window.AUDIO.init(); window.AUDIO.sfx('crack'); }
-    const duration = reduced.matches ? 0 : 1250;
-    const motion = new Promise(resolve => { motionTimer = setTimeout(() => {
-      cover.classList.add('entry-waiting'); resolve();
-    }, duration); });
+    if (cover) {
+      cover.classList.remove('entry-error');
+      cover.classList.add('unlocking');
+    }
+    if (button) {
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+    }
+    if (window.AUDIO && window.AUDIO.on) {
+      window.AUDIO.setVisible(!document.hidden);
+      window.AUDIO.init();
+      window.AUDIO.sfx('crack');
+    }
+    const duration = reduced.matches ? 0 : 240;
+    const motion = new Promise(resolve => {
+      motionTimer = setTimeout(() => {
+        if (cover) cover.classList.add('entry-waiting');
+        resolve();
+      }, duration);
+    });
     Promise.all([prepare(), motion]).then(() => {
       if (window.AUDIO) window.AUDIO.sfx('confirm');
       finish();
     }).catch(fail);
   }
-  function keydown(event) {
-    if (event.defaultPrevented || event.target.closest('a,button,input,select,textarea,summary,[contenteditable]')) return;
-    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
-  }
+
   window.ENTRY = {
     bypass,
     open,
     ready(callback) { start = callback; resolveReady(); },
     get state() { return state; }
   };
-  button.addEventListener('click', open);
-  window.addEventListener('keydown', keydown);
+
+  if (button) button.addEventListener('click', open);
   document.addEventListener('visibilitychange', visibility);
+
   if (bypass) {
-    cover.classList.add('hidden');
+    if (cover) {
+      cover.classList.add('hidden');
+      cover.setAttribute('aria-hidden', 'true');
+    }
     prepare().then(finish).catch(() => {
-      // A failed deep link can still retry through the same symbolic control.
-      cover.classList.remove('hidden'); fail();
+      if (cover) {
+        cover.classList.remove('hidden');
+        cover.removeAttribute('aria-hidden');
+      }
+      fail();
     });
   }
 })();

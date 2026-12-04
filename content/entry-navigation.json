@@ -1,0 +1,232 @@
+{
+  "identity": {
+    "title": "INFOSEC BRIEFING",
+    "ja": {
+      "subtitle": "独立系サイバーセキュリティ調査",
+      "latest_prefix": "最新調査",
+      "hub_nav_label": "インテリジェンス・ナビゲーション",
+      "secondary_nav_label": "アーカイブ・ドキュメント・支援",
+      "lang_label": "言語切替",
+      "profile_label": "表示プロファイル",
+      "skip_to_hub": "ナビゲーションへ移動"
+    },
+    "en": {
+      "subtitle": "Independent Cybersecurity Intelligence",
+      "latest_prefix": "LATEST",
+      "hub_nav_label": "Intelligence Navigation",
+      "secondary_nav_label": "Archive, Documentation & Support",
+      "lang_label": "Language",
+      "profile_label": "Display Profile",
+      "skip_to_hub": "Skip to navigation"
+    }
+  },
+  "profiles": {
+    "ja": {
+      "auto": "Auto",
+      "full": "Full",
+      "reduced": "Reduced",
+      "ultralight": "Ultralight (<5KB)"
+    },
+    "en": {
+      "auto": "Auto",
+      "full": "Full",
+      "reduced": "Reduced",
+      "ultralight": "Ultralight (<5KB)"
+    }
+  },
+  "boot": {
+    "ja": {
+      "heading": "INFOSEC BRIEFING",
+      "sub": "INTELLIGENCE TERMINAL",
+      "skip": "SKIP [ESC]",
+      "skip_label": "起動画面をスキップしてホームへ移動",
+      "lines": [
+        "[BOOT] インターフェースを初期化しています...",
+        "[ OK ] ナビゲーションモジュール準備完了",
+        "[ OK ] 言語プロファイル適用完了",
+        "[ OK ] ネットワークプロファイル選択完了",
+        "[ OK ] インテリジェンス画面準備完了"
+      ],
+      "ready": "SYSTEM READY_"
+    },
+    "en": {
+      "heading": "INFOSEC BRIEFING",
+      "sub": "INTELLIGENCE TERMINAL",
+      "skip": "SKIP [ESC]",
+      "skip_label": "Skip startup sequence and open navigation hub",
+      "lines": [
+        "[BOOT] Initializing interface...",
+        "[ OK ] Navigation modules ready",
+        "[ OK ] Language profile applied",
+        "[ OK ] Network profile selected",
+        "[ OK ] Intelligence interface ready"
+      ],
+      "ready": "SYSTEM READY_"
+    }
+  },
+  "nodes": [
+    {
+      "id": "desk",
+      "slot": "center",
+      "className": "entry-search",
+      "icon": "desk",
+      "href": { "ja": "/search", "en": "/search.en" },
+      "ja": {
+        "title": "調査デスク・検索",
+        "meta": "CVE / セクター検索",
+        "aria": "セクター分割の脆弱性調査デスク・CVE検索を開く"
+      },
+      "en": {
+        "title": "Intelligence Desk",
+        "meta": "CVE & Sector Search",
+        "aria": "Open the sectored vulnerability desk and CVE search"
+      }
+    },
+    {
+      "id": "latest",
+      "slot": "top",
+      "className": "entry-latest",
+      "icon": "latest",
+      "dynamicHref": "latest_report",
+      "ja": {
+        "title": "最新レポート",
+        "meta": "{date}",
+        "aria": "最新記事 {date_jst}"
+      },
+      "en": {
+        "title": "Latest Briefing",
+        "meta": "{date}",
+        "aria": "Latest report {date_jst}"
+      }
+    },
+    {
+      "id": "map3d",
+      "slot": "top-right",
+      "className": "entry-motion",
+      "icon": "map3d",
+      "dynamicHref": "motion_latest",
+      "ja": {
+        "title": "3D 脅威マップ",
+        "meta": "立体図解・時系列",
+        "aria": "3D 立体図解ブリーフィングを開く"
+      },
+      "en": {
+        "title": "3D Threat Map",
+        "meta": "Spatial Diagrams",
+        "aria": "Open interactive 3D threat diagrams"
+      }
+    },
+    {
+      "id": "impact",
+      "slot": "bottom-right",
+      "className": "entry-impact",
+      "icon": "impact",
+      "href": { "ja": "/impact", "en": "/impact.en" },
+      "ja": {
+        "title": "影響一覧",
+        "meta": "現実世界への影響",
+        "aria": "現実世界への影響を読む"
+      },
+      "en": {
+        "title": "Impact",
+        "meta": "Operational Disruption",
+        "aria": "Read about real-world impact"
+      }
+    },
+    {
+      "id": "ultralite",
+      "slot": "bottom",
+      "className": "entry-ultralite",
+      "icon": "ultralite",
+      "href": { "ja": "/ultra-lite/", "en": "/ultra-lite/en/" },
+      "ja": {
+        "title": "超軽量版",
+        "meta": "<5KB · Zero JS",
+        "aria": "低速回線向け Ultra-Lite 版を開く"
+      },
+      "en": {
+        "title": "Ultralight Mode",
+        "meta": "<5KB · Zero JS",
+        "aria": "Open zero-JS Ultra-Lite edition for slow connections"
+      }
+    },
+    {
+      "id": "archive",
+      "slot": "bottom-left",
+      "className": "entry-archive",
+      "icon": "archive",
+      "href": { "ja": "/timeline", "en": "/timeline.en" },
+      "ja": {
+        "title": "アーカイブ",
+        "meta": "日付別ログ",
+        "aria": "日付別の過去インシデント記録を開く"
+      },
+      "en": {
+        "title": "Archive",
+        "meta": "Dated Timeline",
+        "aria": "Open dated historical incident archive"
+      }
+    },
+    {
+      "id": "research",
+      "slot": "top-left",
+      "className": "entry-library",
+      "icon": "research",
+      "href": { "ja": "/database?lang=ja", "en": "/database.en?lang=en" },
+      "ja": {
+        "title": "調査データベース",
+        "meta": "一次情報・CVE一覧",
+        "aria": "調査データを読む"
+      },
+      "en": {
+        "title": "Research DB",
+        "meta": "Primary Evidence",
+        "aria": "Read the research database"
+      }
+    }
+  ],
+  "secondary": [
+    {
+      "id": "months",
+      "href": { "ja": "/months", "en": "/months.en" },
+      "ja": "月別",
+      "en": "Monthly"
+    },
+    {
+      "id": "briefing",
+      "href": { "ja": "/briefing", "en": "/briefing.en" },
+      "ja": "全文版",
+      "en": "Transcript"
+    },
+    {
+      "id": "tailworm",
+      "href": { "ja": "/tailworm", "en": "/tailworm.en" },
+      "ja": "Tailworm",
+      "en": "Tailworm"
+    },
+    {
+      "id": "about",
+      "href": { "ja": "/about", "en": "/about.en" },
+      "ja": "編集方針",
+      "en": "About"
+    },
+    {
+      "id": "languages",
+      "href": { "ja": "/languages", "en": "/languages" },
+      "ja": "言語一覧",
+      "en": "Languages"
+    },
+    {
+      "id": "privacy",
+      "href": { "ja": "/privacypolicy/", "en": "/privacypolicy/" },
+      "ja": "プライバシー",
+      "en": "Privacy"
+    },
+    {
+      "id": "rss",
+      "href": { "ja": "/feed.xml", "en": "/feed.en.xml" },
+      "ja": "RSS",
+      "en": "RSS"
+    }
+  ]
+}

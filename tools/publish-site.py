@@ -22,6 +22,7 @@ impact_pages=sibling("impact_pages")
 advisory_details=sibling("advisory_details")
 article_languages=sibling("article_languages")
 monthly_pages=sibling("monthly_pages")
+entry_hub=sibling("entry_hub")
 from urllib.parse import urlsplit, urlunsplit
 import xml.etree.ElementTree as ET
 
@@ -139,36 +140,13 @@ def root_reading(text):
     text=re.sub(r'<!-- english-entry:start -->.*?<!-- english-entry:end -->\n?','',text,flags=re.S)
     text=re.sub(r'<!-- reading:start -->.*?<!-- reading:end -->\n?','',text,flags=re.S)
     label=datetime.fromisoformat(LATEST['cutoff_jst']).strftime('%m/%d %H:%M JST')
-    # Rebuild a native navigation group so entrance links never collide with icons.
-    report=urlsplit(LATEST['site_report']).path
-    text=re.sub(r'<nav class="entry-links"[^>]*>.*?</nav>\n?','',text,flags=re.S)
-    text=re.sub(r'<a class="entry-(?:latest|impact|motion)"[^>]*>.*?</a>\n?','',text,flags=re.S)
-    copy=json.loads((ROOT/'content/entry-languages.json').read_text())
-    def entry_link(kind,href,label_key=None):
-        attrs=''
-        for code in ('ja','en'):
-            value=copy[code][kind].replace('{date}',label.removesuffix(' JST'))
-            attrs+=f' data-entry-{code}="{esc(value)}"'
-            if label_key:attrs+=f' data-entry-{code}-label="{esc(copy[code][label_key].replace("{date}",label))}"'
-            target=href
-            if code=='en':
-                if href.startswith('/?lang=ja'):target=href.replace('lang=ja','lang=en',1)
-                elif href=='/ultra-lite/':target='/ultra-lite/en/'
-                elif (SITE/(href.lstrip('/')+'.en.html')).is_file():target=href+'.en'
-            attrs+=f' data-entry-{code}-href="{esc(target)}"'
-        return f'<a class="entry-{kind}" href="{esc(href)}"{attrs}'+(f' aria-label="{esc(copy["ja"][label_key].replace("{date}",label))}"' if label_key else '')+'>'+esc(copy['ja'][kind].replace('{date}',label.removesuffix(' JST')))+'</a>'
-    link=entry_link('search','/search','search_label')
-    link+=entry_link('latest',report,'latest_label')
-    config=ROOT/'content/motion-reviews.json'
-    motion=json.loads(config.read_text()).get(report.lstrip('/')+'.html') if config.exists() else None
-    if motion:link+=entry_link('motion','/?lang=ja#'+str(motion['start']))
-    link+=entry_link('ultralite','/ultra-lite/','ultralite_label')
-    link+=entry_link('impact','/impact','impact_label')
-    group='<nav class="entry-links" aria-label="最新の調査資料 / Latest research">'+link+'</nav>\n'
-    english_report=SITE/(report.lstrip('/')+'.en.html')
-    english_latest=(f'<a href="{esc(report)}.en" lang="en">Latest in English</a>' if english_report.exists() else '')
-    group+='<!-- english-entry:start --><nav class="english-entry" aria-label="English research"><a href="/en/" lang="en">English briefings</a>'+english_latest+'</nav><!-- english-entry:end -->\n'
-    text=re.sub(r'(<a class="entry-library"[^>]*>.*?</a>)\n?',lambda m:m[1]+'\n'+group,text,flags=re.S)
+    hub_markup=entry_hub.render_entry_hub(ROOT,SITE,LATEST)
+    if '<!-- entry-hub:start -->' in text:
+        text=re.sub(r'<!-- entry-hub:start -->.*?<!-- entry-hub:end -->\n?',lambda _:hub_markup,text,flags=re.S)
+    else:
+        text=re.sub(r'<nav class="entry-links"[^>]*>.*?</nav>\n?','',text,flags=re.S)
+        text=re.sub(r'<a class="entry-(?:latest|impact|motion|library)"[^>]*>.*?</a>\n?','',text,flags=re.S)
+        text=re.sub(r'<!-- The entry remains meaningful.*?</div>\n?',lambda _:hub_markup,text,count=1,flags=re.S)
     text=text.replace('<title>'+Info(text).title+'</title>','<title>インシデント・脆弱性と対策 | Infosec Briefing</title>')
     text=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="'+esc(CONFIG['description']+' 最新調査：'+label)+'">',text)
     return text
