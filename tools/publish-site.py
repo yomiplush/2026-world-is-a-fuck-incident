@@ -213,7 +213,9 @@ def metadata(file,text):
     if copy:
         text=re.sub(r'<title>.*?</title>',lambda m:'<title>'+esc(copy['title'])+'</title>',text,count=1,flags=re.S)
         text=re.sub(r'<meta name="description" content="[^"]*">',lambda m:'<meta name="description" content="'+esc(copy['description'])+'">',text,count=1)
-    if file.name != 'index.html' or file.parent != SITE:
+    relative_early=file.relative_to(SITE).as_posix()
+    is_low_bandwidth=relative_early.startswith(('ultra-lite/','lite/'))
+    if (file.name != 'index.html' or file.parent != SITE) and not is_low_bandwidth:
         if '/language-preference.js' not in text:
             text=re.sub(r'(<head\b[^>]*>)',r'\1<script defer src="/language-preference.js"></script>',text,count=1)
     # Public contact information must remain readable without CDN-injected JS.
@@ -256,7 +258,7 @@ def metadata(file,text):
         graph.append(article)
     if relative=='database.html':
         graph.append({'@type':'Dataset','@id':url+'#dataset','name':'Infosec Briefing 調査記録','description':info.description,'url':url,'creator':{'@id':org['@id']},'distribution':[{'@type':'DataDownload','encodingFormat':'application/json','contentUrl':BASE+'data/latest.json'}],'isAccessibleForFree':True})
-    tags=['<link rel="stylesheet" href="/publishing.css">',f'<meta property="og:site_name" content="{esc(CONFIG["name"])}">',f'<meta property="og:title" content="{esc(info.title)}">',f'<meta property="og:description" content="{esc(info.description)}">',f'<meta property="og:url" content="{esc(url)}">',f'<meta property="og:type" content="{"article" if is_article else "website"}">',f'<meta property="og:image" content="{BASE}{CONFIG["image"]}">',f'<meta property="og:image:width" content="{CONFIG["image_width"]}">',f'<meta property="og:image:height" content="{CONFIG["image_height"]}">','<meta name="twitter:card" content="summary_large_image">',f'<meta name="twitter:title" content="{esc(info.title)}">',f'<meta name="twitter:description" content="{esc(info.description)}">',f'<meta name="twitter:image" content="{BASE}{CONFIG["image"]}">',f'<link rel="canonical" href="{esc(url)}">','<link rel="alternate" type="application/rss+xml" title="Infosec Briefing 更新" href="/feed.xml">','<link rel="icon" type="image/svg+xml" href="/favicon.svg">']
+    tags=([] if is_low_bandwidth else ['<link rel="stylesheet" href="/publishing.css">'])+[f'<meta property="og:site_name" content="{esc(CONFIG["name"])}">',f'<meta property="og:title" content="{esc(info.title)}">',f'<meta property="og:description" content="{esc(info.description)}">',f'<meta property="og:url" content="{esc(url)}">',f'<meta property="og:type" content="{"article" if is_article else "website"}">',f'<meta property="og:image" content="{BASE}{CONFIG["image"]}">',f'<meta property="og:image:width" content="{CONFIG["image_width"]}">',f'<meta property="og:image:height" content="{CONFIG["image_height"]}">','<meta name="twitter:card" content="summary_large_image">',f'<meta name="twitter:title" content="{esc(info.title)}">',f'<meta name="twitter:description" content="{esc(info.description)}">',f'<meta name="twitter:image" content="{BASE}{CONFIG["image"]}">',f'<link rel="canonical" href="{esc(url)}">','<link rel="alternate" type="application/rss+xml" title="Infosec Briefing 更新" href="/feed.xml">','<link rel="icon" type="image/svg+xml" href="/favicon.svg">']
     if is_english:
         tags=[tag.replace('title="Infosec Briefing 更新" href="/feed.xml"','title="Infosec Briefing — English updates" href="/feed.en.xml"') for tag in tags]
     if relative=='database.html' or relative.startswith('database.'):
@@ -277,12 +279,12 @@ def metadata(file,text):
     schema=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
     tags.append('<script type="application/ld+json">'+schema+'</script>')
     text=text.replace('</head>','<!-- publication:start -->\n'+'\n'.join(tags)+'\n<!-- publication:end -->\n</head>')
-    if not is_root and relative!='404.html' and not is_english and not relative.startswith('database.') and not relative.startswith('impact.'):
+    if not is_root and not is_low_bandwidth and relative!='404.html' and not is_english and not relative.startswith('database.') and not relative.startswith('impact.'):
         text=re.sub(r'<!-- editorial:start -->.*?<!-- editorial:end -->','',text,flags=re.S)
         credit='<footer class="editorial-credit"><p>編集・調査：<a href="/about">YomiPlush / Infosec Briefing</a> · <a href="/about">編集方針・訂正窓口</a> · <a href="/database">調査データ</a> · <a href="/feed.xml">RSS</a></p></footer>'
         text=text.replace('</body>','<!-- editorial:start -->'+credit+'<!-- editorial:end --></body>')
     text=re.sub(r'<!-- language-nav:start -->.*?<!-- language-nav:end -->','',text,flags=re.S)
-    if relative!='404.html' and not is_english and not relative.startswith('database.') and not relative.startswith('impact.'):
+    if not is_low_bandwidth and relative!='404.html' and not is_english and not relative.startswith('database.') and not relative.startswith('impact.'):
         nav='<a href="/languages">言語 / Languages</a>'
         if is_root:
             text=text.replace('<nav aria-label="読む資料">','<nav aria-label="読む資料"><!-- language-nav:start -->'+nav+' · <!-- language-nav:end -->',1)

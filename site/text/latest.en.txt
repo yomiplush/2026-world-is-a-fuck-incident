@@ -1,0 +1,41 @@
+INFOSEC BRIEFING — ULTRA-LITE PLAIN TEXT
+Research Cutoff: 2026-12-04T18:30:00+09:00 (2026-12-04T09:30:00Z)
+Latest Snapshot: 2026-12-04-1830
+Records: 2 new/reference items in latest window; 398 total tracked.
+
+=== NEW & UPDATED ADVISORIES ===
+
+* Acronis Backup (cPanel & WHM / Plesk) — CVE-2026-87887
+  IDs: CVE-2026-87887
+  Status: KNOWN EXPLOITED (CISA KEV, due 2026-12-17) | 2026-12-03 · CISA KEV
+  Summary: Added to CISA KEV (2026.12.03 catalog). Improper authorization (CWE-863, CVSS 3.0 7.5 High) in Acronis Backup plugin for cPanel & WHM (Linux, before 1.9.3.1031 and 1.9.4 through 1.9.4.1022) and Acronis Backup extension for Plesk (Linux, before 1.8.12.659) allows unauthenticated sensitive information disclosure. Limited targeted exploitation against cPanel & WHM deployments has been observed. KEV due date: 2026-12-17.
+  Action: Update cPanel & WHM 1.9.3 deployments to 1.9.3.1031; downgrade 1.9.4 deployments to 1.9.3-1031 until a fixed build is released. Update Plesk to 1.8.12-659. Also inspect protection plans for unexpected changes and check Backup Options for unknown pre/post commands.
+  Source: CISA KEV Catalog -> https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  Source: Acronis SEC-12645 API -> https://security-advisory.acronis.com/api/v1/advisories/SEC-12645
+  Source: CVE Program / CNA record -> https://cveawg.mitre.org/api/cve/CVE-2026-87887
+  Source: NVD CVE-2026-87887 -> https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-87887
+  Vendor: https://security-advisory.acronis.com/advisories/SEC-12645
+
+* Movable Type — CVE-2026-125615 (JPCERT/CC Alert)
+  IDs: CVE-2026-125615
+  Status: Confirmed publication | 2026-12-01 · JPCERT/CC
+  Summary: JPCERT/CC issued an alert on 2026-12-1 (JPCERT-AT-2026-0036). A crafted request to mt-wizard.cgi allows a remote unauthenticated attacker to execute arbitrary OS commands. Six Apart has observed active exploitation. All software editions from Movable Type 3.3 onward, including EOL versions, are affected (Cloud edition was patched on 12/1).
+  Action: Promptly update to Movable Type 9.3.2 / 9.0.12 / 8.8.8 or Movable Type Premium 9.3.2 / 9.0.12 / 2.20. If immediate updating is not possible, remove mt-wizard.cgi and follow Six Apart’s compromise investigation guidance.
+  Source: JPCERT-AT-2026-0036 -> https://www.jpcert.or.jp/at/2026/at260036.html
+  Source: Six Apart公式リリース -> https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html
+  Source: NVD CVE-2026-125615 -> https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125615
+  Vendor: https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html
+
+=== NAVIGATION & ARCHIVE ===
+Ultra-Lite Home: https://www.infosec-briefing.net/ultra-lite/en/
+Paginated DB:    https://www.infosec-briefing.net/ultra-lite/database/en/
+Archive:         https://www.infosec-briefing.net/ultra-lite/archive/en/
+Editorial Policy:https://www.infosec-briefing.net/about.en
+Japanese Text:   https://www.infosec-briefing.net/text/latest.txt
+
+=== PREVIOUS REPORTS ===
+- 2026-10-29 14:01:25 JST / 2026-10-29 05:01:25 UTC (delta 48): https://www.infosec-briefing.net/update-20261029-1401.en
+- 2026-12-04 18:30 JST (delta 1): https://www.infosec-briefing.net/update-20261204-1830.en
+- 2026-12-01 22:03 JST (delta 2): https://www.infosec-briefing.net/update-20261201-2203.en
+- 2026-11-29 06:25 JST (delta 3): https://www.infosec-briefing.net/update-20261129-0625.en
+- 2026-11-26 12:35 JST (delta 15): https://www.infosec-briefing.net/update-20261126-1235.en

@@ -1,0 +1,42 @@
+INFOSEC BRIEFING — ULTRA-LITE テキスト版
+最新調査基準: 2026-12-04T18:30:00+09:00 (2026-12-04T09:30:00Z)
+タイトル: CISA KEVにAcronis Backupを追加、Movable Typeで攻撃観測
+概要: CISA KEVは前回保存版から1件増え計1,811件（Acronis Backup cPanel/Plesk向けプラグイン）。あわせてJPCERT/CC注意喚起のMovable Type OSコマンドインジェクションも実攻撃が観測されており、両製品とも速やかな版確認と対策が必要です。
+件数: 最新差分・参考 2件 / 累計追跡 398論点
+
+=== 新規・更新アドバイザリ ===
+
+* Acronis Backup（cPanel & WHM / Plesk） — CVE-2026-87887
+  IDs: CVE-2026-87887
+  Status: 悪用確認済み（CISA KEV・対処期限 2026-12-17） | 2026-12-03 · CISA KEV
+  Summary: CISA KEVに追加（2026.12.03版）。Acronis Backup plugin for cPanel & WHM（Linux・1.9.3.1031未満および1.9.4〜1.9.4.1022）とAcronis Backup extension for Plesk（Linux・1.8.12.659未満）に認可不備（CWE-863、CVSS 3.0 7.5 High）があり、未認証で機密情報が漏えいするおそれ。cPanel & WHM環境への限定的・標的型攻撃を観測済み。KEV対処期限：2026-12-17。
+  Action: cPanel & WHM 1.9.3系は1.9.3.1031へ更新、1.9.4系は修正版公開まで1.9.3-1031へダウングレード。Pleskは1.8.12-659へ更新。あわせて保護計画の不審な変更とBackup Optionsの未知のpre/postコマンドを点検する。
+  Source: CISA KEV Catalog -> https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  Source: Acronis SEC-12645 API -> https://security-advisory.acronis.com/api/v1/advisories/SEC-12645
+  Source: CVE Program / CNA record -> https://cveawg.mitre.org/api/cve/CVE-2026-87887
+  Source: NVD CVE-2026-87887 -> https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-87887
+  Vendor: https://security-advisory.acronis.com/advisories/SEC-12645
+
+* Movable Type — CVE-2026-125615（JPCERT/CC注意喚起）
+  IDs: CVE-2026-125615
+  Status: 公表・更新を確認 | 2026-12-01 · JPCERT/CC
+  Summary: JPCERT/CCが2026年12月1日に注意喚起（JPCERT-AT-2026-0036）。mt-wizard.cgiへの細工されたリクエストにより遠隔の第三者が任意のOSコマンドを実行できる脆弱性。シックス・アパートは悪用攻撃を観測済み。EOL版を含むMovable Type 3.3以降の全ソフトウェア版が対象（クラウド版は12月1日修正済み）。
+  Action: Movable Type 9.3.2 / 9.0.12 / 8.8.8、Movable Type Premium 9.3.2 / 9.0.12 / 2.20へ速やかに更新する。即時更新が難しい場合はmt-wizard.cgiを削除し、公開済みの侵害調査手順で影響の有無を確認する。
+  Source: JPCERT-AT-2026-0036 -> https://www.jpcert.or.jp/at/2026/at260036.html
+  Source: Six Apart公式リリース -> https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html
+  Source: NVD CVE-2026-125615 -> https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125615
+  Vendor: https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html
+
+=== ナビゲーション・過去資料 ===
+Ultra-Lite Top:  https://www.infosec-briefing.net/ultra-lite/
+分割データベース:https://www.infosec-briefing.net/ultra-lite/database/
+過去アーカイブ:  https://www.infosec-briefing.net/ultra-lite/archive/
+編集方針・訂正:  https://www.infosec-briefing.net/about
+English Text:    https://www.infosec-briefing.net/text/latest.en.txt
+
+=== 直近の過去レポート ===
+- 2026-10-29 14:01:25 JST / 2026-10-29 05:01:25 UTC (delta 48): https://www.infosec-briefing.net/update-20261029-1401
+- 2026-12-04 18:30 JST (delta 1): https://www.infosec-briefing.net/update-20261204-1830
+- 2026-12-01 22:03 JST (delta 2): https://www.infosec-briefing.net/update-20261201-2203
+- 2026-11-29 06:25 JST (delta 3): https://www.infosec-briefing.net/update-20261129-0625
+- 2026-11-26 12:35 JST (delta 15): https://www.infosec-briefing.net/update-20261126-1235
