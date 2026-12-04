@@ -15,7 +15,7 @@
 (function () {
   'use strict';
 
-  var HARD_CAP_MS = 1800;
+  var HARD_CAP_MS = 2400;
   var BLOCK_COUNT = 20;
 
   function isBackForwardNavigation() {
@@ -165,13 +165,13 @@
         try { skipBtn.focus({ preventScroll: true }); } catch (_) { /* ignore */ }
       }
 
-      // Discrete retro CRT step cadence (~1240 ms total, 1800 ms hard cap)
+      // Comfortable retro CRT step cadence (~1850 ms total, 2400 ms hard cap)
       var steps = [
-        { delay: 60,  pct: 20,  check: function () { return Boolean(document.getElementById('ib-hub-nav')); } },
-        { delay: 280, pct: 45,  check: function () { return document.querySelectorAll('#ib-hub-nav a').length > 0; } },
-        { delay: 500, pct: 70,  check: function () { return Boolean(document.documentElement.lang); } },
-        { delay: 720, pct: 90,  check: function () { return Boolean(document.documentElement.dataset.ibProfile); } },
-        { delay: 940, pct: 100, check: function () { return true; } }
+        { delay: 60,   pct: 20,  check: function () { return Boolean(document.getElementById('ib-hub-nav')); } },
+        { delay: 380,  pct: 45,  check: function () { return document.querySelectorAll('#ib-hub-nav a').length > 0; } },
+        { delay: 700,  pct: 70,  check: function () { return Boolean(document.documentElement.lang); } },
+        { delay: 1020, pct: 90,  check: function () { return Boolean(document.documentElement.dataset.ibProfile); } },
+        { delay: 1340, pct: 100, check: function () { return true; } }
       ];
 
       steps.forEach(function (step, idx) {
@@ -192,7 +192,7 @@
         }, step.delay));
       });
 
-      timers.push(setTimeout(dismiss, 1240));
+      timers.push(setTimeout(dismiss, 1850));
       timers.push(setTimeout(dismiss, HARD_CAP_MS));
     } catch (_) {
       onFatalError();
