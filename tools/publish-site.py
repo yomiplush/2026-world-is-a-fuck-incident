@@ -153,13 +153,16 @@ def root_reading(text):
             target=href
             if code=='en':
                 if href.startswith('/?lang=ja'):target=href.replace('lang=ja','lang=en',1)
+                elif href=='/ultra-lite/':target='/ultra-lite/en/'
                 elif (SITE/(href.lstrip('/')+'.en.html')).is_file():target=href+'.en'
             attrs+=f' data-entry-{code}-href="{esc(target)}"'
         return f'<a class="entry-{kind}" href="{esc(href)}"{attrs}'+(f' aria-label="{esc(copy["ja"][label_key].replace("{date}",label))}"' if label_key else '')+'>'+esc(copy['ja'][kind].replace('{date}',label.removesuffix(' JST')))+'</a>'
-    link=entry_link('latest',report,'latest_label')
+    link=entry_link('search','/search','search_label')
+    link+=entry_link('latest',report,'latest_label')
     config=ROOT/'content/motion-reviews.json'
     motion=json.loads(config.read_text()).get(report.lstrip('/')+'.html') if config.exists() else None
     if motion:link+=entry_link('motion','/?lang=ja#'+str(motion['start']))
+    link+=entry_link('ultralite','/ultra-lite/','ultralite_label')
     link+=entry_link('impact','/impact','impact_label')
     group='<nav class="entry-links" aria-label="最新の調査資料 / Latest research">'+link+'</nav>\n'
     english_report=SITE/(report.lstrip('/')+'.en.html')
