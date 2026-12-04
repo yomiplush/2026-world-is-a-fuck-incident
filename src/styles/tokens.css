@@ -1,0 +1,48 @@
+/**
+ * Infosec Briefing 2.0 — 3-Layer Design Tokens
+ * Tactical Obsidian x Signal Precision (WCAG 2.2 AA contrast)
+ */
+:root {
+  /* Layer 1: Primitives */
+  --p-obsidian-950: #05080d;
+  --p-obsidian-900: #0a1018;
+  --p-obsidian-800: #0f1722;
+  --p-obsidian-700: #162232;
+  --p-slate-600: #243447;
+  --p-slate-500: #354b63;
+  --p-slate-300: #9cb3c9;
+  --p-slate-100: #edf3f9;
+  --p-cyan-400: #58e0ff;
+  --p-cyan-300: #8aeaff;
+  --p-amber-400: #ffb545;
+  --p-crimson-400: #ff6b6b;
+  --p-emerald-400: #4ee08a;
+
+  /* Layer 2: Semantic */
+  --bg-canvas: var(--p-obsidian-950);
+  --bg-surface: var(--p-obsidian-900);
+  --bg-elevated: var(--p-obsidian-800);
+  --bg-hover: var(--p-obsidian-700);
+  --border-subtle: rgba(88, 224, 255, 0.14);
+  --border-strong: rgba(88, 224, 255, 0.34);
+  --text-primary: var(--p-slate-100);
+  --text-muted: var(--p-slate-300);
+  --signal-accent: var(--p-cyan-400);
+  --signal-kev: var(--p-crimson-400);
+  --signal-warn: var(--p-amber-400);
+  --signal-ok: var(--p-emerald-400);
+  --focus-ring: var(--p-amber-400);
+
+  /* Layer 3: Component & Motion */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --motion-fast: 150ms;
+  --motion-base: 240ms;
+  --motion-slow: 360ms;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.45);
+}

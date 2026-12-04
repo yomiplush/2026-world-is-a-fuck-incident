@@ -5,13 +5,14 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "dev": "python3 tools/serve.py",
+    "dev": "node tools/dev-server.mjs",
     "build": "python3 tools/build-site.py",
     "build:incremental": "python3 tools/build-site.py --incremental",
     "build:assets": "node tools/build-assets.cjs",
     "check:assets": "node tools/build-assets.cjs --check",
+    "check:budgets": "node tools/check-budgets.cjs",
     "lint": "node tools/lint.cjs",
-    "validate": "python3 tools/validate-schemas.py && npm run check:assets",
+    "validate": "python3 tools/validate-schemas.py && npm run check:assets && npm run check:budgets",
     "test": "node --test tests/*.test.cjs && python3 -m unittest discover -s tests -p \"*_test.py\"",
     "check": "npm run lint && npm run validate && npm test",
     "benchmark": "python3 tools/benchmark-site.py"

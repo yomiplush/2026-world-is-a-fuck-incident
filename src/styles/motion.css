@@ -1,0 +1,103 @@
+/**
+ * Infosec Briefing 2.0 — Choreographed Motion (GPU-composited opacity + transform only)
+ * Automatically disabled under prefers-reduced-motion or ULTRA_LITE profile.
+ */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: ib-fade-out var(--motion-fast, 150ms) ease-out both;
+}
+::view-transition-new(root) {
+  animation: ib-fade-in var(--motion-base, 240ms) var(--ease-out-expo, ease-out) both;
+}
+
+@keyframes ib-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ib-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ib-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes ib-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ib-drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes ib-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ib-fade-stage {
+  transition: opacity var(--motion-fast, 150ms) ease-out, transform var(--motion-fast, 150ms) ease-out;
+}
+.ib-fade-stage.is-leaving {
+  opacity: 0;
+  transform: translateY(4px);
+}
+.ib-card-enter {
+  animation: ib-rise-in var(--motion-base, 240ms) var(--ease-out-expo, ease-out) both;
+  animation-delay: calc(min(var(--stagger, 0), 6) * 24ms);
+}
+.ib-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(88, 224, 255, 0.25);
+  border-top-color: var(--signal-accent, #58e0ff);
+  border-radius: 50%;
+  animation: ib-spin 650ms linear infinite;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.ib-spinner-lg {
+  width: 24px;
+  height: 24px;
+  border-width: 2.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  .ib-card-enter,
+  .ib-spinner {
+    animation: none !important;
+  }
+  .ib-fade-stage {
+    transition: none !important;
+  }
+}
+
+[data-ande-profile="ULTRA_LITE"] .ib-card-enter,
+[data-ande-profile="ULTRA_LITE"] .ib-spinner,
+[data-ande-profile="LITE"] .ib-card-enter {
+  animation: none !important;
+  transition: none !important;
+}

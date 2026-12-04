@@ -23,3 +23,11 @@
 /probe/*
   X-Content-Type-Options: nosniff
   Cache-Control: no-store, max-age=0
+
+/data/sectors/week/*
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=31536000, immutable
+
+/data/sectors/month/*
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=31536000, immutable

@@ -137,71 +137,117 @@ def render_page(index_obj, latest, lang):
     cutoff_jst = datetime.fromisoformat(latest["cutoff_jst"]).strftime("%Y-%m-%d %H:%M JST")
     report_href = "/" + Path(latest["site_report"]).name + (".en" if lang == "en" else "")
     new_items = [r for r in index_obj["records"] if r["kind"] in ("delta", "reference-only")]
+    kev_new = sum(1 for r in new_items if r["kev"])
     static_cards = "".join(render_static_card(r, lang) for r in new_items)
 
     if lang == "en":
-        title = "Search & Filter Advisories"
-        desc = f"Search {index_obj['count']} cybersecurity advisories by CVE, GHSA, vendor, CISA KEV status, patch availability, and date. Cutoff {cutoff_jst}."
-        nav = (
-            f'<nav class="global" aria-label="Primary">'
-            f'<a href="/en/">Home</a><a href="{esc(report_href)}">Latest Report</a>'
-            f'<a href="/search.en" aria-current="page">Search</a>'
-            f'<a href="/database.en">Database</a><a href="/ultra-lite/en/">Ultra-Lite</a>'
-            f'<a href="/?mode=full&amp;lang=en">3D Briefing</a><a href="/about.en">Policy</a>'
-            f'<a href="/search">日本語</a></nav>'
+        title = "Infosec Briefing 2.0 — Command Cockpit & Search"
+        desc = f"Sectored, low-bandwidth-friendly cybersecurity intelligence cockpit across {index_obj['count']} advisories. Cutoff {cutoff_jst}."
+        topbar = (
+            f'<header class="ib-topbar">'
+            f'<a class="ib-brand" href="/search.en"><span class="ib-brand-dot" aria-hidden="true"></span>INFOSEC BRIEFING 2.0</a>'
+            f'<nav class="ib-nav" aria-label="Primary">'
+            f'<a href="/search.en" aria-current="page">Cockpit</a>'
+            f'<a href="{esc(report_href)}">Latest Report</a>'
+            f'<a href="/ultra-lite/en/">Ultra-Lite</a>'
+            f'<a href="/text/latest.en.txt">Text</a>'
+            f'<a href="/?mode=full&amp;lang=en">3D Briefing</a>'
+            f'<a href="/about.en">Policy</a>'
+            f'<a href="/search">日本語</a>'
+            f'<button type="button" id="ib-cmd-open" class="ib-cmd-trigger" aria-label="Open command palette">Command<span class="ib-kbd">/</span></button>'
+            f'</nav></header>'
         )
-        head_html = (
-            f'<header><p class="kicker">INFOSEC BRIEFING · SEARCH</p>'
-            f'<h1>Cybersecurity Advisory Search</h1>'
-            f'<p class="intro">Evidence-first search across {index_obj["count"]} tracked advisories. Latest cutoff: <strong>{esc(cutoff_jst)}</strong> ({esc(latest["cutoff"])}).</p></header>'
+        hero = (
+            f'<section class="ib-hero" aria-label="Latest briefing overview">'
+            f'<div id="ib-hero-bg" class="ib-hero-bg" aria-hidden="true"></div>'
+            f'<div class="ib-hero-content">'
+            f'<p class="ib-kicker">CYBER INTELLIGENCE COCKPIT · SECTORED DELIVERY</p>'
+            f'<h1>Evidence-First Cybersecurity Briefing</h1>'
+            f'<p class="ib-hero-sub">Load only the time sectors you need — built for 15 GB/month mobile plans and high-speed fiber alike. All {index_obj["count"]} advisories stay verifiable back to primary sources.</p>'
+            f'<div class="ib-telemetry-row">'
+            f'<span class="ib-pill ib-pill-accent">Cutoff: {esc(cutoff_jst)}</span>'
+            f'<span class="ib-pill ib-pill-kev">Latest KEV: +{kev_new}</span>'
+            f'<span id="ib-packet-meter" class="ib-pill">Session data: 0/0 sectors · 0.0 KB</span>'
+            f'<a class="ib-pill ib-pill-portal" href="/?mode=full&amp;lang=en">▶ Launch 3D Briefing (Opt-in)</a>'
+            f'</div></div></section>'
+        )
+        sector_panel = (
+            '<section class="ib-sector-panel" aria-label="Time sectors">'
+            '<div class="ib-sector-head"><h2>TIME SECTORS (ON-DEMAND)</h2>'
+            '<button type="button" id="ib-load-all" class="ande-btn">Load all remaining</button></div>'
+            '<div id="ib-sector-strip" class="ib-sector-strip"></div></section>'
+            '<div id="ib-loader-banner" class="ib-loader-banner" role="status" aria-live="polite" hidden>'
+            '<div class="ib-loader-left"><span class="ib-spinner" aria-hidden="true"></span><span id="ib-loader-text">Loading sector…</span></div>'
+            '<button type="button" id="ib-loader-cancel" class="ande-btn">Cancel</button></div>'
         )
         controls = (
             '<section class="search-controls" aria-label="Advisory search and filters">'
-            '<div class="search-field wide"><label for="search-q">Search CVE, GHSA, product, or keyword</label>'
+            '<div class="search-field wide"><label for="search-q">Search CVE, GHSA, product, or keyword (CVE auto-locates sector)</label>'
             '<input id="search-q" class="search-input" type="search" placeholder="e.g. CVE-2026-87887, Acronis, Movable Type"></div>'
             '<div class="search-field"><label for="filter-scope">Recency</label>'
-            '<select id="filter-scope" class="search-select"><option value="">All records</option><option value="new">New &amp; Updated (Latest cutoff)</option><option value="historical">Historical / Ongoing</option></select></div>'
-            '<div class="search-field"><label for="filter-status">Exploitation status</label>'
-            '<select id="filter-status" class="search-select"><option value="">All statuses</option><option value="kev">CISA KEV (Known Exploited)</option><option value="malware">Malware advisory</option><option value="confirmed">Confirmed publication</option></select></div>'
-            '<div class="search-field"><label for="filter-patch">Fix availability</label>'
-            '<select id="filter-patch" class="search-select"><option value="">All</option><option value="patched">Patch / Update available</option><option value="mitigation">Mitigation / Workaround</option><option value="unknown">Unspecified</option></select></div>'
+            '<select id="filter-scope" class="search-select"><option value="">All loaded</option><option value="new">New &amp; Updated</option><option value="historical">Tracked / Historical</option></select></div>'
+            '<div class="search-field"><label for="filter-status">Exploitation</label>'
+            '<select id="filter-status" class="search-select"><option value="">All statuses</option><option value="kev">CISA KEV (Exploited)</option><option value="malware">Malware</option><option value="confirmed">Confirmed</option></select></div>'
+            '<div class="search-field"><label for="filter-patch">Fix status</label>'
+            '<select id="filter-patch" class="search-select"><option value="">All</option><option value="patched">Patch available</option><option value="mitigation">Mitigation</option><option value="unknown">Unspecified</option></select></div>'
             '<div class="search-field"><label for="filter-vendor">Product / Vendor</label>'
             '<select id="filter-vendor" class="search-select"><option value="">All products</option></select></div>'
-            '<div class="search-field"><label for="filter-date">Research month</label>'
-            '<select id="filter-date" class="search-select"><option value="">All dates</option></select></div>'
             '</section>'
         )
         initial_count = f"Latest window: {len(new_items)} new/updated advisories shown immediately ({index_obj['count']} total tracked)."
         skip = "Skip to content"
     else:
-        title = "脆弱性・アドバイザリ検索"
-        desc = f"全{index_obj['count']}論点のセキュリティ調査をCVE・GHSA・製品・KEV悪用状況・修正有無・日付で検索。最新基準：{cutoff_jst}。"
-        nav = (
-            f'<nav class="global" aria-label="主要ナビゲーション">'
-            f'<a href="/">トップ / 3D</a><a href="{esc(report_href)}">最新レポート</a>'
-            f'<a href="/search" aria-current="page">検索</a>'
-            f'<a href="/database">調査データ</a><a href="/ultra-lite/">超軽量版</a>'
-            f'<a href="/about">編集方針</a><a href="/search.en">English</a></nav>'
+        title = "Infosec Briefing 2.0 — コマンドコックピット＆検索"
+        desc = f"必要な週・月セクターだけをオンデマンド取得できる超軽量セキュリティ調査コックピット（全{index_obj['count']}論点）。最新基準：{cutoff_jst}。"
+        topbar = (
+            f'<header class="ib-topbar">'
+            f'<a class="ib-brand" href="/search"><span class="ib-brand-dot" aria-hidden="true"></span>INFOSEC BRIEFING 2.0</a>'
+            f'<nav class="ib-nav" aria-label="主要ナビゲーション">'
+            f'<a href="/search" aria-current="page">コックピット</a>'
+            f'<a href="{esc(report_href)}">最新レポート</a>'
+            f'<a href="/ultra-lite/">超軽量版</a>'
+            f'<a href="/text/latest.txt">テキスト</a>'
+            f'<a href="/?mode=full&amp;lang=ja">3D図解</a>'
+            f'<a href="/about">編集方針</a>'
+            f'<a href="/search.en">English</a>'
+            f'<button type="button" id="ib-cmd-open" class="ib-cmd-trigger" aria-label="コマンドパレットを開く">コマンド<span class="ib-kbd">/</span></button>'
+            f'</nav></header>'
         )
-        head_html = (
-            f'<header><p class="kicker">INFOSEC BRIEFING · SEARCH</p>'
-            f'<h1>脆弱性・アドバイザリ検索</h1>'
-            f'<p class="intro">全{index_obj["count"]}論点の一次情報ベース調査を横断検索できます。最新調査基準：<strong>{esc(cutoff_jst)}</strong>（{esc(latest["cutoff"])}）。</p></header>'
+        hero = (
+            f'<section class="ib-hero" aria-label="最新ブリーフィング概要">'
+            f'<div id="ib-hero-bg" class="ib-hero-bg" aria-hidden="true"></div>'
+            f'<div class="ib-hero-content">'
+            f'<p class="ib-kicker">CYBER INTELLIGENCE COCKPIT · SECTORED DELIVERY</p>'
+            f'<h1>一次情報ベースの脆弱性・インシデント調査</h1>'
+            f'<p class="ib-hero-sub">見たい週・月セクターだけを読み込むパケット配慮設計。月 15 GB 運用のスマホでも、光回線でも、全 {index_obj["count"]} 論点の一次資料へ迷わず到達できます。</p>'
+            f'<div class="ib-telemetry-row">'
+            f'<span class="ib-pill ib-pill-accent">最新基準: {esc(cutoff_jst)}</span>'
+            f'<span class="ib-pill ib-pill-kev">最新 KEV: +{kev_new}</span>'
+            f'<span id="ib-packet-meter" class="ib-pill">取得済み: 0/0 セクター · 0.0 KB</span>'
+            f'<a class="ib-pill ib-pill-portal" href="/?mode=full&amp;lang=ja">▶ 3D モーション起動（任意・音声OFF）</a>'
+            f'</div></div></section>'
+        )
+        sector_panel = (
+            '<section class="ib-sector-panel" aria-label="期間セクター選択">'
+            '<div class="ib-sector-head"><h2>期間セクター（クリックで必要分だけ読み込み）</h2>'
+            '<button type="button" id="ib-load-all" class="ande-btn">残り全セクターを一括読込</button></div>'
+            '<div id="ib-sector-strip" class="ib-sector-strip"></div></section>'
+            '<div id="ib-loader-banner" class="ib-loader-banner" role="status" aria-live="polite" hidden>'
+            '<div class="ib-loader-left"><span class="ib-spinner" aria-hidden="true"></span><span id="ib-loader-text">セクターを読み込み中…</span></div>'
+            '<button type="button" id="ib-loader-cancel" class="ande-btn">キャンセル</button></div>'
         )
         controls = (
             '<section class="search-controls" aria-label="検索と絞り込み">'
-            '<div class="search-field wide"><label for="search-q">CVE・GHSA・製品名・キーワード検索</label>'
+            '<div class="search-field wide"><label for="search-q">CVE・GHSA・製品名・キーワード検索（CVE入力で該当セクターを自動特定）</label>'
             '<input id="search-q" class="search-input" type="search" placeholder="例: CVE-2026-87887, Acronis, Movable Type"></div>'
             '<div class="search-field"><label for="filter-scope">新着・継続区分</label>'
-            '<select id="filter-scope" class="search-select"><option value="">すべて</option><option value="new">最新差分の新規・更新</option><option value="historical">継続監視・過去記録</option></select></div>'
+            '<select id="filter-scope" class="search-select"><option value="">読込済みすべて</option><option value="new">最新差分の新規・更新</option><option value="historical">継続追跡・過去記録</option></select></div>'
             '<div class="search-field"><label for="filter-status">悪用・確認状況</label>'
             '<select id="filter-status" class="search-select"><option value="">すべて</option><option value="kev">悪用確認済み (CISA KEV)</option><option value="malware">マルウェア勧告</option><option value="confirmed">公表・更新を確認</option></select></div>'
             '<div class="search-field"><label for="filter-patch">修正・対策の有無</label>'
             '<select id="filter-patch" class="search-select"><option value="">すべて</option><option value="patched">修正版・パッチあり</option><option value="mitigation">回避策・緩和策あり</option><option value="unknown">未記載・調査中</option></select></div>'
             '<div class="search-field"><label for="filter-vendor">製品・ベンダー</label>'
             '<select id="filter-vendor" class="search-select"><option value="">すべての製品</option></select></div>'
-            '<div class="search-field"><label for="filter-date">調査年月</label>'
-            '<select id="filter-date" class="search-select"><option value="">すべての期間</option></select></div>'
             '</section>'
         )
         initial_count = f"最新基準の新規・更新 {len(new_items)}件を初期表示中（全{index_obj['count']}論点を追跡）。"
@@ -212,24 +258,23 @@ def render_page(index_obj, latest, lang):
         f'<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         f'<title>{esc(title)} | Infosec Briefing</title>'
         f'<meta name="description" content="{esc(desc)}">'
-        f'<link rel="stylesheet" href="/update.css">'
-        f'<link rel="stylesheet" href="/daily.css">'
-        f'<link rel="stylesheet" href="/search.css">'
+        f'<link rel="stylesheet" href="/cockpit.css">'
         f'<link rel="stylesheet" href="/privacy.css">'
         f'<script defer src="/privacy.js"></script>'
         f'<script defer src="/ande.js"></script>'
         f'<script defer src="/ande-ui.js"></script>'
-        f'<script defer src="/search.js"></script>'
-        f'</head><body>'
+        f'<script defer src="/cockpit.js"></script>'
+        f'</head><body class="ib-cockpit">'
         f'<a class="skip" href="#content">{esc(skip)}</a>'
-        f'<main id="content">{nav}{head_html}'
+        f'<div class="ib-shell">{topbar}<main id="content">{hero}'
+        f'{sector_panel}'
         f'<div data-ande-controls></div>'
         f'{controls}'
         f'<div class="search-meta"><span id="search-count" role="status" aria-live="polite">{esc(initial_count)}</span>'
-        f'<span><a href="/ultra-lite/{"en/" if lang == "en" else ""}">Ultra-Lite</a> · <a href="/text/latest{".en" if lang == "en" else ""}.txt">Plain Text</a> · <a href="/?mode=full&amp;lang={esc(lang)}">3D Briefing</a></span></div>'
-        f'<section id="search-results" class="advisory-grid" aria-label="Results">{static_cards}</section>'
+        f'<span><a href="/ultra-lite/{"en/" if lang == "en" else ""}">Ultra-Lite</a> · <a href="/text/latest{".en" if lang == "en" else ""}.txt">Plain Text</a> · <a href="/database{".en" if lang == "en" else ""}">Full DB</a></span></div>'
+        f'<section id="search-results" class="advisory-grid ib-fade-stage" aria-label="Results">{static_cards}</section>'
         f'<nav id="search-pager" class="pager-row" aria-label="Pagination"></nav>'
-        f'</main></body></html>\n'
+        f'</main></div></body></html>\n'
     )
 
 

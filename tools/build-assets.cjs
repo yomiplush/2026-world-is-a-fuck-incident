@@ -37,13 +37,23 @@ const andeFiles=[
 ];
 const ande=javascript('ande',andeFiles,{},'es2015');
 outputs['ande.js']=outputs[ande];
+const cockpitJs=javascript('cockpit',[
+ '../src/ui/sector-loader.js',
+ '../src/ui/drawer.js',
+ '../src/ui/command-palette.js',
+ '../src/ui/cockpit.js'
+],{},'es2015');
+outputs['cockpit.js']=outputs[cockpitJs];
+const cockpitCssSource=['../src/styles/tokens.css','../src/styles/motion.css','../src/styles/cockpit.css'].map(read).join('\n');
+const cockpitCss=asset('cockpit',esbuild.transformSync(cockpitCssSource,{loader:'css',minify:true,target:['safari12','chrome64','firefox68','edge79'],legalComments:'none'}).code,'css');
+outputs['cockpit.css']=outputs[cockpitCss];
 const platform=javascript('platform',['platform.js'],{},'es5');
 const boot=javascript('boot',[...andeFiles,'language-preference.js','browser-ui.js','viewport.js','privacy.js','audio.js','entry.js'],{
  BRIEFING_MOTION_FILE:JSON.stringify(motion)
 });
-const cssSource=['style.css','privacy.css','mobile.css','brave.css','publishing.css'].map(read).join('\n');
+const cssSource=['../src/styles/tokens.css','../src/styles/motion.css','style.css','privacy.css','mobile.css','brave.css','publishing.css'].map(read).join('\n');
 const css=asset('shell',esbuild.transformSync(cssSource,{loader:'css',minify:true,target:['safari12','chrome64','firefox68','edge79'],legalComments:'none'}).code,'css');
-const current={platform,boot,motion,css,ande,...Object.fromEntries(Object.entries(locales).map(([code,file])=>['locale-'+code,file.slice(2)]))};
+const current={platform,boot,motion,css,ande,cockpitJs,cockpitCss,...Object.fromEntries(Object.entries(locales).map(([code,file])=>['locale-'+code,file.slice(2)]))};
 const manifestFile=path.join(directory,'manifest.json');
 const previous=fs.existsSync(manifestFile)?JSON.parse(fs.readFileSync(manifestFile,'utf8')):{};
 // Retired locales must not survive through the previous-generation cache.
@@ -71,7 +81,7 @@ if(check) {
  fs.writeFileSync(manifestFile,manifestText);
  // One previous generation remains available for already open documents.
  const retain=new Set([...Object.values(current),...Object.values(manifest.previous)]);
- for(const file of fs.readdirSync(directory))if(/^(?:platform|boot|motion|shell|ande|locale-[a-z-]+)-[a-f0-9]{12}\.(?:js|css)$/.test(file)&&!retain.has('assets/'+file))fs.unlinkSync(path.join(directory,file));
+ for(const file of fs.readdirSync(directory))if(/^(?:platform|boot|motion|shell|ande|cockpit|locale-[a-z-]+)-[a-f0-9]{12}\.(?:js|css)$/.test(file)&&!retain.has('assets/'+file))fs.unlinkSync(path.join(directory,file));
 }
 console.log(JSON.stringify({check,assets:Object.keys(outputs).length,
  initialRequests:3,initialBytes:[platform,boot,css].reduce((n,file)=>n+Buffer.byteLength(outputs[file]),0),

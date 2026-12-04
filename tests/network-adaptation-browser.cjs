@@ -116,7 +116,7 @@ async function run() {
       await ctx.close();
     }
 
-    // 4. Search-first /search.html under STANDARD vs ULTRA_LITE & Save-Data conflict UI
+    // 4. Rebirth 2.0 Sectored Cockpit (/search.html): loads ONLY manifest + latest week sector!
     {
       const ctx = await browser.newContext();
       const page = await ctx.newPage();
@@ -124,10 +124,36 @@ async function run() {
       page.on('request', req => requests.push(req.url()));
 
       await page.goto(BASE + '/search.html?mode=standard', { waitUntil: 'networkidle' });
-      assert.ok(requests.some(u => u.includes('/data/search-index.json')), 'STANDARD mode should load search index');
+      assert.ok(requests.some(u => u.includes('/data/sectors/manifest.ja.json')), 'Cockpit must load tiny sector manifest');
+      assert.ok(requests.some(u => u.includes('/data/sectors/week/2026-W49.')), 'Cockpit must load ONLY latest week sector initially');
+      assert.equal(requests.some(u => u.includes('/data/search-index.json')), false, 'Cockpit must NOT fetch monolithic 97KB search-index.json');
+      assert.equal(requests.some(u => u.includes('/data/sectors/week/2026-W48.')), false, 'Cockpit must NOT pre-download past week sector');
+
+      // Clicking a past sector downloads ONLY that 1 sector on demand
+      await page.click('button[data-sector-id="2026-W48"]');
+      await page.waitForSelector('button[data-sector-id="2026-W48"][data-state="loaded"]');
+      assert.ok(requests.some(u => u.includes('/data/sectors/week/2026-W48.')), 'Clicking 2026-W48 must fetch that sector on demand');
+
+      // Filter by CVE-2026-87887 in all loaded sectors
+      await page.click('#ib-sector-strip button:first-child');
       await page.fill('#search-q', 'CVE-2026-87887');
+      await page.waitForTimeout(180);
       const countText = await page.textContent('#search-count');
       assert.ok(countText.includes('1件'), 'Search filter should narrow to CVE-2026-87887: ' + countText);
+
+      // Slide-over Detail Drawer opens & closes with Escape
+      await page.click('.advisory-card .ib-card-action:last-child');
+      assert.equal(await page.isVisible('#ib-detail-backdrop'), true, 'Detail drawer must open');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.isVisible('#ib-detail-backdrop'), false, 'Escape must close detail drawer');
+
+      // Command Palette opens with / & closes with Escape
+      await page.locator('body').click({ position: { x: 5, y: 5 } });
+      await page.keyboard.press('/');
+      assert.equal(await page.isVisible('#ib-cmd-backdrop'), true, 'Command palette must open on /');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.isVisible('#ib-cmd-backdrop'), false, 'Escape must close command palette');
+
       const modeVal = await page.inputValue('#ande-mode-select');
       assert.equal(modeVal, 'STANDARD');
       await ctx.close();

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.infosec-briefing.net/schemas/sector-manifest.schema.json",
+  "title": "Infosec Briefing Sectored Database Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "cutoff", "cutoff_jst", "lang", "totalRecords", "sectorCount", "idMapUrl", "sectors"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "cutoff": { "type": "string", "minLength": 10 },
+    "cutoff_jst": { "type": "string", "minLength": 10 },
+    "lang": { "type": "string", "enum": ["ja", "en"] },
+    "totalRecords": { "type": "integer", "minimum": 0 },
+    "sectorCount": { "type": "integer", "minimum": 1 },
+    "idMapUrl": { "type": "string", "minLength": 1 },
+    "sectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "granularity", "label", "count", "rawBytes", "gzipBytes", "sha256", "url", "immutable"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "granularity": { "type": "string", "enum": ["week", "month"] },
+          "label": { "type": "string", "minLength": 1 },
+          "count": { "type": "integer", "minimum": 1 },
+          "rawBytes": { "type": "integer", "minimum": 1 },
+          "gzipBytes": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+          "url": { "type": "string", "pattern": "^/data/sectors/" },
+          "immutable": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

@@ -12,6 +12,7 @@ const errors = [];
 
 const jsFiles = [
   ...fs.readdirSync(path.join(root, 'packages/ande/src')).map(f => 'packages/ande/src/' + f),
+  ...(fs.existsSync(path.join(root, 'src/ui')) ? fs.readdirSync(path.join(root, 'src/ui')).map(f => 'src/ui/' + f) : []),
   'site/ande-ui.js',
   'site/search.js',
   'site/entry.js',
@@ -29,7 +30,7 @@ for (const rel of jsFiles) {
     errors.push(`JS syntax error in ${rel}: ${err.stderr ? err.stderr.toString().trim() : err.message}`);
   }
   const src = fs.readFileSync(full, 'utf8');
-  if (rel.startsWith('packages/ande/') || rel === 'site/ande-ui.js' || rel === 'site/search.js') {
+  if (rel.startsWith('packages/ande/') || rel.startsWith('src/ui/') || rel === 'site/ande-ui.js' || rel === 'site/search.js') {
     if (/\beval\s*\(/.test(src) || /\bnew\s+Function\s*\(/.test(src)) {
       errors.push(`Security lint: dynamic code execution disallowed in ${rel}`);
     }
@@ -45,6 +46,7 @@ for (const rel of jsFiles) {
 const pyFiles = [
   'tools/build-site.py',
   'tools/build-ultra-lite.py',
+  'tools/build-sectors.py',
   'tools/build-search-index.py',
   'tools/normalize-data.py',
   'tools/validate-schemas.py',

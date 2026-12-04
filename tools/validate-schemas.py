@@ -62,6 +62,8 @@ def main():
         (ROOT / "data/normalized/manifest.json", ROOT / "schemas/normalized-incident.schema.json"),
         (ROOT / "site/data/search-index.json", ROOT / "schemas/search-index.schema.json"),
         (ROOT / "site/data/search-index.en.json", ROOT / "schemas/search-index.schema.json"),
+        (ROOT / "site/data/sectors/manifest.ja.json", ROOT / "schemas/sector-manifest.schema.json"),
+        (ROOT / "site/data/sectors/manifest.en.json", ROOT / "schemas/sector-manifest.schema.json"),
     ]
     failed = 0
     for data_path, schema_path in checks:
