@@ -65,7 +65,9 @@
 
   function safeUrl(url) {
     const s = String(url || '').trim();
-    if (s.startsWith('https://') || s.startsWith('http://') || s.startsWith('/')) return s;
+    if (!s || /[\x00-\x1f\x7f\\]/.test(s)) return '#';
+    if (s.startsWith('https://') || s.startsWith('http://')) return s;
+    if (s.startsWith('/') && !s.startsWith('//')) return s;
     return '#';
   }
 

@@ -46,7 +46,11 @@ def esc(val):
 
 def safe_url(url):
     u = str(url or "").strip()
-    if u.startswith(("https://", "http://", "/", "./", "#")):
+    if not u or any(ord(ch) < 32 or ord(ch) == 127 for ch in u) or "\\" in u:
+        return "#"
+    if u.startswith(("https://", "http://", "./", "#")):
+        return u
+    if u.startswith("/") and not u.startswith("//"):
         return u
     return "#"
 

@@ -21,9 +21,9 @@
     let reduced = motionMQ.matches || still;
 
     const hints = navigator || {};
+    // Keep device CPU/RAM capability strictly separate from network bandwidth
     const light = !!((hints.hardwareConcurrency && hints.hardwareConcurrency <= 2) ||
-      (hints.deviceMemory && hints.deviceMemory <= 2) ||
-      (hints.connection && hints.connection.saveData));
+      (hints.deviceMemory && hints.deviceMemory <= 2));
 
     const targetFps = light ? 18 : 30;
     const frameInterval = 1000 / targetFps;
@@ -54,6 +54,7 @@
     }
 
     let w = 1, h = 1;
+    let cachedBg = null, cachedGlow = null;
     let scrollOffset = 0;
     let rafId = 0, timerId = 0;
     let lastDraw = 0;
@@ -63,6 +64,17 @@
       scrollOffset = (window.scrollY || 0) * 0.0009;
     }, { passive: true });
 
+    function rebuildStaticGradients() {
+      cachedBg = ctx.createLinearGradient(0, 0, 0, h);
+      cachedBg.addColorStop(0, '#060d1a');
+      cachedBg.addColorStop(0.50, '#0a1830');
+      cachedBg.addColorStop(1, '#060d1a');
+      cachedGlow = ctx.createRadialGradient(w * 0.64, h * 0.50, 12, w * 0.64, h * 0.50, Math.max(w, h) * 0.58);
+      cachedGlow.addColorStop(0, 'rgba(34, 96, 204, ' + (0.16 * gain).toFixed(3) + ')');
+      cachedGlow.addColorStop(0.55, 'rgba(18, 48, 114, ' + (0.07 * gain).toFixed(3) + ')');
+      cachedGlow.addColorStop(1, 'rgba(6, 13, 26, 0)');
+    }
+
     function resize() {
       const scale = light ? 0.55 : 0.75;
       w = Math.max(320, Math.floor(window.innerWidth * scale));
@@ -71,6 +83,7 @@
         canvas.width = w;
         canvas.height = h;
       }
+      rebuildStaticGradients();
       draw((performance.now() - startTime) * 0.001);
     }
 
@@ -84,20 +97,12 @@
     }
 
     function draw(t) {
-      // Deep Ao-zumi to Shin-ai vertical atmospheric gradient
-      const bg = ctx.createLinearGradient(0, 0, 0, h);
-      bg.addColorStop(0, '#060d1a');
-      bg.addColorStop(0.50, '#0a1830');
-      bg.addColorStop(1, '#060d1a');
+      if (!cachedBg || !cachedGlow) rebuildStaticGradients();
       ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = bg;
+      ctx.fillStyle = cachedBg;
       ctx.fillRect(0, 0, w, h);
 
-      const glow = ctx.createRadialGradient(w * 0.64, h * 0.50, 12, w * 0.64, h * 0.50, Math.max(w, h) * 0.58);
-      glow.addColorStop(0, 'rgba(34, 96, 204, ' + (0.16 * gain).toFixed(3) + ')');
-      glow.addColorStop(0.55, 'rgba(18, 48, 114, ' + (0.07 * gain).toFixed(3) + ')');
-      glow.addColorStop(1, 'rgba(6, 13, 26, 0)');
-      ctx.fillStyle = glow;
+      ctx.fillStyle = cachedGlow;
       ctx.fillRect(0, 0, w, h);
 
       ctx.globalCompositeOperation = 'lighter';
@@ -185,6 +190,11 @@
     document.addEventListener('visibilitychange', sync);
     if (window.PLATFORM && window.PLATFORM.watchMedia) {
       window.PLATFORM.watchMedia(motionMQ, function (ev) {
+        reduced = ev.matches || still;
+        sync();
+      });
+    } else if (motionMQ && typeof motionMQ.addEventListener === 'function') {
+      motionMQ.addEventListener('change', function (ev) {
         reduced = ev.matches || still;
         sync();
       });

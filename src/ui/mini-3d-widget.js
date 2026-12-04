@@ -13,12 +13,17 @@
 
     const motionMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
     let reduced = motionMQ.matches;
+    let inView = true;
+
+    const hints = navigator || {};
+    const lightDevice = !!((hints.hardwareConcurrency && hints.hardwareConcurrency <= 2) ||
+      (hints.deviceMemory && hints.deviceMemory <= 2));
 
     let yaw = 0.4, pitch = 0.28, velYaw = 0.008, velPitch = 0;
     let dragging = false, lastX = 0, lastY = 0, moved = false;
     let sectorRings = 1, kevNodes = 3;
     let rafId = 0, timerId = 0, lastDraw = 0;
-    const interval = 1000 / 30;
+    const interval = 1000 / (lightDevice ? 18 : 30);
 
     // Build geodesic sphere vertices (latitude/longitude rings)
     const latLines = [-0.55, -0.25, 0.0, 0.25, 0.55];
@@ -37,7 +42,7 @@
     }
 
     function draw(now) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, lightDevice ? 1 : 2);
       const cw = canvas.clientWidth || 120;
       const ch = canvas.clientHeight || 56;
       if (canvas.width !== Math.floor(cw * dpr) || canvas.height !== Math.floor(ch * dpr)) {
@@ -121,7 +126,7 @@
     }
 
     function shouldRun() {
-      if (reduced || document.hidden) return false;
+      if (reduced || document.hidden || !inView) return false;
       const profile = window.ANDE ? window.ANDE.getProfile() : 'STANDARD';
       return profile !== 'ULTRA_LITE' && profile !== 'LITE';
     }
@@ -177,7 +182,30 @@
       }
     });
 
-    document.addEventListener('visibilitychange', function () { stop(); draw(performance.now()); schedule(); });
+    function sync() {
+      stop();
+      if (!document.hidden && inView) draw(performance.now());
+      schedule();
+    }
+
+    document.addEventListener('visibilitychange', sync);
+    const onMotionChange = function (ev) { reduced = !!ev.matches; sync(); };
+    if (motionMQ && typeof motionMQ.addEventListener === 'function') {
+      motionMQ.addEventListener('change', onMotionChange);
+    }
+    const unsubAnde = (window.ANDE && typeof window.ANDE.subscribe === 'function')
+      ? window.ANDE.subscribe(sync)
+      : null;
+    let observer = null;
+    if (typeof IntersectionObserver === 'function') {
+      observer = new IntersectionObserver(function (entries) {
+        if (!entries || !entries.length) return;
+        inView = entries[0].isIntersecting;
+        sync();
+      }, { threshold: 0.01 });
+      observer.observe(canvas);
+    }
+
     draw(performance.now());
     schedule();
 
@@ -186,6 +214,15 @@
         sectorRings = loadedCount || 1;
         if (typeof kevCount === 'number') kevNodes = Math.max(1, kevCount);
         velYaw = 0.065; // tactile spin boost when a new sector loads!
+      },
+      destroy: function () {
+        stop();
+        document.removeEventListener('visibilitychange', sync);
+        if (motionMQ && typeof motionMQ.removeEventListener === 'function') {
+          motionMQ.removeEventListener('change', onMotionChange);
+        }
+        if (unsubAnde) unsubAnde();
+        if (observer) observer.disconnect();
       }
     };
   }

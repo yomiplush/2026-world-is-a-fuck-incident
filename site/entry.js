@@ -24,12 +24,19 @@
   const skipUnlock = query.get('skip-unlock') === '1' || query.get('unlock') === '0';
   const bypass = query.get('still') === '1' || deep > 0 || skipUnlock;
   const requestedMode = window.ANDE ? window.ANDE.getMode() : null;
-  if (requestedMode === 'ULTRA_LITE' && !deep) {
+  const effectiveProfile = window.ANDE && typeof window.ANDE.getProfile === 'function' ? window.ANDE.getProfile() : null;
+  const stayHere = query.get('stay') === '1';
+  const shouldRouteUltraLite = !deep && !bypass && !stayHere && (
+    requestedMode === 'ULTRA_LITE' ||
+    (requestedMode === 'AUTO' && effectiveProfile === 'ULTRA_LITE')
+  );
+  const shouldRouteLite = !deep && !bypass && !stayHere && requestedMode === 'LITE';
+  if (shouldRouteUltraLite) {
     const langNow = ((query.get('lang') || navigator.language || '').startsWith('ja') ? 'ja' : 'en');
     location.replace(langNow === 'ja' ? '/ultra-lite/' : '/ultra-lite/en/');
     return;
   }
-  if (requestedMode === 'LITE' && !deep) {
+  if (shouldRouteLite) {
     const langNow = ((query.get('lang') || navigator.language || '').startsWith('ja') ? 'ja' : 'en');
     location.replace(langNow === 'ja' ? '/lite/' : '/lite/en/');
     return;

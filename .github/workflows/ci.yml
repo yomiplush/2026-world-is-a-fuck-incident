@@ -38,3 +38,6 @@ jobs:
 
       - name: Run Node and Python unit tests
         run: npm test
+
+      - name: Run headless Chromium E2E smoke test
+        run: npm run test:browser

@@ -53,10 +53,24 @@
     document.body.appendChild(backdrop);
 
     let lastFocus = null;
+    const FOCUSABLE = 'input:not([disabled]),button:not([disabled]),a[href],[tabindex]:not([tabindex="-1"])';
+
+    function setBackgroundIsolated(isolated) {
+      const shell = document.querySelector('.ib-shell') || document.querySelector('main');
+      if (!shell) return;
+      if (isolated) {
+        shell.setAttribute('aria-hidden', 'true');
+        if ('inert' in shell) shell.inert = true;
+      } else {
+        shell.removeAttribute('aria-hidden');
+        if ('inert' in shell) shell.inert = false;
+      }
+    }
 
     function close() {
       if (backdrop.hidden) return;
       backdrop.hidden = true;
+      setBackgroundIsolated(false);
       if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') {
         lastFocus.focus({ preventScroll: true });
       }
@@ -129,6 +143,7 @@
       input.value = '';
       render('');
       backdrop.hidden = false;
+      setBackgroundIsolated(true);
       input.focus();
     }
 
@@ -137,11 +152,44 @@
       if (ev.key === 'Enter') {
         const first = list.querySelector('button');
         if (first) { ev.preventDefault(); first.click(); }
+      } else if (ev.key === 'ArrowDown') {
+        const first = list.querySelector('button');
+        if (first) { ev.preventDefault(); first.focus(); }
+      }
+    });
+    list.addEventListener('keydown', function (ev) {
+      const buttons = Array.from(list.querySelectorAll('button'));
+      const idx = buttons.indexOf(document.activeElement);
+      if (idx === -1) return;
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        buttons[(idx + 1) % buttons.length].focus();
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        if (idx === 0) input.focus();
+        else buttons[idx - 1].focus();
       }
     });
     backdrop.addEventListener('click', function (ev) { if (ev.target === backdrop) close(); });
 
     document.addEventListener('keydown', function (ev) {
+      if (!backdrop.hidden && ev.key === 'Tab') {
+        const nodes = modal.querySelectorAll(FOCUSABLE);
+        if (nodes.length) {
+          const first = nodes[0];
+          const last = nodes[nodes.length - 1];
+          if (ev.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+            ev.preventDefault();
+            last.focus();
+            return;
+          }
+          if (!ev.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+            ev.preventDefault();
+            first.focus();
+            return;
+          }
+        }
+      }
       if (ev.key === 'Escape' && !backdrop.hidden) {
         ev.preventDefault();
         close();

@@ -233,3 +233,127 @@ test('URL ?mode= override and privacy-gated persistence work deterministically',
   assert.equal(engine.getMode(), 'AUTO');
   assert.equal(store.size, 0);
 });
+
+test('Asset loader composes caller AbortSignal without penalizing network reliability', async () => {
+  let seenSignal = null;
+  let aborted = false;
+  const engine = ANDE.createANDE({
+    env: { navigator: { onLine: true }, performance: { getEntriesByType: () => [] } },
+    preferences: { search: '?mode=full', storage: null },
+    loader: {
+      fetch: (_url, opts) => new Promise((_resolve, reject) => {
+        seenSignal = opts.signal;
+        opts.signal.addEventListener('abort', () => {
+          aborted = true;
+          const err = new Error('Aborted');
+          err.name = 'AbortError';
+          reject(err);
+        });
+      })
+    }
+  });
+  engine.start();
+
+  const callerCtrl = new AbortController();
+  const pending = engine.request('/data/sector.json', {
+    category: 'searchIndex',
+    fetchOptions: { signal: callerCtrl.signal }
+  });
+  await Promise.resolve();
+  assert.ok(seenSignal, 'fetch must receive a composed AbortSignal');
+  callerCtrl.abort('user-cancel');
+
+  await assert.rejects(pending, /Aborted/);
+  assert.equal(aborted, true);
+  assert.equal(engine.getState().reliability.failedRequests, 0, 'caller abort must not penalize network reliability');
+  assert.equal(engine.getState().budget.reservedEncodedBytes, 0, 'reservation must be released after abort');
+});
+
+test('Asset loader measures exact UTF-8 bytes without JSON reserialization and enforces in-flight reservations', async () => {
+  const jpPayload = JSON.stringify({ title: '脆弱性情報テスト' });
+  const expectedUtf8 = Buffer.byteLength(jpPayload, 'utf8');
+  assert.ok(expectedUtf8 > jpPayload.length, 'Japanese string must have more UTF-8 bytes than UTF-16 code units');
+
+  let releaseFirst;
+  const engine = ANDE.createANDE({
+    env: { navigator: { onLine: true }, performance: { getEntriesByType: () => [] } },
+    preferences: { search: '?mode=standard', storage: null },
+    loader: {
+      fetch: () => new Promise(resolve => {
+        releaseFirst = () => resolve({
+          ok: true,
+          status: 200,
+          headers: { get: () => null },
+          text: () => Promise.resolve(jpPayload)
+        });
+      })
+    }
+  });
+  engine.start();
+
+  // Reserve 90 KB of the 100 KB STANDARD encoded budget
+  const first = engine.request('/data/a.json', {
+    category: 'searchIndex',
+    estimatedEncodedBytes: 90 * 1024,
+    estimatedRawBytes: 100 * 1024
+  });
+  await Promise.resolve();
+  assert.equal(engine.getState().budget.reservedEncodedBytes, 90 * 1024);
+
+  // Concurrent request needing 20 KB more must be blocked while first is in-flight
+  await assert.rejects(
+    engine.request('/data/b.json', {
+      category: 'searchIndex',
+      estimatedEncodedBytes: 20 * 1024,
+      estimatedRawBytes: 30 * 1024
+    }),
+    /ANDE blocked/
+  );
+
+  releaseFirst();
+  const data = await first;
+  assert.equal(data.title, '脆弱性情報テスト');
+  const summary = engine.getState().budget;
+  assert.equal(summary.reservedEncodedBytes, 0);
+  assert.equal(summary.spentRawBytes, expectedUtf8);
+});
+
+test('Asset loader enforces bounded concurrency and cancels queued requests on caller abort', async () => {
+  const active = [];
+  const resolvers = [];
+  const engine = ANDE.createANDE({
+    env: { navigator: { onLine: true }, performance: { getEntriesByType: () => [] } },
+    preferences: { search: '?mode=full', storage: null },
+    loader: {
+      maxConcurrency: 1,
+      fetch: (url) => new Promise(resolve => {
+        active.push(url);
+        resolvers.push(() => resolve({
+          ok: true,
+          status: 200,
+          headers: { get: () => '100' },
+          text: () => Promise.resolve('{"ok":true}')
+        }));
+      })
+    }
+  });
+  engine.start();
+
+  const p1 = engine.request('/data/1.json', { category: 'searchIndex' });
+  const ctrl2 = new AbortController();
+  const p2 = engine.request('/data/2.json', { category: 'searchIndex', signal: ctrl2.signal });
+  const p3 = engine.request('/data/3.json', { category: 'searchIndex' });
+
+  await Promise.resolve();
+  assert.deepEqual(active, ['/data/1.json'], 'only 1 request may be active with maxConcurrency=1');
+
+  ctrl2.abort('cancel-queued');
+  await assert.rejects(p2, /Aborted/);
+
+  resolvers[0]();
+  await p1;
+  await Promise.resolve();
+  assert.deepEqual(active, ['/data/1.json', '/data/3.json'], 'queued request 3 runs after 1 finishes while cancelled 2 is skipped');
+  resolvers[1]();
+  await p3;
+});

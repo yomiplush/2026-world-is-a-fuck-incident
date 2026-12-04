@@ -196,6 +196,7 @@
       loadScript: loader.loadScript,
       loadStyle: loader.loadStyle,
       cancelNonEssential: loader.cancelNonEssential,
+      cancelAll: loader.cancelAll,
       ingestSample: stateMachine.ingestSample,
       collectPassiveSamples: function () {
         const samples = detector.collectPassiveSamples();

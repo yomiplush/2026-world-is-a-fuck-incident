@@ -233,9 +233,26 @@
     el.btnClose.textContent = ui("close");
     el.drawerTitle.textContent = lang === "ja" ? "出典 / SOURCES" : ui("sources");
     const readingSuffix = lang === 'ja' ? '' : '.en';
-    const reportLink = (C.review ? C.review.report : '/database') + readingSuffix;
-    el.drawerFoot.innerHTML =
-      `${lang === "ja" ? "各画面は記載時点の記録です。最新の条件・対策は読むレポートで確認してください。" : "Scenes retain their dated context. Check the latest reading report for current conditions and actions."}<br><a href="/timeline${readingSuffix}">日付別 / Daily record</a> · <a href="${reportLink}">${C.review ? C.review.label : "Latest report"}</a><br><a href="https://github.com/yomiplush/2026-world-is-a-fuck-incident" target="_blank" rel="noopener">調査資料・ソースコード / Research repository</a>`;
+    const reportLink = safeUrl((C.review ? C.review.report : '/database') + readingSuffix);
+    el.drawerFoot.textContent = '';
+    el.drawerFoot.appendChild(document.createTextNode(
+      lang === "ja"
+        ? "各画面は記載時点の記録です。最新の条件・対策は読むレポートで確認してください。"
+        : "Scenes retain their dated context. Check the latest reading report for current conditions and actions."
+    ));
+    el.drawerFoot.appendChild(document.createElement('br'));
+    const dailyA = document.createElement('a');
+    dailyA.href = '/timeline' + readingSuffix;
+    dailyA.textContent = '日付別 / Daily record';
+    const repA = document.createElement('a');
+    repA.href = reportLink;
+    repA.textContent = C.review ? C.review.label : 'Latest report';
+    const repoA = document.createElement('a');
+    repoA.href = 'https://github.com/yomiplush/2026-world-is-a-fuck-incident';
+    repoA.target = '_blank';
+    repoA.rel = 'noopener noreferrer';
+    repoA.textContent = '調査資料・ソースコード / Research repository';
+    el.drawerFoot.append(dailyA, document.createTextNode(' · '), repA, document.createElement('br'), repoA);
     el.btnAudio.title = `${ui("sound")} (M)`;
     el.btnInfo.title = ui("sources");
     el.langSelect.title = "Language / 言語 · L";
@@ -377,7 +394,12 @@
     el.stamp.textContent = s.stamp;
     el.title.textContent = copy.title;
     el.lede.textContent = copy.lede || "";
-    el.points.innerHTML = (copy.points || []).map((p) => `<li>${p}</li>`).join("");
+    el.points.textContent = "";
+    (copy.points || []).forEach((p) => {
+      const li = document.createElement("li");
+      appendSafeInline(li, p);
+      el.points.appendChild(li);
+    });
     if (s.metric) {
       el.metric.hidden = false;
       el.metricVal.textContent = s.metric.val;
@@ -404,12 +426,65 @@
     }
   }
 
+  function safeUrl(url) {
+    const s = String(url || "").trim();
+    if (!s || /[\x00-\x1f\x7f\\]/.test(s)) return "#";
+    if (s.startsWith("https://") || s.startsWith("http://") || s.startsWith("./") || s.startsWith("#")) return s;
+    if (s.startsWith("/") && !s.startsWith("//")) return s;
+    return "#";
+  }
+
+  function appendSafeInline(parent, raw) {
+    const str = String(raw || "");
+    const tokenRe = /<(b|strong|em|code)>([\s\S]*?)<\/\1>|<a\s+href=(?:"([^"]*)"|'([^']*)')>([\s\S]*?)<\/a>|<br\s*\/?>/gi;
+    let last = 0;
+    let m;
+    while ((m = tokenRe.exec(str)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(str.slice(last, m.index)));
+      if (m[1]) {
+        const elTag = document.createElement(m[1].toLowerCase());
+        elTag.textContent = m[2];
+        parent.appendChild(elTag);
+      } else if (m[5] !== undefined) {
+        const href = safeUrl(m[3] || m[4] || "");
+        const a = document.createElement("a");
+        a.href = href;
+        if (href.startsWith("https://") || href.startsWith("http://")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        a.textContent = m[5];
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createElement("br"));
+      }
+      last = tokenRe.lastIndex;
+    }
+    if (last < str.length) parent.appendChild(document.createTextNode(str.slice(last)));
+  }
+
   function buildSources(s) {
-    el.sourceList.innerHTML = (s.sources || []).map((src) => {
-      const note = src.note ? `<em>${escapeHtml(src.note[lang] || src.note.ja || src.note.en || "")}</em>` : "";
-      return `<li><b>${escapeHtml(src.name)}</b>${note}
-        <span><a href="${src.url}" target="_blank" rel="noopener">${escapeHtml(src.url)}</a></span></li>`;
-    }).join("");
+    el.sourceList.textContent = "";
+    (s.sources || []).forEach((src) => {
+      const li = document.createElement("li");
+      const b = document.createElement("b");
+      b.textContent = src.name || "";
+      li.appendChild(b);
+      if (src.note) {
+        const em = document.createElement("em");
+        em.textContent = src.note[lang] || src.note.ja || src.note.en || "";
+        li.appendChild(em);
+      }
+      const span = document.createElement("span");
+      const a = document.createElement("a");
+      a.href = safeUrl(src.url);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = src.url || "";
+      span.appendChild(a);
+      li.appendChild(span);
+      el.sourceList.appendChild(li);
+    });
   }
 
   function escapeHtml(str) {

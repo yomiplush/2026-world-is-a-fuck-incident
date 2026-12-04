@@ -39,9 +39,13 @@ class SecurityPrivacyAuditTest(unittest.TestCase):
         self.assertNotIn("javascript:alert", rendered)
         self.assertNotIn("data:text/html", rendered)
         self.assertIn("https://example.com/advisory", rendered)
+        self.assertEqual(ultra.safe_url("//evil.example/phish"), "#")
+        self.assertEqual(ultra.safe_url("/\\evil.example/phish"), "#")
+        self.assertEqual(ultra.safe_url("/database"), "/database")
 
     def test_headers_preserve_csp_and_cache_rules(self):
         headers = (SITE / "_headers").read_text()
+        self.assertIn("Strict-Transport-Security:", headers)
         self.assertIn("Content-Security-Policy:", headers)
         self.assertIn("script-src 'self'", headers)
         self.assertIn("frame-ancestors 'none'", headers)

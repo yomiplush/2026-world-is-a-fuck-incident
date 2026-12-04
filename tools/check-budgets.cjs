@@ -17,8 +17,9 @@ function gzSize(rel) {
   return zlib.gzipSync(fs.readFileSync(full), { level: 9 }).length;
 }
 
-const manifest = JSON.parse(fs.readFileSync(path.join(site, 'data/sectors/manifest.ja.json'), 'utf8'));
-const firstSector = manifest.sectors[0];
+const manifestJa = JSON.parse(fs.readFileSync(path.join(site, 'data/sectors/manifest.ja.json'), 'utf8'));
+const manifestEn = JSON.parse(fs.readFileSync(path.join(site, 'data/sectors/manifest.en.json'), 'utf8'));
+const MAX_SECTOR_GZIP = 35 * 1024;
 
 const checks = [
   { name: 'ultra-lite/index.html', actual: gzSize('ultra-lite/index.html'), max: 5 * 1024 },
@@ -26,10 +27,21 @@ const checks = [
   { name: 'lite/index.html', actual: gzSize('lite/index.html'), max: 20 * 1024 },
   { name: 'text/latest.txt', actual: gzSize('text/latest.txt'), max: 5 * 1024 },
   { name: 'data/sectors/manifest.ja.json', actual: gzSize('data/sectors/manifest.ja.json'), max: 3 * 1024 },
-  { name: 'latest sector (' + firstSector.id + ')', actual: firstSector.gzipBytes, max: 35 * 1024 },
+  { name: 'data/sectors/manifest.en.json', actual: gzSize('data/sectors/manifest.en.json'), max: 3 * 1024 },
   { name: 'cockpit.css', actual: gzSize('cockpit.css'), max: 8 * 1024 },
   { name: 'cockpit.js', actual: gzSize('cockpit.js'), max: 14 * 1024 }
 ];
+
+for (const [lang, m] of [['ja', manifestJa], ['en', manifestEn]]) {
+  for (const s of m.sectors || []) {
+    if (s.oversizedSingleRecord) continue;
+    checks.push({
+      name: `sector:${lang}:${s.id}`,
+      actual: s.gzipBytes,
+      max: MAX_SECTOR_GZIP
+    });
+  }
+}
 
 let failed = 0;
 for (const c of checks) {

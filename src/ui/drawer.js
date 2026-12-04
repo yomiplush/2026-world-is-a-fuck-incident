@@ -7,7 +7,9 @@
 
   function safeUrl(url) {
     const s = String(url || '').trim();
-    if (s.startsWith('https://') || s.startsWith('http://') || s.startsWith('/')) return s;
+    if (!s || /[\x00-\x1f\x7f\\]/.test(s)) return '#';
+    if (s.startsWith('https://') || s.startsWith('http://')) return s;
+    if (s.startsWith('/') && !s.startsWith('//')) return s;
     return '#';
   }
 
@@ -49,10 +51,24 @@
     document.body.appendChild(backdrop);
 
     let lastFocus = null;
+    const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+    function setBackgroundIsolated(isolated) {
+      const shell = document.querySelector('.ib-shell') || document.querySelector('main');
+      if (!shell) return;
+      if (isolated) {
+        shell.setAttribute('aria-hidden', 'true');
+        if ('inert' in shell) shell.inert = true;
+      } else {
+        shell.removeAttribute('aria-hidden');
+        if ('inert' in shell) shell.inert = false;
+      }
+    }
 
     function close() {
       if (backdrop.hidden) return;
       backdrop.hidden = true;
+      setBackgroundIsolated(false);
       if (lastFocus && lastFocus.isConnected && typeof lastFocus.focus === 'function') {
         lastFocus.focus({ preventScroll: true });
       }
@@ -63,9 +79,24 @@
       if (ev.target === backdrop) close();
     });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape' && !backdrop.hidden) {
+      if (backdrop.hidden) return;
+      if (ev.key === 'Escape') {
         ev.preventDefault();
         close();
+        return;
+      }
+      if (ev.key === 'Tab') {
+        const nodes = panel.querySelectorAll(FOCUSABLE);
+        if (!nodes.length) return;
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (ev.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+          ev.preventDefault();
+          first.focus();
+        }
       }
     });
 
@@ -210,6 +241,7 @@
         try { history.replaceState(null, '', '#' + encodeURIComponent(rec.id)); } catch (_) {}
       }
       backdrop.hidden = false;
+      setBackgroundIsolated(true);
       closeBtn.focus();
     }
 
