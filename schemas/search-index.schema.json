@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.infosec-briefing.net/schemas/search-index.schema.json",
+  "title": "Infosec Briefing Search Index",
+  "type": "object",
+  "required": ["schemaVersion", "cutoff", "cutoff_jst", "lang", "count", "records"],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "cutoff": { "type": "string", "minLength": 10 },
+    "cutoff_jst": { "type": "string", "minLength": 10 },
+    "lang": { "type": "string", "enum": ["ja", "en"] },
+    "count": { "type": "integer", "minimum": 0 },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "title", "summary", "action", "ids", "kev", "patch", "sources"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": { "type": "string", "enum": ["delta", "scope-complement", "reference-only"] },
+          "title": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string" },
+          "action": { "type": "string" },
+          "ids": { "type": "array", "items": { "type": "string" } },
+          "kev": { "type": "boolean" },
+          "patch": { "type": "string", "enum": ["patched", "mitigation", "unknown"] },
+          "sources": { "type": "array" }
+        }
+      }
+    }
+  }
+}

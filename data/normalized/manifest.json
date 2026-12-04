@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedFromLatest": "2026-12-04-1830/incident-register.json",
+  "snapshotCount": 35,
+  "canonicalIncidentCount": 541,
+  "evidenceRefCount": 1250,
+  "losslessVerified": true,
+  "cumulativeBytes": 50975040,
+  "normalizedDeltaBytes": 416650,
+  "snapshots": [
+    {
+      "snapshot": "2026-10-24",
+      "cutoff": "2026-10-24",
+      "sourceRegister": "data/2026-10-24/incident-register.json",
+      "sourceSha256": "6ce4bdbf5208ef6bf287d737d1e98a0fa4d423ca46a51b0cce042cc21b34ad03",
+      "totalRecords": 0,
+      "deltaRecords": 0,
+      "deltaFile": "data/normalized/deltas/2026-10-24.json"
+    },
+    {
+      "snapshot": "2026-10-25",
+      "cutoff": "2026-10-25",
+      "sourceRegister": "data/2026-10-25/incident-register.json",
+      "sourceSha256": "fdc7b8dafb1320372473e39a2cb05ea88d89187deaf7a9974c9a3b376b20a2b9",
+      "totalRecords": 0,
+      "deltaRecords": 0,
+      "deltaFile": "data/normalized/deltas/2026-10-25.json"
+    },
+    {
+      "snapshot": "2026-10-25-2318",
+      "cutoff": "2026-10-25-2318",
+      "sourceRegister": "data/2026-10-25-2318/incident-register.json",
+      "sourceSha256": "aab71a7d2783061f666428862fe514da322145943e800248eb771005589a268a",
+      "totalRecords": 0,
+      "deltaRecords": 0,
+      "deltaFile": "data/normalized/deltas/2026-10-25-2318.json"
+    },
+    {
+      "snapshot": "2026-10-26-1301",
+      "cutoff": "2026-10-26T04:01:00Z",
+      "sourceRegister": "data/2026-10-26-1301/incident-register.json",
+      "sourceSha256": "b0562213209ebc3b666d04a7bc01ea130682d4b3bff5eb8679fb52b500e537f4",
+      "totalRecords": 18,
+      "deltaRecords": 11,
+      "deltaFile": "data/normalized/deltas/2026-10-26-1301.json"
+    },
+    {
+      "snapshot": "2026-10-26-1456",
+      "cutoff": "2026-10-26T05:56:00Z",
+      "sourceRegister": "data/2026-10-26-1456/incident-register.json",
+      "sourceSha256": "daac083bc707a76f1f6115fe00ff8e95fe3cdc4f4acf96baa69ab2b46432005a",
+      "totalRecords": 18,
+      "deltaRecords": 10,
+      "deltaFile": "data/normalized/deltas/2026-10-26-1456.json"
+    },
+    {
+      "snapshot": "2026-10-26-2135",
+      "cutoff": "2026-10-26T12:35:00Z",
+      "sourceRegister": "data/2026-10-26-2135/incident-register.json",
+      "sourceSha256": "fe134a9745b1c69c9242f9fe22aa2566f98f636814d61d797d69b4c3ca154ebd",
+      "totalRecords": 37,
+      "deltaRecords": 25,
+      "deltaFile": "data/normalized/deltas/2026-10-26-2135.json"
+    },
+    {
+      "snapshot": "2026-10-27-0018",
+      "cutoff": "2026-10-26T15:18:00Z",
+      "sourceRegister": "data/2026-10-27-0018/incident-register.json",
+      "sourceSha256": "455e0fbbb5859b6de3c12ce3adad001253615d6e482a7c01f29434cf2976c3d0",
+      "totalRecords": 20,
+      "deltaRecords": 14,
+      "deltaFile": "data/normalized/deltas/2026-10-27-0018.json"
+    },
+    {
+      "snapshot": "2026-10-27-0747",
+      "cutoff": "2026-10-26T22:47:00Z",
+      "sourceRegister": "data/2026-10-27-0747/incident-register.json",
+      "sourceSha256": "23eb5e24a640e4f8511c750269e6363f7cda34062ed6af3e663891cdc6a5f0fc",
+      "totalRecords": 23,
+      "deltaRecords": 18,
+      "deltaFile": "data/normalized/deltas/2026-10-27-0747.json"
+    },
+    {
+      "snapshot": "2026-10-27-1847",
+      "cutoff": "2026-10-27T09:47:00Z",
+      "sourceRegister": "data/2026-10-27-1847/incident-register.json",
+      "sourceSha256": "6e5c699865bd2c98d3bb650f64b3506424a7a38c08181aabf211e0bfa850b8b4",
+      "totalRecords": 29,
+      "deltaRecords": 27,
+      "deltaFile": "data/normalized/deltas/2026-10-27-1847.json"
+    },
+    {
+      "snapshot": "2026-10-28-1318",
+      "cutoff": "2026-10-28T04:18:44Z",
+      "sourceRegister": "data/2026-10-28-1318/incident-register.json",
+      "sourceSha256": "20c7ca66864a7f095fadee221ff46e38cb9d0f9991d100627c4f584912b71d90",
+      "totalRecords": 65,
+      "deltaRecords": 62,
+      "deltaFile": "data/normalized/deltas/2026-10-28-1318.json"
+    },
+    {
+      "snapshot": "2026-10-30-1031",
+      "cutoff": "2026-10-30T10:31:35Z",
+      "sourceRegister": "data/2026-10-30-1031/incident-register.json",
+      "sourceSha256": "63360f7ace05fc7380f3f3218e14a1d46b73b0a1a661d1e9d65f7fde75f3adba",
+      "totalRecords": 135,
+      "deltaRecords": 22,
+      "deltaFile": "data/normalized/deltas/2026-10-30-1031.json"
+    },
+    {
+      "snapshot": "2026-10-31-1010",
+      "cutoff": "2026-10-31T01:02:11Z",
+      "sourceRegister": "data/2026-10-31-1010/incident-register.json",
+      "sourceSha256": "90515f6028f1f2e69f2b5430efedee04b5ba47fca5b1eb7f2fb9fad9553dc9b4",
+      "totalRecords": 168,
+      "deltaRecords": 34,
+      "deltaFile": "data/normalized/deltas/2026-10-31-1010.json"
+    },
+    {
+      "snapshot": "2026-11-01-2133",
+      "cutoff": "2026-11-01T12:33:30Z",
+      "sourceRegister": "data/2026-11-01-2133/incident-register.json",
+      "sourceSha256": "810ea8b9811f363d5b831d4526caac41983108d121d5879d3565382a9bdf553f",
+      "totalRecords": 177,
+      "deltaRecords": 10,
+      "deltaFile": "data/normalized/deltas/2026-11-01-2133.json"
+    },
+    {
+      "snapshot": "2026-11-03-1620",
+      "cutoff": "2026-11-03T07:20:00Z",
+      "sourceRegister": "data/2026-11-03-1620/incident-register.json",
+      "sourceSha256": "6f6765483071ecc20f502792fbc7b362e69b114033bc2c21922f91a13ef145a4",
+      "totalRecords": 182,
+      "deltaRecords": 6,
+      "deltaFile": "data/normalized/deltas/2026-11-03-1620.json"
+    },
+    {
+      "snapshot": "2026-11-05-1608",
+      "cutoff": "2026-11-05T07:08:00Z",
+      "sourceRegister": "data/2026-11-05-1608/incident-register.json",
+      "sourceSha256": "e3715a1272e43e4a5ac9ba68eb9bf973908a7f4e6e6c5dbfc774a27bbb43c6b9",
+      "totalRecords": 199,
+      "deltaRecords": 18,
+      "deltaFile": "data/normalized/deltas/2026-11-05-1608.json"
+    },
+    {
+      "snapshot": "2026-11-07-1336",
+      "cutoff": "2026-11-07T04:36:00Z",
+      "sourceRegister": "data/2026-11-07-1336/incident-register.json",
+      "sourceSha256": "9f3e9432fb4c490ff02532112cdf3101504f2735ba131377157d39e2bf11042f",
+      "totalRecords": 214,
+      "deltaRecords": 16,
+      "deltaFile": "data/normalized/deltas/2026-11-07-1336.json"
+    },
+    {
+      "snapshot": "2026-11-08-1113",
+      "cutoff": "2026-11-08T02:13:00Z",
+      "sourceRegister": "data/2026-11-08-1113/incident-register.json",
+      "sourceSha256": "a95a203cca5469b42093cf7b94f40e15ea5e18007025fd506f01f60a5a6ac78f",
+      "totalRecords": 222,
+      "deltaRecords": 9,
+      "deltaFile": "data/normalized/deltas/2026-11-08-1113.json"
+    },
+    {
+      "snapshot": "2026-11-09-0053",
+      "cutoff": "2026-11-08T15:53:00Z",
+      "sourceRegister": "data/2026-11-09-0053/incident-register.json",
+      "sourceSha256": "7966f0e46891b28ced2585e2fa216c8844e5e0ea236c82d5c1b1533f1529793c",
+      "totalRecords": 231,
+      "deltaRecords": 10,
+      "deltaFile": "data/normalized/deltas/2026-11-09-0053.json"
+    },
+    {
+      "snapshot": "2026-11-09-0900",
+      "cutoff": "2026-11-09T00:00:00Z",
+      "sourceRegister": "data/2026-11-09-0900/incident-register.json",
+      "sourceSha256": "c152ba4069d7dc9322d59411ed31f8445c437801e5f124bb5f06102fee095a32",
+      "totalRecords": 237,
+      "deltaRecords": 7,
+      "deltaFile": "data/normalized/deltas/2026-11-09-0900.json"
+    },
+    {
+      "snapshot": "2026-11-11-2040",
+      "cutoff": "2026-11-11T11:40:00Z",
+      "sourceRegister": "data/2026-11-11-2040/incident-register.json",
+      "sourceSha256": "d8bc0296d129eccb6ad023c27badff9b8bf011f379c2ebe039c6f5700f4a5979",
+      "totalRecords": 256,
+      "deltaRecords": 20,
+      "deltaFile": "data/normalized/deltas/2026-11-11-2040.json"
+    },
+    {
+      "snapshot": "2026-11-13-1825",
+      "cutoff": "2026-11-13T09:25:00Z",
+      "sourceRegister": "data/2026-11-13-1825/incident-register.json",
+      "sourceSha256": "6225d98734955e6fcb09fd93ef75ad3f301bce74bef9ef8f0336c59e699eb532",
+      "totalRecords": 283,
+      "deltaRecords": 27,
+      "deltaFile": "data/normalized/deltas/2026-11-13-1825.json"
+    },
+    {
+      "snapshot": "2026-11-14-0900",
+      "cutoff": "2026-11-14T00:00:00Z",
+      "sourceRegister": "data/2026-11-14-0900/incident-register.json",
+      "sourceSha256": "2509d488ba52655e91d7ea50417e8114d0b53c41430674956b57c642497f0214",
+      "totalRecords": 310,
+      "deltaRecords": 27,
+      "deltaFile": "data/normalized/deltas/2026-11-14-0900.json"
+    },
+    {
+      "snapshot": "2026-11-15-0900",
+      "cutoff": "2026-11-15T00:00:00Z",
+      "sourceRegister": "data/2026-11-15-0900/incident-register.json",
+      "sourceSha256": "95b26ad8127860540ffe7aba722c9e2371cd073cd3a08412c04e84e652e06b21",
+      "totalRecords": 320,
+      "deltaRecords": 10,
+      "deltaFile": "data/normalized/deltas/2026-11-15-0900.json"
+    },
+    {
+      "snapshot": "2026-11-16-0900",
+      "cutoff": "2026-11-16T00:00:00Z",
+      "sourceRegister": "data/2026-11-16-0900/incident-register.json",
+      "sourceSha256": "32dfd7b4c887ba3d6b714e681ab641c8ab74fc531f5a997d5e3a62c55d07eb21",
+      "totalRecords": 330,
+      "deltaRecords": 10,
+      "deltaFile": "data/normalized/deltas/2026-11-16-0900.json"
+    },
+    {
+      "snapshot": "2026-11-16-1133",
+      "cutoff": "2026-11-16T02:33:00Z",
+      "sourceRegister": "data/2026-11-16-1133/incident-register.json",
+      "sourceSha256": "880a44e462f5781dbc26850913138e5363bada1d3a30f299582cce706b48779d",
+      "totalRecords": 337,
+      "deltaRecords": 6,
+      "deltaFile": "data/normalized/deltas/2026-11-16-1133.json"
+    },
+    {
+      "snapshot": "2026-11-17-0900",
+      "cutoff": "2026-11-17T00:00:00Z",
+      "sourceRegister": "data/2026-11-17-0900/incident-register.json",
+      "sourceSha256": "013a0c259db3a61cd560791e547f737a90efe20f06c2c59371c9beb15b49fc0f",
+      "totalRecords": 347,
+      "deltaRecords": 10,
+      "deltaFile": "data/normalized/deltas/2026-11-17-0900.json"
+    },
+    {
+      "snapshot": "2026-11-18-0900",
+      "cutoff": "2026-11-18T00:00:00Z",
+      "sourceRegister": "data/2026-11-18-0900/incident-register.json",
+      "sourceSha256": "bc1d50561193211035974cfaf7af9220b51e33f2a1acd401fe424e3c383c0b87",
+      "totalRecords": 357,
+      "deltaRecords": 10,
+      "deltaFile": "data/normalized/deltas/2026-11-18-0900.json"
+    },
+    {
+      "snapshot": "2026-11-22-0634",
+      "cutoff": "2026-11-21T21:34:41Z",
+      "sourceRegister": "data/2026-11-22-0634/incident-register.json",
+      "sourceSha256": "8473288cb6ec7966e61d9db618a5b81a128321da1ab4473505faa6eb4b3711c6",
+      "totalRecords": 366,
+      "deltaRecords": 9,
+      "deltaFile": "data/normalized/deltas/2026-11-22-0634.json"
+    },
+    {
+      "snapshot": "2026-11-22-0645",
+      "cutoff": "2026-11-21T21:45:00Z",
+      "sourceRegister": "data/2026-11-22-0645/incident-register.json",
+      "sourceSha256": "63f9a07f7d399e79f33219a24cf1e2f1ef9cf62449f4ca7ccd4f861ae3e635bf",
+      "totalRecords": 371,
+      "deltaRecords": 6,
+      "deltaFile": "data/normalized/deltas/2026-11-22-0645.json"
+    },
+    {
+      "snapshot": "2026-11-22-0750",
+      "cutoff": "2026-11-21T22:50:00Z",
+      "sourceRegister": "data/2026-11-22-0750/incident-register.json",
+      "sourceSha256": "ddb7a67230a0a875bea633d1b8b84a80e83e8947e259aa04f9206192c29b05b8",
+      "totalRecords": 376,
+      "deltaRecords": 5,
+      "deltaFile": "data/normalized/deltas/2026-11-22-0750.json"
+    },
+    {
+      "snapshot": "2026-11-26-1235",
+      "cutoff": "2026-11-26T03:35:00Z",
+      "sourceRegister": "data/2026-11-26-1235/incident-register.json",
+      "sourceSha256": "c53f680becb9bf2f434a91e02a6479a5a26c3ef4695e012adb8da2fb123713fe",
+      "totalRecords": 391,
+      "deltaRecords": 15,
+      "deltaFile": "data/normalized/deltas/2026-11-26-1235.json"
+    },
+    {
+      "snapshot": "2026-11-29-0625",
+      "cutoff": "2026-11-28T21:25:00Z",
+      "sourceRegister": "data/2026-11-29-0625/incident-register.json",
+      "sourceSha256": "b040c1bbc38c95c58b58055543494bf3b97d225697d0b455a8ab8e4379a418d8",
+      "totalRecords": 394,
+      "deltaRecords": 3,
+      "deltaFile": "data/normalized/deltas/2026-11-29-0625.json"
+    },
+    {
+      "snapshot": "2026-12-01-2203",
+      "cutoff": "2026-12-01T13:03:00Z",
+      "sourceRegister": "data/2026-12-01-2203/incident-register.json",
+      "sourceSha256": "32ef9087d97051bab7a8c48495df5b1105c1c9d51ccdb8bb7432205e5035c804",
+      "totalRecords": 396,
+      "deltaRecords": 2,
+      "deltaFile": "data/normalized/deltas/2026-12-01-2203.json"
+    },
+    {
+      "snapshot": "2026-12-04-1830",
+      "cutoff": "2026-12-04T09:30:00Z",
+      "sourceRegister": "data/2026-12-04-1830/incident-register.json",
+      "sourceSha256": "e9fce56150f1b48cf1ea8b8758e56f99507cb12ef55888c9c059f8005e4fd7b8",
+      "totalRecords": 398,
+      "deltaRecords": 2,
+      "deltaFile": "data/normalized/deltas/2026-12-04-1830.json"
+    },
+    {
+      "snapshot": "20261029T050117Z-dbf8f2",
+      "cutoff": "2026-10-29T05:01:25Z",
+      "sourceRegister": "data/20261029T050117Z-dbf8f2/incident-register.json",
+      "sourceSha256": "dec76ae74a970075c40e7e92432eb60e35af7733575de63246d9cedb01808914",
+      "totalRecords": 116,
+      "deltaRecords": 49,
+      "deltaFile": "data/normalized/deltas/20261029T050117Z-dbf8f2.json"
+    }
+  ]
+}

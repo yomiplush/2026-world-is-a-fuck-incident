@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.infosec-briefing.net/schemas/normalized-incident.schema.json",
+  "title": "Infosec Briefing Normalized Data Manifest (v2.0.0)",
+  "type": "object",
+  "required": ["schemaVersion", "generatedFromLatest", "snapshotCount", "canonicalIncidentCount", "losslessVerified", "snapshots"],
+  "properties": {
+    "schemaVersion": { "const": "2.0.0" },
+    "generatedFromLatest": { "type": "string", "minLength": 1 },
+    "snapshotCount": { "type": "integer", "minimum": 1 },
+    "canonicalIncidentCount": { "type": "integer", "minimum": 1 },
+    "losslessVerified": { "type": "boolean" },
+    "cumulativeBytes": { "type": "integer", "minimum": 0 },
+    "normalizedDeltaBytes": { "type": "integer", "minimum": 0 },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["snapshot", "cutoff", "sourceRegister", "sourceSha256", "totalRecords", "deltaRecords", "deltaFile"],
+        "properties": {
+          "snapshot": { "type": "string", "minLength": 1 },
+          "cutoff": { "type": "string" },
+          "sourceRegister": { "type": "string" },
+          "sourceSha256": { "type": "string", "minLength": 64, "maxLength": 64 },
+          "totalRecords": { "type": "integer", "minimum": 0 },
+          "deltaRecords": { "type": "integer", "minimum": 0 },
+          "deltaFile": { "type": "string" }
+        }
+      }
+    }
+  }
+}
