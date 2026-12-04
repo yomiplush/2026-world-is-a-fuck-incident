@@ -241,6 +241,23 @@
   };
 
   if (button) button.addEventListener('click', open);
+  for (const motionLink of document.querySelectorAll('a.entry-motion')) {
+    motionLink.addEventListener('click', ev => {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+      ev.preventDefault();
+      try {
+        const dest = new URL(motionLink.href, location.href);
+        if (dest.hash) {
+          history.replaceState(null, '', dest.pathname + dest.search + dest.hash);
+        }
+      } catch (_) { /* ignore */ }
+      open();
+    });
+  }
+  window.addEventListener('hashchange', () => {
+    const targetScene = Number((location.hash.match(/(\d+)/) || [])[1] || 0);
+    if (targetScene > 0 && state === 'locked') open();
+  });
   document.addEventListener('visibilitychange', visibility);
 
   if (bypass) {
