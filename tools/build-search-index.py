@@ -160,6 +160,9 @@ def render_page(index_obj, latest, lang):
         )
         sector_bar = (
             '<div class="ib-sector-bar" aria-label="Time sectors">'
+            '<div class="ib-mini3d-wrap" title="Drag to rotate 3D Threat Sphere · Click to launch 3D Briefing">'
+            '<canvas id="ib-mini3d" class="ib-mini3d-canvas" width="112" height="88" data-href="/?mode=full&amp;lang=en" aria-label="Interactive 3D Threat Sphere"></canvas>'
+            '<span class="ib-mini3d-label"><strong>3D SPHERE</strong>Drag / Open</span></div>'
             '<div id="ib-sector-strip" class="ib-sector-strip"></div>'
             '<button type="button" id="ib-load-all" class="ib-tool-btn">Load all</button>'
             '</div>'
@@ -210,6 +213,9 @@ def render_page(index_obj, latest, lang):
         )
         sector_bar = (
             '<div class="ib-sector-bar" aria-label="期間セクター">'
+            '<div class="ib-mini3d-wrap" title="ドラッグで3D回転・クリックで立体図解へ">'
+            '<canvas id="ib-mini3d" class="ib-mini3d-canvas" width="112" height="88" data-href="/?mode=full&amp;lang=ja" aria-label="インタラクティブ3D脅威スフィア"></canvas>'
+            '<span class="ib-mini3d-label"><strong>3D 立体</strong>回転 / 開く</span></div>'
             '<div id="ib-sector-strip" class="ib-sector-strip"></div>'
             '<button type="button" id="ib-load-all" class="ib-tool-btn">全件読込</button>'
             '</div>'

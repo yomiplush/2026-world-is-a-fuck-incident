@@ -1,6 +1,15 @@
 {
   "current": {
     "platform": "assets/platform-d18d39111559.js",
+    "boot": "assets/boot-5ea3990a8fca.js",
+    "motion": "assets/motion-93284815f297.js",
+    "css": "assets/shell-0ab684aac537.css",
+    "ande": "assets/ande-fa92f9a5169b.js",
+    "cockpitJs": "assets/cockpit-124a80c47519.js",
+    "cockpitCss": "assets/cockpit-cbe10fc76f77.css"
+  },
+  "previous": {
+    "platform": "assets/platform-d18d39111559.js",
     "boot": "assets/boot-7d1899654fbf.js",
     "motion": "assets/motion-1b89ce9afbe1.js",
     "css": "assets/shell-48a717dd882c.css",
@@ -8,22 +17,13 @@
     "cockpitJs": "assets/cockpit-8935b7490331.js",
     "cockpitCss": "assets/cockpit-49a6dcc81f05.css"
   },
-  "previous": {
-    "platform": "assets/platform-d18d39111559.js",
-    "boot": "assets/boot-1fa2b8712955.js",
-    "motion": "assets/motion-1b89ce9afbe1.js",
-    "css": "assets/shell-79e0afe882ce.css",
-    "ande": "assets/ande-fa92f9a5169b.js",
-    "cockpitJs": "assets/cockpit-371176e15c7a.js",
-    "cockpitCss": "assets/cockpit-8063d1029d76.css"
-  },
   "sources": {
     "data.js": "a450f36acad7a28cdccb3a99ff405b573ce37e7dbded23be234558ce13848729",
     "chronology.js": "0986b84035912182bfb5cf9123fc71e3e74d6f5b7e97fca57d7ca6aef0993301",
     "render.js": "290a69c8f3f2c0f6549603232d82f8b8260548551640bcf6755aaa6ed56cd3a3",
     "rig3d.js": "1352d6f72d295e45e8aa96bc8a43e94cb1aebb6db81e9c199167490c607981e5",
     "visuals.js": "8dc6c050206a18b1ffeb2c95ebbb2a57b3d0743bcda0d43237b5b38f14798db6",
-    "app.js": "530bcf53d4e168e59ddca055af1f59a1369cf143008eaba1a31aacc8c7c044c8",
+    "app.js": "7ff3a6c2e27fc6009965dff571a171a8f8a10277f24091fb65b645c1e8d48e6d",
     "../packages/ande/src/profiles.js": "5a711e4083cd9c1101656fa31c9ac2734995630eae36e54a15bf10fb0d018d94",
     "../packages/ande/src/detector.js": "2bfe4215c9062cb8fc4a12d1251905d9665c8af275be4e92ac99e25cdb4f871b",
     "../packages/ande/src/probe.js": "b94bcf0b510b3d320aee6f33e5699d1763beb6b63440676009fdaab8f2ceb47c",
@@ -32,14 +32,16 @@
     "../packages/ande/src/loader.js": "8a08f8a6e2b736742a8296db1273a73ff978345ee4abaf975bed87523e2f20e9",
     "../packages/ande/src/preferences.js": "0ce6ca914aee065e5a21a156d454a540bd3c48a9bff13cbac1762cbd279f87da",
     "../packages/ande/src/index.js": "7b3ec50613c012de0a75c5c54c6fe24b85364fb34dcf325f1a2865c4805eca18",
-    "../src/ui/xmb-wave.js": "c9b84bc3a6009439383cba5a9cbad4290137136e63754fe0d55065c1e2934dcf",
+    "../src/ui/xmb-wave.js": "c4379176fb67d1185ba687fd4e6797722b25b3901ee2263da28278b8c6bb88e8",
+    "../src/ui/page-transition.js": "8874cb51ce8190390eca491f9f73121dc100e5e5b4e88e5e7e509883b08f247a",
+    "../src/ui/mini-3d-widget.js": "9b2ced028600296654b3b898a639908407b1259e29c29806a6c7347f9594f547",
     "../src/ui/sector-loader.js": "28fc5ddf4bd21381d0534854498bd843e051d91646323b5e54edd29ac5cb776f",
     "../src/ui/drawer.js": "3207ed644504080ae91c9ece6a8429b3a1160783ae8ed73699d359035746aad0",
     "../src/ui/command-palette.js": "724289a790903625706319c1d62b5b2bcf6e0624daaea4db2ac26846bdd2ec4e",
-    "../src/ui/cockpit.js": "4ac3d92c67161885cb93d017bb4b59902b649494f81f7ea01eb2f7713915e52a",
+    "../src/ui/cockpit.js": "23aa2a51873f8519ae655f21b160b0f99453adfb6d7f220e552aa18ac983d645",
     "../src/styles/tokens.css": "21d6ea1dd2cb1ad5e7ca6c96382f605820a2f5938481ba489e10642dbfd5cdfd",
-    "../src/styles/motion.css": "c25540166130b0b567c5abcd9e9dbabc84db3c7a9791f32952609b45900cebdd",
-    "../src/styles/cockpit.css": "09dbe335cf23e2f7cf52b347911fecf94fbe645c85da337880c7bc6eae68ac05",
+    "../src/styles/motion.css": "58dfd4821b309b6a86eef0e6200810a128f55db1530d88c49c911004b0f07b1b",
+    "../src/styles/cockpit.css": "772a7b74e9002c36dc73886fac3e3ea621aee8da9725d8a4b2b4a0a5ea3f3a5e",
     "platform.js": "97028a94357aa79becea54e8ecafb0770507ca88f28ed9334a9a518c4ed4a90e",
     "language-preference.js": "b212ddc310650d3db9c4ddec36a8f47135a000b69e9c006e9ee6dcf9e03611a4",
     "browser-ui.js": "ad2e1d42dd1e8e2101dd0a87e6e26aed6cb2f95af72a0b9184e28ca4afa87d81",
@@ -48,10 +50,10 @@
     "audio.js": "42f4072c71870fa299b382960098e67ecd3f5996b19e908471f94c914f3c7d2c",
     "entry.js": "57055a948cb0734db4496b9df66f34af39f7f18ed29b23709bd7dde469b72726",
     "style.css": "c4e9f22c1e7911fb5a717a7e8fc16c985459111e2fd6686fa147161c074be815",
-    "privacy.css": "85bc01de32a785e54847d8f0abccbeed3bb79ec0a250474ba98df8b682bfd20c",
+    "privacy.css": "7faa4194f510a1879bde54e463fbbf36fa5d6d5c054301db9f1ea6a945e6db68",
     "mobile.css": "b19198242c72e5048d6930660f70943fdb5f69b2836177c16957849057815075",
     "brave.css": "7352a0037e3101073adc155669e00a3bea1d4e278218716d49e0d7eef26f88ce",
     "publishing.css": "0dd65914d849913b7df6599d714247aae71ed71f00813b7bb1ea0a801eebd5c5",
-    "../src/styles/rebirth-stage.css": "5e78442ee2234d5acb488218c4f8f856133291a8bfa8e39346811b5db7cd9513"
+    "../src/styles/rebirth-stage.css": "8266e312d27b6b40ec22244740689016ca64816a9b2f31fb35dfd9a14e345cf8"
   }
 }

@@ -98,6 +98,8 @@
   };
 
   const drawer = window.IB_DRAWER ? window.IB_DRAWER.createDrawer(isEn) : null;
+  const mini3dCanvas = document.getElementById('ib-mini3d');
+  const mini3d = (mini3dCanvas && window.IB_MINI3D) ? window.IB_MINI3D.mountWidget(mini3dCanvas) : null;
   let activeSectorFilter = '';
   let filtered = [];
   let page = 1;
@@ -132,6 +134,11 @@
           if (loaderBannerEl) loaderBannerEl.hidden = true;
         }
         if (ev.type === 'sector-loaded') {
+          if (mini3d) {
+            const loadedRecs = loader.getAllLoadedRecords();
+            const kevCount = loadedRecs.filter(function (r) { return r.kev; }).length;
+            mini3d.pulseSector(ev.loadedIds ? ev.loadedIds.length : 1, kevCount);
+          }
           populateVendors();
           applyFiltersWithFade(true);
         }

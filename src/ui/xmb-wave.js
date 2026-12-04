@@ -54,9 +54,14 @@
     }
 
     let w = 1, h = 1;
+    let scrollOffset = 0;
     let rafId = 0, timerId = 0;
     let lastDraw = 0;
     const startTime = performance.now();
+
+    window.addEventListener('scroll', function () {
+      scrollOffset = (window.scrollY || 0) * 0.0009;
+    }, { passive: true });
 
     function resize() {
       const scale = light ? 0.55 : 0.75;
@@ -72,8 +77,8 @@
     function waveY(r, x, t) {
       const nx = x / w;
       const base = h * r.yFrac;
-      const w1 = Math.sin(x * r.freq + t * r.speed + r.phase) * r.amp;
-      const w2 = Math.cos(x * r.freq * 0.55 - t * r.speed * 0.68 + r.phase * 1.3) * (r.amp * 0.52);
+      const w1 = Math.sin(x * r.freq + t * r.speed + r.phase + scrollOffset) * r.amp;
+      const w2 = Math.cos(x * r.freq * 0.55 - t * r.speed * 0.68 + r.phase * 1.3 - scrollOffset * 0.6) * (r.amp * 0.52);
       const env = 0.64 + 0.36 * Math.sin(nx * Math.PI);
       return base + (w1 + w2) * env;
     }

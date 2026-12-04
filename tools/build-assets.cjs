@@ -39,6 +39,8 @@ const ande=javascript('ande',andeFiles,{},'es2015');
 outputs['ande.js']=outputs[ande];
 const cockpitJs=javascript('cockpit',[
  '../src/ui/xmb-wave.js',
+ '../src/ui/page-transition.js',
+ '../src/ui/mini-3d-widget.js',
  '../src/ui/sector-loader.js',
  '../src/ui/drawer.js',
  '../src/ui/command-palette.js',
@@ -49,7 +51,7 @@ const cockpitCssSource=['../src/styles/tokens.css','../src/styles/motion.css','.
 const cockpitCss=asset('cockpit',esbuild.transformSync(cockpitCssSource,{loader:'css',minify:true,target:['safari12','chrome64','firefox68','edge79'],legalComments:'none'}).code,'css');
 outputs['cockpit.css']=outputs[cockpitCss];
 const platform=javascript('platform',['platform.js'],{},'es5');
-const boot=javascript('boot',[...andeFiles,'../src/ui/xmb-wave.js','language-preference.js','browser-ui.js','viewport.js','privacy.js','audio.js','entry.js'],{
+const boot=javascript('boot',[...andeFiles,'../src/ui/xmb-wave.js','../src/ui/page-transition.js','language-preference.js','browser-ui.js','viewport.js','privacy.js','audio.js','entry.js'],{
  BRIEFING_MOTION_FILE:JSON.stringify(motion)
 });
 const cssSource=['../src/styles/tokens.css','../src/styles/motion.css','style.css','privacy.css','mobile.css','brave.css','publishing.css','../src/styles/rebirth-stage.css'].map(read).join('\n');

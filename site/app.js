@@ -357,9 +357,12 @@
   }
   function updateMore() {
     const p = el.panel;
-    const over = p.scrollHeight - p.clientHeight > 2;
-    const atEnd = p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
-    if (el.more) el.more.hidden = !(over && !atEnd && !p.hidden);
+    const over = p.scrollHeight - p.clientHeight > 14;
+    const atEnd = p.scrollTop + p.clientHeight >= p.scrollHeight - 6;
+    if (el.more) {
+      el.more.textContent = lang === "ja" ? "▾ 下に続きがあります" : "▾ Scroll for more";
+      el.more.hidden = !(over && !atEnd && !p.hidden);
+    }
     p.classList.toggle("scrollable", over);
   }
 
@@ -641,12 +644,16 @@
     const ja = lang === 'ja';
     drillRoot.setAttribute('aria-label', ja ? '年・月・日ナビゲーション' : 'Year / Month / Day navigation');
     const parts = navigation.datePartsFor ? navigation.datePartsFor(index) : null;
-    const curYear = drillState.year || (parts && parts.year) || navigation.hierarchy[navigation.hierarchy.length - 1].year;
-    const yNode = navigation.hierarchy.find(y => y.year === curYear) || navigation.hierarchy[navigation.hierarchy.length - 1];
-    const curMonth = drillState.month || (parts && parts.year === yNode.year && parts.month) || yNode.months[yNode.months.length - 1].month;
-    const mNode = yNode.months.find(m => m.month === curMonth) || yNode.months[yNode.months.length - 1];
-    const curDay = (parts && parts.year === yNode.year && parts.month === mNode.month && parts.day) || mNode.days[mNode.days.length - 1].day;
-    const dNode = mNode.days.find(d => d.day === curDay) || mNode.days[mNode.days.length - 1];
+    const stampMatch = String((scenes[index] && scenes[index].stamp) || '').match(/^(\d{4})-(\d{2})/);
+    const fallbackYear = stampMatch ? stampMatch[1] : navigation.hierarchy[0].year;
+    const fallbackMonth = stampMatch ? (stampMatch[1] + '-' + stampMatch[2]) : null;
+    const curYear = drillState.year || (parts && parts.year) || fallbackYear;
+    const yNode = navigation.hierarchy.find(y => y.year === curYear) || navigation.hierarchy[0];
+    const curMonth = drillState.month || (parts && parts.year === yNode.year && parts.month) || fallbackMonth || yNode.months[0].month;
+    const mNode = yNode.months.find(m => m.month === curMonth) || yNode.months[0];
+    const hasExactDay = !!(parts && parts.year === yNode.year && parts.month === mNode.month && parts.day);
+    const curDay = hasExactDay ? parts.day : mNode.days[0].day;
+    const dNode = mNode.days.find(d => d.day === curDay) || mNode.days[0];
 
     const crumbs = drillRoot.querySelector('.drill-crumbs');
     const tray = drillRoot.querySelector('.drill-tray');

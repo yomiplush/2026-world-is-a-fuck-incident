@@ -7,10 +7,26 @@
 }
 
 ::view-transition-old(root) {
-  animation: ib-fade-out var(--motion-fast, 150ms) ease-out both;
+  animation: ib-page-out var(--motion-fast, 150ms) ease-out both;
 }
 ::view-transition-new(root) {
-  animation: ib-fade-in var(--motion-base, 240ms) var(--ease-out-expo, ease-out) both;
+  animation: ib-page-in var(--motion-base, 240ms) var(--ease-out-expo, ease-out) both;
+}
+
+@keyframes ib-page-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.988); }
+}
+@keyframes ib-page-in {
+  from { opacity: 0; transform: scale(1.012); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+html {
+  transition: opacity 140ms ease-out;
+}
+html.ib-page-leaving {
+  opacity: 0;
 }
 
 @keyframes ib-fade-in {
