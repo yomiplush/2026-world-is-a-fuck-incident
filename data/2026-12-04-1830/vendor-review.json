@@ -1,0 +1,53 @@
+{
+  "verified": 2,
+  "sources": [
+    {
+      "url": "https://security-advisory.acronis.com/api/v1/advisories/SEC-12645",
+      "path": "data/2026-12-04-1830/acronis-sec-12645.json.gz",
+      "sha256": "675e67920d8f6420673c3128b999f9979f5e39448ffa304fe0d66c0f5347bbbf",
+      "fetched_at": "2026-12-04T09:30:05+00:00",
+      "status": 200,
+      "bytes": 2039
+    },
+    {
+      "url": "https://cveawg.mitre.org/api/cve/CVE-2026-87887",
+      "path": "data/2026-12-04-1830/acronis-cve.json.gz",
+      "sha256": "7559618110faa85e6f2424739e79bc7065d158789784662255f74faa79b1f407",
+      "fetched_at": "2026-12-04T09:30:07+00:00",
+      "status": 200,
+      "bytes": 2861
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-87887",
+      "path": "data/2026-12-04-1830/acronis-nvd.json.gz",
+      "sha256": "ff32727f129a447cdd528cfbc3eaf6e4567dd018ca7993a31f0fc87a90f0a379",
+      "fetched_at": "2026-12-04T09:30:09+00:00",
+      "status": 200,
+      "bytes": 4710
+    },
+    {
+      "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+      "path": "data/2026-12-04-1830/jpcert-at260036.html.gz",
+      "sha256": "ed7302ab16ba92c16c6f3fb2dfa46c5ea951d7e5b84af77a6fb5dd0e89ca3bf8",
+      "fetched_at": "2026-12-04T09:30:09+00:00",
+      "status": 200,
+      "bytes": 29238
+    },
+    {
+      "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html",
+      "path": "data/2026-12-04-1830/sixapart-mt-20261201.html.gz",
+      "sha256": "b2a8ea044487b8375a89c6ddde698ee3d69868f60f013c5bfe5e0fd1e3321627",
+      "fetched_at": "2026-12-04T09:30:10+00:00",
+      "status": 200,
+      "bytes": 34715
+    },
+    {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125615",
+      "path": "data/2026-12-04-1830/movabletype-nvd.json.gz",
+      "sha256": "f07d8ba5453eddcbbd7a36c229d4b2f6bd3da02371fd6e05620d81dfb294970f",
+      "fetched_at": "2026-12-04T09:30:12+00:00",
+      "status": 200,
+      "bytes": 3866
+    }
+  ]
+}

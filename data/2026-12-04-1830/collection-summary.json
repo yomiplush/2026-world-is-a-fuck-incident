@@ -1,0 +1,28 @@
+{
+  "collection_scope": "kev-only",
+  "cutoff": "2026-12-04T09:30:00Z",
+  "cutoff_jst": "2026-12-04T18:30:00+09:00",
+  "delta_start": "2026-12-01T13:03:00Z",
+  "kev": {
+    "file": "kev.json.gz",
+    "sha256": "7c7386ea07bfd9704f802f930eec81bf14f70f3f103cd441f1c9e14e60b2a27e",
+    "previous_file": "data/2026-12-01-2203/kev.json.gz",
+    "added_ids": [
+      "CVE-2026-87887"
+    ],
+    "added_count": 1,
+    "count": 1811,
+    "catalog_version": "2026.12.03",
+    "date_released": "2026-12-03T17:50:29.3601Z"
+  },
+  "supplemental_advisories": [
+    {
+      "id": "JPCERT-AT-2026-0036",
+      "cve_id": "CVE-2026-125615",
+      "product": "Movable Type",
+      "url": "https://www.jpcert.or.jp/at/2026/at260036.html",
+      "file": "jpcert-at260036.html.gz"
+    }
+  ],
+  "retrieved_at": "2026-12-04T09:30:04+00:00"
+}

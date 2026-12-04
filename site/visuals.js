@@ -1376,6 +1376,162 @@ window.VISUALS = (function () {
     heading(g,"PRESTASHOP MULTI-SHOP API & FRR ATTR CACHE");g.flush();
   };
 
+  // December 4, 2026: dedicated 3D motion graphics for Acronis Backup KEV & Movable Type active exploitation.
+  scenes.dec04KevDelta = (ctx,w,h,t) => {
+    const g=stage(ctx,w,h,t,{yaw:.24,pitch:.56,spin:true});
+    const prev=[-310,60,45],kev=[0,-20,0],jp=[310,45,-45];
+    g.prism(...prev,105,18,6,C.steel,{alpha:.38,edge:.75,rot:t*.05});
+    ring(g,prev,128,C.steel);
+    label(g,[prev[0],prev[1]-145,prev[2]],"PREV 1,810",C.steel,10);
+
+    g.prism(...kev,138,24,6,C.cyan,{alpha:.52,edge:.9,rot:-t*.08});
+    g.prism(kev[0],kev[1]-68,kev[2],88,16,6,C.amber,{alpha:.58,edge:.9,rot:t*.12});
+    ring(g,kev,168,C.cyan);
+    g.octa(kev[0],kev[1]-145-Math.sin(t*1.6)*12,kev[2],20,C.red,{alpha:.92});
+    label(g,[kev[0],kev[1]-205,kev[2]],"KEV 1,811 (+1)",C.amber,11);
+
+    node(g,jp,"JPCERT +1 REF",C.amber,t,2,{hx:76,hy:52,hz:52,font:10});
+    ring(g,jp,120,C.amber);
+    flow(g,prev,kev,t,C.cyan,.08);
+    curve(g,kev,jp,t,C.amber,.35,-55);
+    label(g,[0,265,0],"ACRONIS BACKUP (KEV 2026.12.03) + MOVABLE TYPE (JPCERT/CC)",C.cyan,10);
+    heading(g,"12.04 DELTA / TWO ACTIVELY EXPLOITED PATHS");g.flush();
+  };
+
+  scenes.dec04AcronisAuth = (ctx,w,h,t) => {
+    const g=stage(ctx,w,h,t,{yaw:.22,pitch:.54,spin:true});
+    const req=[-340,20,30],gatePos=[-95,0,0],cp=[155,-95,-35],pl=[155,110,35],vault=[340,8,0];
+    g.octa(req[0],req[1]-Math.sin(t*1.8)*14,req[2],26,C.red,{alpha:.92});
+    ring(g,req,72,C.red,'xy');
+    label(g,[req[0],req[1]-105,req[2]],"UNAUTH REQUEST",C.red,10);
+
+    // Broken authorization plane (CWE-863)
+    g.box(gatePos[0],gatePos[1],gatePos[2],14,160,125,C.red,{alpha:.22,edge:.9});
+    ring(g,gatePos,115,C.amber,'xy');
+    label(g,[gatePos[0],gatePos[1]-205,gatePos[2]],"CWE-863 AUTH GAP",C.amber,10);
+
+    node(g,cp,"cPANEL & WHM",C.amber,t,1,{hx:74,hy:46,hz:44,font:10});
+    node(g,pl,"PLESK EXT",C.cyan,t,2,{hx:74,hy:46,hz:44,font:10});
+    g.prism(...vault,66,90,6,C.red,{alpha:.48,edge:.85,rot:t*.1});
+    label(g,[vault[0],vault[1]-145,vault[2]],"SENSITIVE DATA",C.red,10);
+
+    flow(g,req,gatePos,t,C.red,0);
+    curve(g,gatePos,cp,t,C.red,.15,38);
+    curve(g,gatePos,pl,t,C.amber,.42,-38);
+    flow(g,cp,vault,t,C.red,.22);
+    flow(g,pl,vault,t,C.amber,.52);
+    label(g,[0,275,0],"CVSS 7.5 HIGH · TARGETED EXPLOITATION OBSERVED ON cPANEL & WHM",C.amber,10);
+    heading(g,"ACRONIS BACKUP / IMPROPER AUTHORIZATION");g.flush();
+  };
+
+  scenes.dec04AcronisDowngrade = (ctx,w,h,t) => {
+    const g=stage(ctx,w,h,t,{yaw:.20,pitch:.55,spin:true});
+    const c193=[-310,-125,35],c193f=[280,-125,35];
+    const c194=[-310,15,0],c194d=[15,15,0],c194f=[280,15,0];
+    const pl=[-310,155,-35],plf=[280,155,-35];
+
+    node(g,c193,"cPANEL 1.9.3",C.cyan,t,0,{hx:76,hy:36,hz:38,font:10});
+    node(g,c193f,"1.9.3.1031",C.green,t,1,{hx:76,hy:36,hz:38,font:10});
+    flow(g,c193,c193f,t,C.green,.05);
+
+    node(g,c194,"cPANEL 1.9.4",C.red,t,2,{hx:76,hy:38,hz:40,font:10});
+    g.prism(...c194d,78,24,6,C.amber,{alpha:.55,edge:.9,rot:-t*.14});
+    ring(g,c194d,102,C.amber);
+    label(g,[c194d[0],c194d[1]-88,c194d[2]],"DOWNGRADE RPM",C.amber,10);
+    node(g,c194f,"1.9.3-1031",C.green,t,3,{hx:76,hy:38,hz:40,font:10});
+    curve(g,c194,c194d,t,C.amber,.18,45);
+    flow(g,c194d,c194f,t,C.green,.42);
+
+    node(g,pl,"PLESK <1.8.12",C.cyan,t,4,{hx:76,hy:36,hz:38,font:10});
+    node(g,plf,"1.8.12-659",C.green,t,5,{hx:76,hy:36,hz:38,font:10});
+    flow(g,pl,plf,t,C.green,.28);
+
+    label(g,[0,285,0],"1.9.4 FIX PENDING → DOWNGRADE TO 1.9.3-1031 UNTIL PATCHED",C.green,10);
+    heading(g,"THREE REMEDIATION LANES / CHECK VERSION FIRST");g.flush();
+  };
+
+  scenes.dec04MovableTypeCmd = (ctx,w,h,t) => {
+    const g=stage(ctx,w,h,t,{yaw:.24,pitch:.54,spin:true});
+    const wiz=[-300,-35,45],cmd=[35,-35,0],shield=[35,-180,0],fix=[315,-35,-40];
+    node(g,wiz,"mt-wizard.cgi",C.red,t,0,{hx:82,hy:52,hz:48,font:10});
+    ring(g,wiz,118,C.red);
+    g.octa(wiz[0],wiz[1]-110-Math.sin(t*2)*12,wiz[2],18,C.red,{alpha:.95});
+
+    g.prism(...cmd,96,44,6,C.amber,{alpha:.48,edge:.9,rot:t*.12});
+    label(g,[cmd[0],cmd[1]-95,cmd[2]],"OS COMMAND EXEC",C.amber,10);
+    flow(g,wiz,cmd,t,C.red,.05);
+
+    g.box(shield[0],shield[1],shield[2],135,16,78,C.green,{alpha:.52,edge:.92});
+    label(g,[shield[0],shield[1]-52,shield[2]],"WORKAROUND: DELETE mt-wizard.cgi",C.green,10);
+    wire(g,shield,cmd,C.green);
+
+    node(g,fix,"9.3.2 / 9.0.12 / 8.8.8",C.green,t,2,{hx:94,hy:52,hz:48,font:9});
+    curve(g,cmd,fix,t,C.cyan,.3,42);
+
+    // Lower deck: EOL & Cloud status cubes
+    g.box(-160,155,20,90,26,56,C.red,{alpha:.42,edge:.8});
+    label(g,[-160,215,20],"MT 3.3+ (INCL. EOL)",C.red,9);
+    g.box(160,155,-20,90,26,56,C.green,{alpha:.48,edge:.8});
+    label(g,[160,215,-20],"CLOUD FIXED 12/01",C.green,9);
+
+    label(g,[0,285,0],"JPCERT-AT-2026-0036 · CVE-2026-125615 · ACTIVE EXPLOITATION",C.amber,10);
+    heading(g,"MOVABLE TYPE / REMOVE WIZARD OR UPDATE NOW");g.flush();
+  };
+
+  scenes.dec04BackupAudit = (ctx,w,h,t) => {
+    const g=stage(ctx,w,h,t,{yaw:.26,pitch:.52,spin:true});
+    const patched=[-285,15,20];
+    node(g,patched,"PATCHED",C.green,t,0,{hx:72,hy:88,hz:62,font:11});
+    ring(g,patched,126,C.green);
+
+    const layers=[
+      {y:-135,z:-35,tone:C.amber,name:"PROTECTION PLANS"},
+      {y:10,z:0,tone:C.red,name:"PRE / POST COMMANDS"},
+      {y:155,z:35,tone:C.cyan,name:"MT COMPROMISE CHECK"}
+    ];
+    layers.forEach((L,i)=>{
+      const p=[185,L.y,L.z];
+      g.box(p[0],p[1],p[2],155,22,82,L.tone,{alpha:.42,edge:.88});
+      ring(g,p,110,L.tone);
+      flow(g,[-210,15,20],[30,L.y,L.z],t,L.tone,i*.22);
+      label(g,[p[0],p[1]-62,p[2]],L.name,L.tone,10);
+    });
+    g.octa(185,Math.sin(t*1.4)*140,0,16,C.amber,{alpha:.9});
+    label(g,[0,275,0],"PATCHING CLOSES ENTRY ≠ PROVING NO PRIOR TAMPERING",C.amber,10);
+    heading(g,"POST-PATCH FORENSICS / INSPECT PLANS & HOOKS");g.flush();
+  };
+
+  scenes.dec04ResponseQueue = (ctx,w,h,t) => {
+    const g=stage(ctx,w,h,t,{yaw:.24,pitch:.56,spin:true});
+    const steps=[
+      {p:[-330,135,75],h:38,tone:C.cyan,tag:"1. INVENTORY"},
+      {p:[-110,65,25],h:68,tone:C.red,tag:"2. MT PATCH/DEL"},
+      {p:[110,-15,-25],h:98,tone:C.amber,tag:"3. ACRONIS 12/17"},
+      {p:[330,-95,-75],h:128,tone:C.green,tag:"4. AUDIT LOGS"}
+    ];
+    steps.forEach((s,i)=>{
+      g.box(s.p[0],s.p[1],s.p[2],74,s.h,68,s.tone,{alpha:.52,edge:.88});
+      ring(g,[s.p[0],s.p[1]-s.h-22,s.p[2]],64,s.tone);
+      label(g,[s.p[0],s.p[1]-s.h-62,s.p[2]],s.tag,s.tone,10);
+      if(i<steps.length-1)flow(g,s.p,steps[i+1].p,t,s.tone,i*.2);
+    });
+    const active=steps[Math.floor(phase(t,.18)*4)%4];
+    g.octa(active.p[0],active.p[1]-active.h-105-Math.sin(t*2)*8,active.p[2],16,C.amber,{alpha:.95});
+    label(g,[0,275,0],"BOD 26-04 DUE 2026-12-17 · PRIORITIZE EXPOSED PANELS & CMS",C.cyan,10);
+    heading(g,"ACTION SEQUENCE / CONTAIN, PATCH & VERIFY");g.flush();
+  };
+
+  const glowCache=new WeakMap();
+  function getGlow(ctx,w,h) {
+    let entry=glowCache.get(ctx);
+    if(!entry||entry.w!==w||entry.h!==h) {
+      const g=ctx.createRadialGradient(w*.5,h*.5,0,w*.5,h*.5,Math.max(w,h)*.6);
+      g.addColorStop(0,'rgba(19,44,61,.42)');g.addColorStop(1,'rgba(5,8,13,0)');
+      entry={w,h,g};glowCache.set(ctx,entry);
+    }
+    return entry.g;
+  }
+
   function frame(ctx,w,h,t) {
     ctx.save();ctx.strokeStyle=A(C.steel,.28);ctx.lineWidth=.75;
     const m=8,L=14;
@@ -1404,9 +1560,7 @@ window.VISUALS = (function () {
       window.__viewOffset={x:v.x,y:v.y};
       ctx.save();ctx.translate(v.x,v.y);
       ctx.beginPath();ctx.rect(0,0,v.width,v.height);ctx.clip();
-      const glow=ctx.createRadialGradient(v.width*.5,v.height*.5,0,v.width*.5,v.height*.5,Math.max(v.width,v.height)*.6);
-      glow.addColorStop(0,'rgba(19,44,61,.42)');glow.addColorStop(1,'rgba(5,8,13,0)');
-      ctx.fillStyle=glow;ctx.fillRect(0,0,v.width,v.height);
+      ctx.fillStyle=getGlow(ctx,v.width,v.height);ctx.fillRect(0,0,v.width,v.height);
       fn(ctx,v.width,v.height,time,visual||{});
       frame(ctx,v.width,v.height,time);
       ctx.restore();

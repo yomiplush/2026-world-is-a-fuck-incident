@@ -9602,23 +9602,268 @@ window.CONTENT.scenes.push(...[
     ]
   }
 ]);
-window.CONTENT.review = {"cutoff": "2026-12-01T13:03:00Z", "label": "2026-12-01 22:03 JST", "report": "/update-20261201-2203"};
+window.CONTENT.scenes.push(...[
+  {
+    "id": "motion-dec04-overview",
+    "chapterBreak": true,
+    "stamp": "12.04 · 18:30 JST",
+    "reviewCutoff": "2026-12-04T09:30:00Z",
+    "visual": {
+      "type": "dec04KevDelta"
+    },
+    "cue": "blip",
+    "metric": {
+      "val": "1,811",
+      "label": {
+        "ja": "CISA KEV 登録件数（2026.12.03版）",
+        "en": "CISA KEV entries (2026.12.03)"
+      }
+    },
+    "ja": {
+      "kicker": "12/04 立体図解",
+      "title": "KEVにAcronis追加・Movable Typeも実攻撃観測",
+      "lede": "CISA KEVは1,810件から1,811件へ（Acronis Backup追加）。国内運用者向けにJPCERT/CC注意喚起のMovable Type（CVE-2026-125615）も一次資料付きで同時収録。",
+      "points": [
+        "CISA KEV 2026.12.03版でAcronis Backup（CVE-2026-87887）が新規追加され、総数は1,811件。",
+        "12月1日公開のJPCERT/CC注意喚起（Movable Type・CVE-2026-125615）も実攻撃が観測済みのため参考枠で併録。"
+      ]
+    },
+    "en": {
+      "kicker": "12/04 3D BRIEFING",
+      "title": "Acronis added to KEV; active exploitation in Movable Type",
+      "lede": "CISA KEV grew from 1,810 to 1,811 entries with Acronis Backup. JPCERT/CC’s December 1 Movable Type alert (CVE-2026-125615) is also included with primary sources.",
+      "points": [
+        "CISA KEV 2026.12.03 adds Acronis Backup (CVE-2026-87887), bringing the catalog to 1,811 entries.",
+        "JPCERT/CC’s Movable Type OS command injection alert (CVE-2026-125615) also has observed exploitation and is tracked alongside."
+      ]
+    },
+    "sources": [
+      {
+        "name": "CISA KEV Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "name": "JPCERT-AT-2026-0036",
+        "url": "https://www.jpcert.or.jp/at/2026/at260036.html"
+      }
+    ]
+  },
+  {
+    "id": "motion-dec04-acronis-auth",
+    "stamp": "12.04 · 18:30 JST",
+    "reviewCutoff": "2026-12-04T09:30:00Z",
+    "visual": {
+      "type": "dec04AcronisAuth"
+    },
+    "cue": "blip",
+    "metric": {
+      "val": "7.5",
+      "label": {
+        "ja": "CVSS 3.0 High · CWE-863",
+        "en": "CVSS 3.0 High · CWE-863"
+      }
+    },
+    "ja": {
+      "kicker": "CISA KEV · ACRONIS",
+      "title": "Acronis Backup — 未認証の機密情報漏えい",
+      "lede": "cPanel & WHM向けプラグインとPlesk向け拡張機能に認可不備（CWE-863）。cPanel & WHM配備を狙った限定的・標的型攻撃がすでに観測されている。",
+      "points": [
+        "対象はLinux向けcPanel & WHM（1.9.3.1031未満および1.9.4〜1.9.4.1022）とPlesk（1.8.12.659未満）。",
+        "ネットワーク経由・認証不要で機密情報を取得されるおそれ（CVSS 3.0 7.5 High）。"
+      ]
+    },
+    "en": {
+      "kicker": "CISA KEV · ACRONIS",
+      "title": "Acronis Backup — Unauthenticated data disclosure",
+      "lede": "Improper authorization (CWE-863) affects the Linux cPanel & WHM plugin and Plesk extension, with limited targeted exploitation observed against cPanel & WHM.",
+      "points": [
+        "Affects Linux cPanel & WHM (<1.9.3.1031 and 1.9.4 through 1.9.4.1022) and Plesk (<1.8.12.659).",
+        "Remote unauthenticated exposure of sensitive data (CVSS 3.0 7.5 High)."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Acronis SEC-12645",
+        "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+      },
+      {
+        "name": "NVD CVE-2026-87887",
+        "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87887"
+      }
+    ]
+  },
+  {
+    "id": "motion-dec04-acronis-downgrade",
+    "stamp": "12.04 · 18:30 JST",
+    "reviewCutoff": "2026-12-04T09:30:00Z",
+    "visual": {
+      "type": "dec04AcronisDowngrade"
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "REMEDIATION LANES",
+      "title": "版ごとに異なる対処：1.9.4系は一時ダウングレード",
+      "lede": "cPanel 1.9.3系は1.9.3.1031へ更新、Pleskは1.8.12-659へ更新。1.9.4系は修正版公開まで1.9.3-1031へのダウングレードが公式案内されている。",
+      "points": [
+        "cPanel 1.9.3系 → 1.9.3.1031へ更新 / Plesk → 1.8.12-659へ更新。",
+        "cPanel 1.9.4系 → 修正版リリースまで rpm -Uvh --oldpackage で 1.9.3-1031 へダウングレード。"
+      ]
+    },
+    "en": {
+      "kicker": "REMEDIATION LANES",
+      "title": "Branch-specific fixes: downgrade cPanel 1.9.4",
+      "lede": "Update cPanel 1.9.3 to 1.9.3.1031 and Plesk to 1.8.12-659. For cPanel 1.9.4, Acronis recommends downgrading to 1.9.3-1031 until a fixed 1.9.4 build ships.",
+      "points": [
+        "cPanel 1.9.3 -> update to 1.9.3.1031; Plesk -> update to 1.8.12-659.",
+        "cPanel 1.9.4 -> downgrade to 1.9.3-1031 with rpm -Uvh --oldpackage until patched."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Acronis SEC-12645",
+        "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+      }
+    ]
+  },
+  {
+    "id": "motion-dec04-movabletype",
+    "stamp": "12.04 · 18:30 JST",
+    "reviewCutoff": "2026-12-04T09:30:00Z",
+    "visual": {
+      "type": "dec04MovableTypeCmd"
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "JPCERT/CC · MOVABLE TYPE",
+      "title": "Movable Type — mt-wizard.cgi 経由のOSコマンド実行",
+      "lede": "CVE-2026-125615は実攻撃を観測済み。EOLを含む3.3以降の全ソフトウェア版が対象で、即時更新できない場合はmt-wizard.cgiの削除が回避策となる。",
+      "points": [
+        "修正版：Movable Type 9.3.2 / 9.0.12 / 8.8.8、Premium 9.3.2 / 9.0.12 / 2.20（クラウド版は12/1修正済み）。",
+        "更新まで時間がある場合は mt-wizard.cgi を削除し、シックス・アパート公開の侵害調査手順を実施。"
+      ]
+    },
+    "en": {
+      "kicker": "JPCERT/CC · MOVABLE TYPE",
+      "title": "Movable Type — OS command injection via mt-wizard.cgi",
+      "lede": "Active exploitation of CVE-2026-125615 is observed across software editions from 3.3 onward (including EOL). Delete mt-wizard.cgi immediately if patching is delayed.",
+      "points": [
+        "Fixed releases: Movable Type 9.3.2 / 9.0.12 / 8.8.8 and Premium 9.3.2 / 9.0.12 / 2.20 (Cloud patched Dec 1).",
+        "Workaround: remove mt-wizard.cgi and run Six Apart’s published compromise investigation checks."
+      ]
+    },
+    "sources": [
+      {
+        "name": "JPCERT-AT-2026-0036",
+        "url": "https://www.jpcert.or.jp/at/2026/at260036.html"
+      },
+      {
+        "name": "Six Apart Release",
+        "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"
+      }
+    ]
+  },
+  {
+    "id": "motion-dec04-audit",
+    "stamp": "12.04 · 18:30 JST",
+    "reviewCutoff": "2026-12-04T09:30:00Z",
+    "visual": {
+      "type": "dec04BackupAudit"
+    },
+    "cue": "blip",
+    "metric": null,
+    "ja": {
+      "kicker": "POST-PATCH AUDIT",
+      "title": "更新だけで終わらせない：保護計画とpre/postコマンド点検",
+      "lede": "すでに悪用が観測された資産は、修正版適用後も設定改ざんや永続化が残っていないか確認が必要。Acronisは保護計画とBackup Optionsの点検を明示。",
+      "points": [
+        "Acronis Backup：保護計画（protection plans）の不審な変更と、Backup Options内の未知のpre/postコマンドを確認。",
+        "Movable Type：mt-wizard.cgi への不審アクセス履歴やWebシェル配置有無を公式の侵害調査手順で点検。"
+      ]
+    },
+    "en": {
+      "kicker": "POST-PATCH AUDIT",
+      "title": "Beyond patching: inspect protection plans & pre/post commands",
+      "lede": "Where active exploitation is observed, patching alone does not rule out prior tampering. Acronis explicitly advises reviewing protection plans and Backup Options hooks.",
+      "points": [
+        "Acronis Backup: inspect protection plans for unexpected edits and Backup Options for unknown pre/post commands.",
+        "Movable Type: audit logs for mt-wizard.cgi requests and follow Six Apart’s compromise investigation guide."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Acronis SEC-12645",
+        "url": "https://security-advisory.acronis.com/advisories/SEC-12645"
+      },
+      {
+        "name": "Six Apart Release",
+        "url": "https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html"
+      }
+    ]
+  },
+  {
+    "id": "motion-dec04-sequence",
+    "stamp": "12.04 · 18:30 JST",
+    "reviewCutoff": "2026-12-04T09:30:00Z",
+    "visual": {
+      "type": "dec04ResponseQueue"
+    },
+    "cue": "blip",
+    "metric": {
+      "val": "12/17",
+      "label": {
+        "ja": "CISA KEV 対処期限（BOD 26-04）",
+        "en": "CISA KEV due date (BOD 26-04)"
+      }
+    },
+    "ja": {
+      "kicker": "ACTION SEQUENCE",
+      "title": "棚卸し → 即時遮断/更新 → 12/17期限管理 → 侵害確認",
+      "lede": "公開パネルとCMSの稼働版を棚卸しし、Movable Typeはmt-wizard.cgi削除または更新、Acronisは12月17日のKEV期限を待たずに版別対処と設定点検を完了させる。",
+      "points": [
+        "KEVの対処期限（2026-12-17）は米国連邦文民行政機関向けだが、実攻撃観測事案は公開資産から優先対応する。",
+        "本版の差分集計はCISA KEVのみ。過去の論点と影響記録は再調査せず引き継いでいる。"
+      ]
+    },
+    "en": {
+      "kicker": "ACTION SEQUENCE",
+      "title": "Inventory -> contain/patch -> 12/17 due date -> audit",
+      "lede": "Inventory exposed hosting panels and CMS hosts first: remove mt-wizard.cgi or patch Movable Type, apply branch-specific Acronis fixes ahead of 2026-12-17, and audit configurations.",
+      "points": [
+        "The 2026-12-17 KEV due date applies to U.S. federal civilian agencies; exposed assets with active exploitation merit immediate action.",
+        "Catalog delta covers CISA KEV only; prior topics and impact records remain carried forward unchanged."
+      ]
+    },
+    "sources": [
+      {
+        "name": "CISA KEV Catalog",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      },
+      {
+        "name": "BOD 26-04",
+        "url": "https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk"
+      }
+    ]
+  }
+]);
+window.CONTENT.review = {"cutoff": "2026-12-04T09:30:00Z", "label": "2026-12-04 18:30 JST", "report": "/update-20261204-1830"};
 for (const lang of ['ja', 'en']) {
   const c = window.CONTENT, en = lang === 'en';
-  c.scenes.find(s => s.id === 'intro')[lang].points[1] = '<a href="' + c.review.report + (en ? '.en' : '') + '">12/1 ' + (en ? 'latest report' : '最新記事') + ' →</a> · <a href="/?lang=' + lang + '#189">' + (en ? '6 new motion scenes' : '追加6画面') + ' →</a>';
-  c.ui[lang].coverSub = en ? '194 scenes. Six new scenes cover the CISA KEV additions for Rejetto HFS and TYPO3.' : '全194画面。追加6画面でRejetto HFSとTYPO3のCISA KEV追加を図解。';
+  c.scenes.find(s => s.id === 'intro')[lang].points[1] = '<a href="' + c.review.report + (en ? '.en' : '') + '">12/4 ' + (en ? 'latest report' : '最新記事') + ' →</a> · <a href="/?lang=' + lang + '#195">' + (en ? '6 new 3D motion scenes' : '新着3D図解6画面') + ' →</a>';
+  c.ui[lang].coverSub = en ? '200 scenes. Six new 3D motion scenes cover Acronis Backup (CISA KEV) and active Movable Type exploitation.' : '全200画面。新着3D立体図解6画面でAcronis BackupのCISA KEV追加とMovable Type攻撃観測を図解。';
 }
 
 /* Motion translation availability (generated by tools/check-motion-locales.cjs). */
 window.MOTION_LOCALE_STATUS = {
   "en": {
     "ready": true,
-    "translated": 194,
-    "total": 194
+    "translated": 200,
+    "total": 200
   },
   "ja": {
     "ready": true,
-    "translated": 194,
-    "total": 194
+    "translated": 200,
+    "total": 200
   }
 };
